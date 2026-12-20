@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Inscribe.Map
+{
+    public class MapBuilder : MonoBehaviour
+    {
+        [SerializeField] private MapData map;
+        [SerializeField] private Room startRoom;
+
+        private readonly List<Room> spawned = new();
+        public IReadOnlyList<Room> Rooms => spawned;
+        public Room StartRoom => startRoom;
+
+        private void Start() => Build();
+        public void Build()
+        {
+            foreach (Transform c in transform) Destroy(c.gameObject);
+            spawned.Clear();
+
+            foreach (var p in map.placements)
+            {
+                var go = Instantiate(map.RoomPrefab, transform);
+                go.transform.localPosition = new Vector3(p.cell.x * map.cellSize, p.cell.y * map.cellSize);
+                var goRoom = go.GetComponent<Room>();
+                goRoom.SetRoomData(p.room);
+                spawned.Add(goRoom);
+            }
+
+            foreach (var link in map.links)
+            {
+                if (link.fromIndex >= spawned.Count || link.toIndex >= spawned.Count)
+                {
+                    Debug.LogError($"MapData '{map.name}': link index out of range.");
+                    continue;
+                }
+
+                var a = spawned[link.fromIndex];
+                var b = spawned[link.toIndex];
+
+
+                a.Connect(b, link.fromDirection, link.lockData);
+
+                if (link.symmetric)
+                    b.Connect(a, link.fromDirection.Opposite(), link.lockData);
+
+                a.roomBuilder.Connect(link.fromDirection);
+                b.roomBuilder.Connect(link.fromDirection.Opposite());
+
+                SpawnDoorsForLink(link, a, b);
+            }
+
+            if (map.autoConnectAdjacent) AutoConnect();
+
+            startRoom = spawned.Count > 0 ? spawned[0] : null;
+        }
+        private void AutoConnect()
+        {
+            var byCell = new Dictionary<Vector2Int, Room>();
+            for (int i = 0; i < map.placements.Count; i++)
+                byCell[map.placements[i].cell] = spawned[i];
+
+            foreach (var (cell, room) in byCell)
+            {
+                foreach (Direction d in System.Enum.GetValues(typeof(Direction)))
+                {
+                    var offset = DirToOffset(d);
+                    if (!byCell.TryGetValue(cell + offset, out var neighbor)) continue;
+
+                    if (room.GetConnection(d) != null) continue;
+                    room.ConnectTwoWay(neighbor, d, null);
+                }
+            }
+        }
+        private static Vector2Int DirToOffset(Direction d) => d switch
+        {
+            Direction.Up => new Vector2Int(0, 1),
+            Direction.Right => new Vector2Int(1, 0),
+            Direction.Down => new Vector2Int(0, -1),
+            Direction.Left => new Vector2Int(-1, 0),
+            _ => Vector2Int.zero,
+        };
+        private void SpawnDoorsForLink(MapData.Link link, Room a, Room b)
+        {
+            if (link.doorPrefab == null) return;
+
+            var aDoorAnchor = a.GetDoorAnchor(link.fromDirection);
+            var bDoorAnchor = b.GetDoorAnchor(link.fromDirection.Opposite());
+
+            Vector3 pos = (aDoorAnchor.position + bDoorAnchor.position) * 0.5f;
+            Quaternion rot = aDoorAnchor.rotation;
+
+            var door = Instantiate(link.doorPrefab, pos + link.doorLocalOffset, rot, transform);
+            door.SetOpenDirection(link.fromDirection == Direction.Left || link.fromDirection == Direction.Right
+                ? Direction.Up : Direction.Left);
+            var doorSides = door.GetComponentsInChildren<DoorSide>();
+
+            foreach (var doorSide in doorSides)
+            {
+                if (doorSide.Direction == link.fromDirection)
+                    doorSide.SetRoom(a);
+                else
+                    doorSide.enabled = false;
+            }
+
+            a.SetDoor(link.fromDirection, door);
+            b.SetDoor(link.fromDirection.Opposite(), door);
+        }
+    }
+}

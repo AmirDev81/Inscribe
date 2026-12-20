@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 67fd511e3727b544d9ac201058fbc576
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5070637867227343423
+    second: PentagonArt_0
+  - first:
+      213: 6628956841391507972
+    second: PentagonArt_1
+  - first:
+      213: 4341561288253824550
+    second: PentagonArt_2
+  - first:
+      213: -7351932880487096806
+    second: PentagonArt_3
+  - first:
+      213: 737039639368229746
+    second: PentagonArt_4
+  - first:
+      213: -1723668458968108861
+    second: PentagonArt_5
+  - first:
+      213: -6934576403189173411
+    second: PentagonArt_6
+  - first:
+      213: -8478335622589575628
+    second: PentagonArt_7
+  - first:
+      213: 1328180376437114299
+    second: PentagonArt_8
+  - first:
+      213: -6941177521879832409
+    second: PentagonArt_9
+  - first:
+      213: 9124044872086674552
+    second: PentagonArt_10
+  - first:
+      213: 7550081463585718781
+    second: PentagonArt_11
+  - first:
+      213: 4354664692173434185
+    second: PentagonArt_12
+  - first:
+      213: -5073604842243314686
+    second: PentagonArt_13
+  - first:
+      213: 8742103877507088970
+    second: PentagonArt_14
+  - first:
+      213: 9207382266173788099
+    second: PentagonArt_15
+  - first:
+      213: -1380806293871919858
+    second: PentagonArt_16
+  - first:
+      213: 6573994700265830371
+    second: PentagonArt_17
+  - first:
+      213: 3305209980112765069
+    second: PentagonArt_18
+  - first:
+      213: -3242410700477164288
+    second: PentagonArt_19
+  - first:
+      213: 2454906283931006630
+    second: PentagonArt_20
+  - first:
+      213: 8569361931407206850
+    second: PentagonArt_21
+  - first:
+      213: 5118681696702916704
+    second: PentagonArt_22
+  - first:
+      213: -8106937647031242456
+    second: PentagonArt_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PentagonArt_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 504
+        height: 500
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c51543a9b971a9b0800000000000000
+      internalID: -5070637867227343423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_1
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 491
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a49822029cefb50800000000000000
+      internalID: 6628956841391507972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_2
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 491
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ed4f43df2504c30800000000000000
+      internalID: 4341561288253824550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_3
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 495
+        width: 63
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e5d065fffa8f990800000000000000
+      internalID: -7351932880487096806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 509
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273ece1a5ad7a3a00800000000000000
+      internalID: 737039639368229746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_5
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 531
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c039a04bac4418e0800000000000000
+      internalID: -1723668458968108861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_6
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 505
+        width: 47
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d537a14908f63cf90800000000000000
+      internalID: -6934576403189173411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_7
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 491
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e0201eba6e65a80800000000000000
+      internalID: -8478335622589575628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_8
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 495
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5cd2fe305ae6210800000000000000
+      internalID: 1328180376437114299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_9
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 499
+        width: 47
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a82d6dd1dbfbaf90800000000000000
+      internalID: -6941177521879832409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_10
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 499
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c537b487e1f9e70800000000000000
+      internalID: 9124044872086674552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_11
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 499
+        width: 69
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1c94ec61747c860800000000000000
+      internalID: 7550081463585718781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_12
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 467
+        width: 9
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94deeec2770ee6c30800000000000000
+      internalID: 4354664692173434185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_13
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 476
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ca26fe64fe699b0800000000000000
+      internalID: -5073604842243314686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_14
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 473
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a420060b821325970800000000000000
+      internalID: 8742103877507088970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_15
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 131
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf0586636137cf70800000000000000
+      internalID: 9207382266173788099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_16
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 119
+        width: 46
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0df326ddf366dce0800000000000000
+      internalID: -1380806293871919858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 73
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e735a079558b3b50800000000000000
+      internalID: 6573994700265830371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_18
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 95
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8082b417f67edd20800000000000000
+      internalID: 3305209980112765069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_19
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 80
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005122e95a4a003d0800000000000000
+      internalID: -3242410700477164288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_20
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 63
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6f4923244911220800000000000000
+      internalID: 2454906283931006630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_21
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 61
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c92841364d7ce670800000000000000
+      internalID: 8569361931407206850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_22
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 32
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068654a12e5390740800000000000000
+      internalID: 5118681696702916704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PentagonArt_23
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 7
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8213674992f5e7f80800000000000000
+      internalID: -8106937647031242456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PentagonArt_0: -5070637867227343423
+      PentagonArt_1: 6628956841391507972
+      PentagonArt_10: 9124044872086674552
+      PentagonArt_11: 7550081463585718781
+      PentagonArt_12: 4354664692173434185
+      PentagonArt_13: -5073604842243314686
+      PentagonArt_14: 8742103877507088970
+      PentagonArt_15: 9207382266173788099
+      PentagonArt_16: -1380806293871919858
+      PentagonArt_17: 6573994700265830371
+      PentagonArt_18: 3305209980112765069
+      PentagonArt_19: -3242410700477164288
+      PentagonArt_2: 4341561288253824550
+      PentagonArt_20: 2454906283931006630
+      PentagonArt_21: 8569361931407206850
+      PentagonArt_22: 5118681696702916704
+      PentagonArt_23: -8106937647031242456
+      PentagonArt_3: -7351932880487096806
+      PentagonArt_4: 737039639368229746
+      PentagonArt_5: -1723668458968108861
+      PentagonArt_6: -6934576403189173411
+      PentagonArt_7: -8478335622589575628
+      PentagonArt_8: 1328180376437114299
+      PentagonArt_9: -6941177521879832409
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: c491dc162de5b02469ba33730eadbb40
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

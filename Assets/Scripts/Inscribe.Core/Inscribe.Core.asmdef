@@ -1,0 +1,16 @@
+{
+    "name": "Inscribe.Core",
+    "rootNamespace": "Inscribe.Core",
+    "references": [
+        "GUID:846331e0f0dabd249b7c7265bf2638f0"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ab13bfc027b8643998561b07f8c9ec, type: 3}
+  m_Name: New Shape Drop Table
+  m_EditorClassIdentifier: Inscribe.Shapes::Inscribe.Shapes.ShapeDropTable
+  entries:
+  - shapeType: 0
+    shapeStats:
+    - {fileID: 11400000, guid: 3023edc4d69ff9f4799ba759eff2a6f2, type: 2}
+    pickupPrefab: {fileID: 8370086426282362741, guid: 9bdef2e367f1c1b4684929321fef7fe1, type: 3}
+    icon: {fileID: 21300000, guid: b37f5e68f3a196045be83fa7c9ca272b, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 1
+    shapeStats:
+    - {fileID: 11400000, guid: 6d8b2cd9e458d7d4599352259a9e63d9, type: 2}
+    - {fileID: 11400000, guid: 24cd19a649ba49d47a82c5c2239e168e, type: 2}
+    pickupPrefab: {fileID: 2135962647348287759, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+    icon: {fileID: -6381605330626397364, guid: 45a40cfc230908941be92f74bcbcb140, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 2
+    shapeStats:
+    - {fileID: 11400000, guid: 790f80a0e6379b241a76a006bc09f48a, type: 2}
+    - {fileID: 11400000, guid: ade9c561b2287bf418dda67c9730b5cc, type: 2}
+    - {fileID: 11400000, guid: 8621006e3e8fe56418399ca5797438a1, type: 2}
+    pickupPrefab: {fileID: 6704424705895377926, guid: ed7bfec2ee9696f4c90cec70dc6e8965, type: 3}
+    icon: {fileID: 21300000, guid: 57e35d7414ce46a4eb8819fdecb19e24, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 3
+    shapeStats:
+    - {fileID: 11400000, guid: a383895dcbc99e7469bd8db4f8094b89, type: 2}
+    - {fileID: 11400000, guid: b313292056b7e224d8fd2405800e694f, type: 2}
+    pickupPrefab: {fileID: 5951666151263720734, guid: 214aa05d08089e04f913079f3178f747, type: 3}
+    icon: {fileID: 21300000, guid: 4603f128fd15c6742a67f9f5b059ad79, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 4
+    shapeStats:
+    - {fileID: 11400000, guid: b0f64a63b5183cd438844be6bb645bec, type: 2}
+    pickupPrefab: {fileID: 4525510868666559555, guid: 54d0dcb5e96969c4d86ba1dea4912bb9, type: 3}
+    icon: {fileID: 21300000, guid: 1ff7dd9a543400644b060cd1d75b0e38, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 5
+    shapeStats:
+    - {fileID: 11400000, guid: 6211bcbb02b994345abe7a50e0c2ec8e, type: 2}
+    pickupPrefab: {fileID: 748157660625142958, guid: ef059b0349c4e6c4aae96f4ac41fa697, type: 3}
+    icon: {fileID: 21300000, guid: dfc65199f802dc64b94bcccc4b8f901d, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 6
+    shapeStats:
+    - {fileID: 11400000, guid: 094ce0d58043b27409eaed548190ab78, type: 2}
+    - {fileID: 11400000, guid: b89fe21a263c42b4faaea64987b693ca, type: 2}
+    - {fileID: 11400000, guid: b022fdd91c69a2f42b3c57932c96af11, type: 2}
+    pickupPrefab: {fileID: 3571202119182136996, guid: ae04e51a8776e94499b279d3350c872c, type: 3}
+    icon: {fileID: 21300000, guid: 9565ed8c810340a4fa416722dc7ea076, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 7
+    shapeStats:
+    - {fileID: 11400000, guid: 8fb773c0269d2d346a7aef229a2c7a96, type: 2}
+    pickupPrefab: {fileID: 759332730927424691, guid: d657285fa19436148bb7aabcebb0c14b, type: 3}
+    icon: {fileID: 21300000, guid: 0862806284df3f74ea24b85487c03b4d, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 8
+    shapeStats:
+    - {fileID: 11400000, guid: 46632f89ac64c8047b0cb17f5c30ad91, type: 2}
+    - {fileID: 11400000, guid: a72e882969c38744b91e34ee4d7d012b, type: 2}
+    pickupPrefab: {fileID: 8071775439222388193, guid: 50d4125bac612964e802cb2899f7b4cb, type: 3}
+    icon: {fileID: 21300000, guid: 8baee940be5a5d44f87be9963566bd9f, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 9
+    shapeStats:
+    - {fileID: 11400000, guid: 7c0cf2fefb40df74fbe44fdab3fde3a3, type: 2}
+    - {fileID: 11400000, guid: 3849f9cd9f57783468124710d8c4f1ce, type: 2}
+    pickupPrefab: {fileID: 5477916449681505055, guid: 2bc4df522bc30e14893a73ed865a76fd, type: 3}
+    icon: {fileID: 21300000, guid: 1209b3a6508735441878bfbf9c15bc08, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 10
+    shapeStats:
+    - {fileID: 11400000, guid: dc226462236ba754e8a7ac139bd7cca7, type: 2}
+    - {fileID: 11400000, guid: 79d9b47061e80d94083feee8f499caa0, type: 2}
+    pickupPrefab: {fileID: 5895959950400744725, guid: 9d93c2305cb93cd4fb57725b8d69058f, type: 3}
+    icon: {fileID: 21300000, guid: 5f8d7ff957690bb49bc6f75fc179f273, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 11
+    shapeStats:
+    - {fileID: 11400000, guid: 140be8c5e09e3964890eeae23b457d13, type: 2}
+    - {fileID: 11400000, guid: 1a55333fad739ca448854513528dcbb5, type: 2}
+    pickupPrefab: {fileID: 5338897255041845421, guid: eeaf3dac174acb04eb26423bbdcb2202, type: 3}
+    icon: {fileID: 21300000, guid: 162bd62381c787a45b05ea6d77cfcae5, type: 3}
+    price: 20
+    unlockStep: 0
+  - shapeType: 12
+    shapeStats:
+    - {fileID: 11400000, guid: 34b779ee75688074284ba1c0b9e87d90, type: 2}
+    - {fileID: 11400000, guid: 5bdf60ad51434544696644a23256e812, type: 2}
+    pickupPrefab: {fileID: 748157660625142958, guid: 33d730c32e2cad94796488373c2aeae7, type: 3}
+    icon: {fileID: 21300000, guid: afb605e99bfe4df47a329cd4c48a82e0, type: 3}
+    price: 20
+    unlockStep: 0

@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 07167ad9550de6b4981501d7ac42bc78
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6626211884655327611
+    second: InscriptionRingWhole_0
+  - first:
+      213: -387417289749214847
+    second: InscriptionRingWhole_1
+  - first:
+      213: 5506286441572476359
+    second: InscriptionRingWhole_2
+  - first:
+      213: 3560395120954060656
+    second: InscriptionRingWhole_3
+  - first:
+      213: 6169503935860239698
+    second: InscriptionRingWhole_4
+  - first:
+      213: -6659853388135933636
+    second: InscriptionRingWhole_5
+  - first:
+      213: -390125725775342530
+    second: InscriptionRingWhole_6
+  - first:
+      213: 8504599672618679614
+    second: InscriptionRingWhole_7
+  - first:
+      213: -480352482084044339
+    second: InscriptionRingWhole_8
+  - first:
+      213: 7024661078120175005
+    second: InscriptionRingWhole_9
+  - first:
+      213: -5048337094702378986
+    second: InscriptionRingWhole_10
+  - first:
+      213: -1040013177788888167
+    second: InscriptionRingWhole_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InscriptionRingWhole_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 171
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586c5a8e567fa04a0800000000000000
+      internalID: -6626211884655327611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 608
+        width: 134
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18947a0170e9f9af0800000000000000
+      internalID: -387417289749214847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_2
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 571
+        width: 172
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c52a7558524a6c40800000000000000
+      internalID: 5506286441572476359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 609
+        width: 139
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f208caf70196130800000000000000
+      internalID: 3560395120954060656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_4
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 440
+        width: 171
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25de259642b7e9550800000000000000
+      internalID: 6169503935860239698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 138
+        width: 172
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39d9fff0a27393a0800000000000000
+      internalID: -6659853388135933636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_6
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 289
+        width: 24
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e345b6928bef59af0800000000000000
+      internalID: -390125725775342530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_7
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 264
+        width: 220
+        height: 220
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3df65bc758660670800000000000000
+      internalID: 8504599672618679614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_8
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 67
+        width: 244
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1476a66f17559f0800000000000000
+      internalID: -480352482084044339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_9
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 287
+        width: 24
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d959dd4480c9c7160800000000000000
+      internalID: 7024661078120175005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_10
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 68
+        width: 128
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61056dbd824b0f9b0800000000000000
+      internalID: -5048337094702378986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InscriptionRingWhole_11
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 172
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b0b2866812191f0800000000000000
+      internalID: -1040013177788888167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InscriptionRingWhole_0: -6626211884655327611
+      InscriptionRingWhole_1: -387417289749214847
+      InscriptionRingWhole_10: -5048337094702378986
+      InscriptionRingWhole_11: -1040013177788888167
+      InscriptionRingWhole_2: 5506286441572476359
+      InscriptionRingWhole_3: 3560395120954060656
+      InscriptionRingWhole_4: 6169503935860239698
+      InscriptionRingWhole_5: -6659853388135933636
+      InscriptionRingWhole_6: -390125725775342530
+      InscriptionRingWhole_7: 8504599672618679614
+      InscriptionRingWhole_8: -480352482084044339
+      InscriptionRingWhole_9: 7024661078120175005
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

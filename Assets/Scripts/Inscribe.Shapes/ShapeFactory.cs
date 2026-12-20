@@ -1,0 +1,17 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Inscribe.Shapes
+{
+    public static class ShapeFactory
+    {
+        public static Shape Create(ShapeTypes type, Sprite icon, List<ShapeStats> shapeStats)
+        {
+            return type switch
+            {
+                ShapeTypes.Dot => new DotShape(icon, shapeStats, type),
+                _ => new ShapeObject(icon, shapeStats, type)
+            };
+        }
+    }
+}

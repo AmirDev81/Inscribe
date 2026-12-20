@@ -1,0 +1,20 @@
+{
+    "name": "Inscribe.RingUI",
+    "rootNamespace": "Inscribe.RingUI",
+    "references": [
+        "GUID:0c8bb1916cfc0294bb8893c0e228153f",
+        "GUID:fa107a5deb759794da3b1903454ffd9d",
+        "GUID:05b17f075a9612a4cb1c9cafd881b9a4",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:ac59374d317706d468d5d1d82d1c8523"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

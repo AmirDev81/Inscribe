@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: dff940aad00382c47ae0cb72bff36bf0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1005856316064373295
+    second: Neon Crystal Orb Unfolding Sequence2_0
+  - first:
+      213: -2706268288611198519
+    second: Neon Crystal Orb Unfolding Sequence2_1
+  - first:
+      213: -7106389161853495641
+    second: Neon Crystal Orb Unfolding Sequence2_2
+  - first:
+      213: -6135715746536586120
+    second: Neon Crystal Orb Unfolding Sequence2_3
+  - first:
+      213: 799249446060005349
+    second: Neon Crystal Orb Unfolding Sequence2_4
+  - first:
+      213: -7820810394017684553
+    second: Neon Crystal Orb Unfolding Sequence2_5
+  - first:
+      213: -540220995631225136
+    second: Neon Crystal Orb Unfolding Sequence2_6
+  - first:
+      213: -3541507637831752178
+    second: Neon Crystal Orb Unfolding Sequence2_7
+  - first:
+      213: -7612733272473694058
+    second: Neon Crystal Orb Unfolding Sequence2_8
+  - first:
+      213: -484096912847378821
+    second: Neon Crystal Orb Unfolding Sequence2_9
+  - first:
+      213: -188736792728702358
+    second: Neon Crystal Orb Unfolding Sequence2_10
+  - first:
+      213: 2855179165709506928
+    second: Neon Crystal Orb Unfolding Sequence2_11
+  - first:
+      213: 1814206123937715664
+    second: Neon Crystal Orb Unfolding Sequence2_12
+  - first:
+      213: -3622729789222782439
+    second: Neon Crystal Orb Unfolding Sequence2_13
+  - first:
+      213: 7752261445437345834
+    second: Neon Crystal Orb Unfolding Sequence2_14
+  - first:
+      213: -6405012190289341113
+    second: Neon Crystal Orb Unfolding Sequence2_15
+  - first:
+      213: -8818451551812106618
+    second: Neon Crystal Orb Unfolding Sequence2_16
+  - first:
+      213: 3607046292926867130
+    second: Neon Crystal Orb Unfolding Sequence2_17
+  - first:
+      213: 2639284703300210333
+    second: Neon Crystal Orb Unfolding Sequence2_18
+  - first:
+      213: -15070357359370086
+    second: Neon Crystal Orb Unfolding Sequence2_19
+  - first:
+      213: -5821224329700148810
+    second: Neon Crystal Orb Unfolding Sequence2_20
+  - first:
+      213: -485502520851594819
+    second: Neon Crystal Orb Unfolding Sequence2_21
+  - first:
+      213: -1084990597264756677
+    second: Neon Crystal Orb Unfolding Sequence2_22
+  - first:
+      213: -2747723390507703785
+    second: Neon Crystal Orb Unfolding Sequence2_23
+  - first:
+      213: -6417399950693346850
+    second: Neon Crystal Orb Unfolding Sequence2_24
+  - first:
+      213: 5760009920210330975
+    second: Neon Crystal Orb Unfolding Sequence2_25
+  - first:
+      213: -2611054821301347724
+    second: Neon Crystal Orb Unfolding Sequence2_26
+  - first:
+      213: 3733313000703141629
+    second: Neon Crystal Orb Unfolding Sequence2_27
+  - first:
+      213: 5279019416391632663
+    second: Neon Crystal Orb Unfolding Sequence2_28
+  - first:
+      213: -6689203657472756582
+    second: Neon Crystal Orb Unfolding Sequence2_29
+  - first:
+      213: -1209313542826948947
+    second: Neon Crystal Orb Unfolding Sequence2_30
+  - first:
+      213: 8060172220551647783
+    second: Neon Crystal Orb Unfolding Sequence2_31
+  - first:
+      213: 8103865099083600371
+    second: Neon Crystal Orb Unfolding Sequence2_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1814
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a991e7df485fd00800000000000000
+      internalID: 1005856316064373295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 644
+        width: 156
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9dc667457617ad0800000000000000
+      internalID: -2706268288611198519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_2
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 698
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6590465b8016d90800000000000000
+      internalID: -7106389161853495641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_3
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 665
+        width: 66
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8748ae4790f89daa0800000000000000
+      internalID: -6135715746536586120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_4
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 695
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e79557f221871b00800000000000000
+      internalID: 799249446060005349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_5
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 719
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3a4e01266e67390800000000000000
+      internalID: -7820810394017684553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_6
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 681
+        width: 25
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6613fdddfb088f0800000000000000
+      internalID: -540220995631225136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_7
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 689
+        width: 75
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06a4bd21990adec0800000000000000
+      internalID: -3541507637831752178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_8
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 709
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69098643c632a5690800000000000000
+      internalID: -7612733272473694058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_9
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 672
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b766ed03c642849f0800000000000000
+      internalID: -484096912847378821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_10
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 693
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62fb5113e8716df0800000000000000
+      internalID: -188736792728702358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_11
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 578
+        width: 79
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0791636e252af9720800000000000000
+      internalID: 2855179165709506928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_12
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 675
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d555ae8bda5d2910800000000000000
+      internalID: 1814206123937715664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_13
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 691
+        width: 12
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a7624637a79bdc0800000000000000
+      internalID: -3622729789222782439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_14
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 687
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20df3d16b0959b60800000000000000
+      internalID: 7752261445437345834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_15
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 659
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745d1cf1953dc17a0800000000000000
+      internalID: -6405012190289341113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_16
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 699
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6864f3929019e9580800000000000000
+      internalID: -8818451551812106618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_17
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 705
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6ab421e7dce0230800000000000000
+      internalID: 3607046292926867130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_18
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 709
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ec451447f90a420800000000000000
+      internalID: 2639284703300210333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_19
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 699
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90e4fef6957acff0800000000000000
+      internalID: -15070357359370086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_20
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 705
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b97c56705bd63fa0800000000000000
+      internalID: -5821224329700148810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_21
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 696
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1851397062349f0800000000000000
+      internalID: -485502520851594819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_22
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 707
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b303561ecc651f0f0800000000000000
+      internalID: -1084990597264756677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_23
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 709
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712a1c762202ed9d0800000000000000
+      internalID: -2747723390507703785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_24
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 686
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed15055eeb0d0f6a0800000000000000
+      internalID: -6417399950693346850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_25
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 699
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55ecdc218aafef40800000000000000
+      internalID: 5760009920210330975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_26
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 691
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a1347597ba3cbd0800000000000000
+      internalID: -2611054821301347724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_27
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 679
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6224ae4646fc330800000000000000
+      internalID: 3733313000703141629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_28
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 673
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717c9649038d24940800000000000000
+      internalID: 5279019416391632663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_29
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 7
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94b716e6bc2b23a0800000000000000
+      internalID: -6689203657472756582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_30
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 9
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da60bb17db7a73fe0800000000000000
+      internalID: -1209313542826948947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_31
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 13
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722d3721eeb7bdf60800000000000000
+      internalID: 8060172220551647783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Crystal Orb Unfolding Sequence2_32
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 0
+        width: 33
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1509a1f56b67070800000000000000
+      internalID: 8103865099083600371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Neon Crystal Orb Unfolding Sequence2_0: 1005856316064373295
+      Neon Crystal Orb Unfolding Sequence2_1: -2706268288611198519
+      Neon Crystal Orb Unfolding Sequence2_10: -188736792728702358
+      Neon Crystal Orb Unfolding Sequence2_11: 2855179165709506928
+      Neon Crystal Orb Unfolding Sequence2_12: 1814206123937715664
+      Neon Crystal Orb Unfolding Sequence2_13: -3622729789222782439
+      Neon Crystal Orb Unfolding Sequence2_14: 7752261445437345834
+      Neon Crystal Orb Unfolding Sequence2_15: -6405012190289341113
+      Neon Crystal Orb Unfolding Sequence2_16: -8818451551812106618
+      Neon Crystal Orb Unfolding Sequence2_17: 3607046292926867130
+      Neon Crystal Orb Unfolding Sequence2_18: 2639284703300210333
+      Neon Crystal Orb Unfolding Sequence2_19: -15070357359370086
+      Neon Crystal Orb Unfolding Sequence2_2: -7106389161853495641
+      Neon Crystal Orb Unfolding Sequence2_20: -5821224329700148810
+      Neon Crystal Orb Unfolding Sequence2_21: -485502520851594819
+      Neon Crystal Orb Unfolding Sequence2_22: -1084990597264756677
+      Neon Crystal Orb Unfolding Sequence2_23: -2747723390507703785
+      Neon Crystal Orb Unfolding Sequence2_24: -6417399950693346850
+      Neon Crystal Orb Unfolding Sequence2_25: 5760009920210330975
+      Neon Crystal Orb Unfolding Sequence2_26: -2611054821301347724
+      Neon Crystal Orb Unfolding Sequence2_27: 3733313000703141629
+      Neon Crystal Orb Unfolding Sequence2_28: 5279019416391632663
+      Neon Crystal Orb Unfolding Sequence2_29: -6689203657472756582
+      Neon Crystal Orb Unfolding Sequence2_3: -6135715746536586120
+      Neon Crystal Orb Unfolding Sequence2_30: -1209313542826948947
+      Neon Crystal Orb Unfolding Sequence2_31: 8060172220551647783
+      Neon Crystal Orb Unfolding Sequence2_32: 8103865099083600371
+      Neon Crystal Orb Unfolding Sequence2_4: 799249446060005349
+      Neon Crystal Orb Unfolding Sequence2_5: -7820810394017684553
+      Neon Crystal Orb Unfolding Sequence2_6: -540220995631225136
+      Neon Crystal Orb Unfolding Sequence2_7: -3541507637831752178
+      Neon Crystal Orb Unfolding Sequence2_8: -7612733272473694058
+      Neon Crystal Orb Unfolding Sequence2_9: -484096912847378821
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

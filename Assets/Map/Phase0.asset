@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34a9a081e1cf34e46a664dec6136a65b, type: 3}
+  m_Name: Phase0
+  m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.MapData
+  cellSize: 21
+  placements:
+  - room: {fileID: 11400000, guid: 5714049365f72bd43b7803ec6765c196, type: 2}
+    cell: {x: 0, y: 0}
+  - room: {fileID: 11400000, guid: a8eef54fe1ff84a4682d0e8b7fd92a64, type: 2}
+    cell: {x: 1, y: 0}
+  - room: {fileID: 11400000, guid: 8a8fbf76b1b46a44da43175fb2253b08, type: 2}
+    cell: {x: 2, y: 0}
+  - room: {fileID: 11400000, guid: cf56160f8d2734545b4719b57d1112bb, type: 2}
+    cell: {x: 3, y: 0}
+  - room: {fileID: 11400000, guid: 3902d7df84fd65c46af832a3b4689291, type: 2}
+    cell: {x: 1, y: 1}
+  - room: {fileID: 11400000, guid: d5b44711b86c3b4468949493e292be25, type: 2}
+    cell: {x: 2, y: 1}
+  - room: {fileID: 11400000, guid: cda3932261458cb42a2f4986cad5d45b, type: 2}
+    cell: {x: 2, y: -1}
+  - room: {fileID: 11400000, guid: c0f57d2cf60b35d49ba6e98c2cb541c4, type: 2}
+    cell: {x: 3, y: -1}
+  links:
+  - fromIndex: 0
+    fromDirection: 1
+    toIndex: 1
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 1
+    fromDirection: 0
+    toIndex: 4
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 1
+    fromDirection: 1
+    toIndex: 2
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 2
+    fromDirection: 1
+    toIndex: 3
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 2
+    fromDirection: 2
+    toIndex: 6
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 4
+    fromDirection: 1
+    toIndex: 5
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 5
+    fromDirection: 2
+    toIndex: 2
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 6
+    fromDirection: 1
+    toIndex: 7
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  - fromIndex: 7
+    fromDirection: 0
+    toIndex: 3
+    lockData: {fileID: 0}
+    symmetric: 0
+    doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
+    doorLocalOffset: {x: 0, y: 0, z: 0}
+  RoomPrefab: {fileID: 1697733668889996663, guid: 44a0fa47aba0d9e44938c4df5769321e, type: 3}
+  autoConnectAdjacent: 0

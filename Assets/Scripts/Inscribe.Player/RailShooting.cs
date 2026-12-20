@@ -1,0 +1,92 @@
+using Inscribe.Core;
+using UnityEngine;
+using Inscribe.ComboLogic;
+using Inscribe.Utility;
+namespace Inscribe.Player
+{
+    public class RailShooting
+    {
+        public bool railShotActive => CombosActive.IsActive(ComboType.RailShot);
+
+        public float railShotRange => PlayerStats.Instance.Range.Value;
+        public float railShotCooldownMultiplier = 1.7f;
+        public float railShotDamage => PlayerStats.Instance.AttackDamage.Value;
+        public LineRenderer beamRenderer;
+        public float beamVisualDuration = 0.08f;
+        public Timer beamVisualTimer;
+
+        private float _cooldownTimer;
+        private Camera _cam;
+
+        private Vector3 origin;
+        private Vector3 aimDir;
+
+        public RailShooting(LineRenderer beamRenderer)
+        {
+            this.beamRenderer = beamRenderer;
+        }
+
+        public void Awake()
+        {
+            if (beamRenderer != null) beamRenderer.enabled = false;
+            beamVisualTimer = new Timer();
+            _cam = Camera.main;
+            beamRenderer.positionCount = 2;
+            origin = PlayerScript.Instance.transform.position;
+        }
+
+        public void Update()
+        {
+            if (!railShotActive)
+                return;
+            aimDir = GetAimDirection();
+
+            beamVisualTimer.UpdateTimer();
+            _cooldownTimer -= Time.deltaTime;
+
+            if (Input.GetMouseButton(0) && _cooldownTimer <= 0f && railShotActive)
+            {
+                FireRailShot();
+            }
+            if (beamVisualTimer.Done)
+            {
+                beamRenderer.enabled = false;
+            }
+        }
+
+        private Vector3 GetAimDirection()
+        {
+            Vector3 mouseWorld = _cam.ScreenToWorldPoint(Input.mousePosition);
+            mouseWorld.z = origin.z;
+            Vector3 dir = mouseWorld - origin;
+            dir.z = 0f;
+            return dir.normalized;
+        }
+
+        private void FireRailShot()
+        {
+            _cooldownTimer = PlayerStats.Instance.Firerate.Value * railShotCooldownMultiplier;
+
+            var hits = Physics2D.RaycastAll(origin, aimDir, railShotRange);
+
+            foreach (var hit in hits)
+            {
+                if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
+                {
+                    damageable.TakeDamage(railShotDamage);
+                }
+            }
+
+            if (beamRenderer != null)
+                FlashBeam();
+        }
+
+        private void FlashBeam()
+        {
+            beamRenderer.SetPosition(0, origin);
+            beamRenderer.SetPosition(1, origin + aimDir * railShotRange);
+            beamRenderer.enabled = true;
+            beamVisualTimer.StartTimer(beamVisualDuration);
+        }
+    }
+}

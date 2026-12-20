@@ -1,0 +1,17 @@
+{
+    "name": "Inscribe.ComboLogic",
+    "rootNamespace": "Inscribe.ComboLogic",
+    "references": [
+        "GUID:0c8bb1916cfc0294bb8893c0e228153f",
+        "GUID:fa107a5deb759794da3b1903454ffd9d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

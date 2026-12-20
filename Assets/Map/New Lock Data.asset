@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbf9a727e1968e47827cb7ce7c2bc68, type: 3}
+  m_Name: New Lock Data
+  m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.LockData
+  requiredKeys:
+  - {fileID: 11400000, guid: ab49d5e3765d8384990a89b04d1b2959, type: 2}
+  requireAll: 1
+  consumesKeys: 0
