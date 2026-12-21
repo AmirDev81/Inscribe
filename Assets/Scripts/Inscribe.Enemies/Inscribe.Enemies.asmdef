@@ -3,18 +3,17 @@
     "rootNamespace": "Inscribe.Enemies",
     "references": [
         "GUID:0c8bb1916cfc0294bb8893c0e228153f",
-        "GUID:ac59374d317706d468d5d1d82d1c8523",
-        "GUID:41578ee487861a14ca1350106e8220bc",
         "GUID:846331e0f0dabd249b7c7265bf2638f0",
         "GUID:fa107a5deb759794da3b1903454ffd9d",
-        "GUID:05b17f075a9612a4cb1c9cafd881b9a4"
+        "GUID:05b17f075a9612a4cb1c9cafd881b9a4",
+        "GUID:41578ee487861a14ca1350106e8220bc"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
-    "autoReferenced": true,
+    "autoReferenced": false,
     "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false

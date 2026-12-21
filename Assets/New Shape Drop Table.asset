@@ -29,7 +29,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 2135962647348287759, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
     enemyPrefab: {fileID: 6501193376343984362, guid: 1eac3a439b6e440418abb68c5d745f0a, type: 3}
     enemyTier: 1
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -42,7 +42,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 6704424705895377926, guid: ed7bfec2ee9696f4c90cec70dc6e8965, type: 3}
     enemyPrefab: {fileID: 9217452728266432528, guid: a68abc4b375c3b042b2c80f359c8b901, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -56,7 +56,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 5951666151263720734, guid: 214aa05d08089e04f913079f3178f747, type: 3}
     enemyPrefab: {fileID: 6508278248960315551, guid: 25648e20cd002c04985043dbef49b2d0, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -69,7 +69,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 4525510868666559555, guid: 54d0dcb5e96969c4d86ba1dea4912bb9, type: 3}
     enemyPrefab: {fileID: 9171956696161118935, guid: 70fc6e28df9aacd488d1d54b62bc71c1, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -81,7 +81,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 748157660625142958, guid: ef059b0349c4e6c4aae96f4ac41fa697, type: 3}
     enemyPrefab: {fileID: 1330530235073288368, guid: 441d9607c9e58464dab04dd58fa73b73, type: 3}
     enemyTier: 1
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -107,7 +107,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 759332730927424691, guid: d657285fa19436148bb7aabcebb0c14b, type: 3}
     enemyPrefab: {fileID: 3321877944760786176, guid: 7f11d9d6333f8bd44b85be86818d07db, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -119,7 +119,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 8071775439222388193, guid: 50d4125bac612964e802cb2899f7b4cb, type: 3}
     enemyPrefab: {fileID: 5175757601861807848, guid: d96c9b3039ac14b439d7ee2c26a0ddab, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -132,7 +132,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 5477916449681505055, guid: 2bc4df522bc30e14893a73ed865a76fd, type: 3}
     enemyPrefab: {fileID: 3633201865027551480, guid: c4f2ebb27c6774a4180b81b4207c6eeb, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -145,7 +145,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 5895959950400744725, guid: 9d93c2305cb93cd4fb57725b8d69058f, type: 3}
     enemyPrefab: {fileID: 3892636149659710237, guid: 27cacd6a040d92d4fb00189d65a8e34a, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -158,7 +158,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 5338897255041845421, guid: eeaf3dac174acb04eb26423bbdcb2202, type: 3}
     enemyPrefab: {fileID: 7837114384871361335, guid: 4f219d5bc9615b640bfcf2f7442106fe, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
@@ -171,7 +171,7 @@ MonoBehaviour:
     pickupPrefab: {fileID: 748157660625142958, guid: 33d730c32e2cad94796488373c2aeae7, type: 3}
     enemyPrefab: {fileID: 1308574729444277709, guid: ed9b429e57e110d4c85b8b31981644f7, type: 3}
     enemyTier: 0
-    phase: 0
+    phase: 10
     groupMin: 1
     groupMax: 1
     shapeStats:
