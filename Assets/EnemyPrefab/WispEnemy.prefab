@@ -137,10 +137,12 @@ MonoBehaviour:
   _normalMoveSpeed: 2
   _maxHp: 20
   contactDamage: 1
-  contactDamageAmount: 5
+  contactDamageAmount: 10
   contactDamageInterval: 0.75
   followPlayer: 1
   followStopDistance: 0.5
+  shapeType: 0
+  bonusDropChance: 0.15
   vulnerableDuration: 2
   evasiveDuration: 1.5
   wobbleFrequency: 3

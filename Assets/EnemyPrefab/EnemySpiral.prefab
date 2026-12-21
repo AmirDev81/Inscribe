@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7437110441021706081
 Transform:
   m_ObjectHideFlags: 0
@@ -140,6 +140,8 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
+  shapeType: 0
+  bonusDropChance: 0.15
   startRadius: 4
   minRadius: 0.6
   radiusShrinkPerSecond: 0.45

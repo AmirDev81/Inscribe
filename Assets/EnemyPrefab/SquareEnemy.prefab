@@ -134,16 +134,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KitingEnemy2D
   _normalMoveSpeed: 2
-  _minApproachDistance: 5
   _maxHp: 20
   contactDamage: 0
   contactDamageAmount: 5
   contactDamageInterval: 0.75
-  retreatRange: 3.5
+  followPlayer: 0
+  followStopDistance: 3
+  shapeType: 0
+  bonusDropChance: 0.15
+  retreatRange: 2
   retreatOvershoot: 1
   approachSpeed: 2
   retreatSpeed: 2.5
-  turnSpeed: 720
+  turnSpeed: 1000
   arrivalThreshold: 0.1
   fireRate: 2.5
   rotationTolerance: 10

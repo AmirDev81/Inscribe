@@ -9,11 +9,12 @@ namespace Inscribe.Map
     {
         public static Room CurrentRoom { get; private set; }
         public RoomBuilder roomBuilder;
-        public string Id => data.roomId;
+        public int Id => data.roomId;
         public DoorControl GetDoor(Direction d) => doors[(int)d];
 
-
         private RoomData data;
+
+        public RoomData DATA => data;
 
         [SerializeField] private DoorControl[] doors = new DoorControl[4];
         [SerializeField] private Connection[] connections = new Connection[4];

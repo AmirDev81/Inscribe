@@ -130,8 +130,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShell
   _normalMoveSpeed: 1
-  _approachDistance: 2
-  _maxHp: 35
+  _maxHp: 45
+  contactDamage: 0
+  contactDamageAmount: 5
+  contactDamageInterval: 0.75
+  followPlayer: 0
+  followStopDistance: 1
+  shapeType: 0
+  bonusDropChance: 0.15
   openDuration: 2
   closeDuration: 5
   anim: {fileID: 4870820739416643586}

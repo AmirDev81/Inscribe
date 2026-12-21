@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Inscribe.Map
@@ -7,6 +8,7 @@ namespace Inscribe.Map
     {
         [SerializeField] private MapData map;
         [SerializeField] private Room startRoom;
+        [SerializeField] private Transform player;
 
         private readonly List<Room> spawned = new();
         public IReadOnlyList<Room> Rooms => spawned;
@@ -22,10 +24,14 @@ namespace Inscribe.Map
             {
                 var go = Instantiate(map.RoomPrefab, transform);
                 go.transform.localPosition = new Vector3(p.cell.x * map.cellSize, p.cell.y * map.cellSize);
+
+
+
                 var goRoom = go.GetComponent<Room>();
                 goRoom.SetRoomData(p.room);
                 spawned.Add(goRoom);
             }
+            
 
             foreach (var link in map.links)
             {
@@ -53,6 +59,12 @@ namespace Inscribe.Map
             if (map.autoConnectAdjacent) AutoConnect();
 
             startRoom = spawned.Count > 0 ? spawned[0] : null;
+
+            var spawnroom = spawned.Where(r => r.DATA.roomId == 0).FirstOrDefault();
+            if (spawnroom != null)
+            {
+                player.position = spawnroom.transform.position;
+            }
         }
         private void AutoConnect()
         {

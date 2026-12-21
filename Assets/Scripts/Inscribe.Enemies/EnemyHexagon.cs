@@ -8,14 +8,9 @@ namespace Inscribe.Enemies
     {
         [Header("Stats")]
         public float shieldRotationSpeed = 90f;
-
-        [Range(0f, 1f)] public float shieldDamageMultiplier = 0.1f;
-
         public float damageMultiplier = 1;
-
         public Transform shieldVisual;
         public float shieldVisualAngleOffset = 0f;
-
         float shieldAngle;
 
         void Awake()

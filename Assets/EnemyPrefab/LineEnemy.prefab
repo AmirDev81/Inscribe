@@ -80,10 +80,12 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
+  shapeType: 0
+  bonusDropChance: 0.15
   patrolHalfExtent: 3
   extendEverySeconds: 1
   extendDuration: 0.8
-  extendedLength: 6
+  extendedLength: 10
   extendDamage: 10
   extendHitRadius: 0.6
   beamVisual: {fileID: 1881421004090238753}
