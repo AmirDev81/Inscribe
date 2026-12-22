@@ -144,6 +144,7 @@ MonoBehaviour:
   direction: 1
   travelDistance: 3
   duration: 1
+  passingMargin: 1.5
   door: {fileID: 1609237696739082774}
 --- !u!1 &4513006661589792854
 GameObject:

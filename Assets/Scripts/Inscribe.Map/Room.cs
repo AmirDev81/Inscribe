@@ -8,6 +8,7 @@ namespace Inscribe.Map
     public class Room : MonoBehaviour
     {
         public static Room CurrentRoom { get; private set; }
+        public static void SetCurrentRoom(Room room) => CurrentRoom = room;
         public RoomBuilder roomBuilder;
         public int Id => data.roomId;
         public DoorControl GetDoor(Direction d) => doors[(int)d];
@@ -43,11 +44,23 @@ namespace Inscribe.Map
 
             foreach (var b in behaviors) b.OnTick(this, Time.deltaTime);
         }
+        public bool TryOpen(Direction d, IReadOnlyCollection<KeyData> held)
+        {
+            var c = connections[(int)d];
+            if (c == null || c.room == null) return false;
+            if (CurrentRoom != null && CurrentRoom != this) return false;
+            if (!c.TryUnlock(held)) return false;
+            var door = GetDoor(d);
+            if (door != null) door.Open();
+            return true;
+        }
+
         public bool TryMove(Direction d, IReadOnlyCollection<KeyData> held, out Room dest)
         {
             dest = null;
             var c = connections[(int)d];
             if (c == null || c.room == null) return false;
+            if (CurrentRoom != null && CurrentRoom != this) return false;
             if (!c.TryUnlock(held)) return false;
             var door = GetDoor(d);
             if (door != null && !door.IsOpen) door.Open();

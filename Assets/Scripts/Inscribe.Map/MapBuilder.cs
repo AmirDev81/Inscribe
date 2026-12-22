@@ -65,6 +65,7 @@ namespace Inscribe.Map
             {
                 player.position = spawnroom.transform.position;
             }
+            Room.SetCurrentRoom(spawnroom ?? startRoom);
         }
         private void AutoConnect()
         {
@@ -110,9 +111,20 @@ namespace Inscribe.Map
             foreach (var doorSide in doorSides)
             {
                 if (doorSide.Direction == link.fromDirection)
+                {
                     doorSide.SetRoom(a);
+                    if (link.symmetric)
+                        doorSide.SetTransition(b, link.fromDirection.Opposite());
+                }
+                else if (doorSide.Direction == link.fromDirection.Opposite())
+                {
+                    doorSide.SetRoom(b);
+                    doorSide.SetTransition(a, link.fromDirection);
+                }
                 else
+                {
                     doorSide.enabled = false;
+                }
             }
 
             a.SetDoor(link.fromDirection, door);

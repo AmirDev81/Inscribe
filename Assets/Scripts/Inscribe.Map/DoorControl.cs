@@ -7,14 +7,19 @@ namespace Inscribe.Map
         [SerializeField] private Direction direction;
         [SerializeField] private float travelDistance = 3f;
         [SerializeField] private float duration = 1f;
+        [SerializeField] private float passingMargin = 1f;
 
         [SerializeField] private Transform door;
 
         public bool IsOpen { get; private set; }
         public bool IsMoving { get; private set; }
+        public bool IsOpenOrOpening => IsOpen || (IsMoving && _targetOpen);
+        public float PassingMargin => Mathf.Max(0f, passingMargin);
 
         private Vector3 _fromPos;
         private Vector3 _toPos;
+        private Vector3 _closedPos;
+        private bool _closedPosSet;
         private bool _targetOpen;
         private Timer _timer;
 
@@ -39,9 +44,31 @@ namespace Inscribe.Map
             }
         }
 
-        public void Open() { if (!IsMoving && !IsOpen) StartMove(true); }
-        public void Close() { if (!IsMoving && IsOpen) StartMove(false); }
-        public void Toggle() { if (!IsMoving) StartMove(!IsOpen); }
+        public void Open()
+        {
+            if (IsMoving)
+            {
+                if (!_targetOpen) StartMove(true);
+                return;
+            }
+            if (!IsOpen) StartMove(true);
+        }
+
+        public void Close()
+        {
+            if (IsMoving)
+            {
+                if (_targetOpen) StartMove(false);
+                return;
+            }
+            if (IsOpen) StartMove(false);
+        }
+
+        public void Toggle()
+        {
+            if (IsMoving) StartMove(!_targetOpen);
+            else StartMove(!IsOpen);
+        }
 
         private Vector3 Offset() => direction switch
         {
@@ -54,9 +81,15 @@ namespace Inscribe.Map
 
         private void StartMove(bool toOpen)
         {
+            if (!_closedPosSet)
+            {
+                _closedPos = door.position;
+                _closedPosSet = true;
+            }
             _fromPos = door.position;
-            _toPos = _fromPos + (toOpen ? Offset() : -Offset());
+            _toPos = toOpen ? _closedPos + Offset() : _closedPos;
             _targetOpen = toOpen;
+            IsOpen = false;
             _timer.StartTimer(duration);
             IsMoving = true;
         }
