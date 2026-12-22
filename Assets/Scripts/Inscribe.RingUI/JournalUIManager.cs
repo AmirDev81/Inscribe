@@ -24,15 +24,22 @@ namespace Inscribe.RingUI
             JournalPanel.enabled = false;
         }
 
+        private void OnDestroy()
+        {
+            PauseController.SetPaused(PauseSource.Journal, false);
+        }
+
         public void OpenJournal()
         {
             JournalPanel.enabled = true;
+            PauseController.SetPaused(PauseSource.Journal, true);
             Refresh();
         }
 
         public void CloseJournal()
         {
             JournalPanel.enabled = false;
+            PauseController.SetPaused(PauseSource.Journal, false);
         }
 
         public void ToggleJournal()
@@ -49,6 +56,7 @@ namespace Inscribe.RingUI
 
         public void Refresh()
         {
+            discoveredCount = 0;
             var filtered = activeFilter.HasValue
                 ? allRecipes.FindAll(r => r.category == (Inscribe.ComboLogic.ComboCategory)activeFilter.Value)
                 : allRecipes;

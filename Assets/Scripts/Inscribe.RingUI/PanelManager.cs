@@ -12,17 +12,23 @@ namespace Inscribe.RingUI
             RingPanel.enabled = false;
             JournalPanel.enabled = false;
         }
-        private void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.I)) ToggleRingPanel(!RingPanel.enabled);
-            Time.timeScale = RingPanel.enabled || JournalPanel.enabled ? 0f : 1.0f;
-        }
 
         public void ToggleRingPanel(bool toggle)
         {
             RingPanel.enabled = toggle;
+            PauseController.SetPaused(PauseSource.Ring, toggle);
             if (!toggle) Inventory.Instance.DumpLeftover();
         }
-        public void ToggleJournalPanel(bool toggle) => JournalPanel.enabled = toggle;
+        public void ToggleJournalPanel(bool toggle)
+        {
+            JournalPanel.enabled = toggle;
+            PauseController.SetPaused(PauseSource.Journal, toggle);
+        }
+
+        private void OnDestroy()
+        {
+            PauseController.SetPaused(PauseSource.Ring, false);
+            PauseController.SetPaused(PauseSource.Journal, false);
+        }
     }
 }

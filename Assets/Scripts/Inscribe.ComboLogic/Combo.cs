@@ -1,6 +1,7 @@
 using Inscribe.Core;
 using Inscribe.Shapes;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Inscribe.ComboLogic
 {
@@ -25,11 +26,23 @@ namespace Inscribe.ComboLogic
 
         public bool isActive { get; private set; }
 
-        public Combo(ComboRecipe recipe)
+        public Combo(ComboRecipe recipe, PlayerStats stats)
         {
             Recipe = recipe;
+
             foreach (var s in recipe.statModifiers)
-                modifiers.Add(UpgradedStatModifier.GetModifier(PlayerStats.Instance.TargetStat(s.statType), s.modifierType, s.amount));
+            {
+                if (s == null) continue;
+
+                Stat stat = stats != null ? stats.TargetStat(s.statType) : null;
+                if (stat == null)
+                {
+                    Debug.LogWarning($"[Combo] '{recipe.name}' references stat {s.statType}, which has no backing stat.", recipe);
+                    continue;
+                }
+
+                modifiers.Add(UpgradedStatModifier.GetModifier(stat, s.modifierType, s.amount));
+            }
         }
 
         public bool isSameCombo(ShapeTypes shape1, ShapeTypes shape2)

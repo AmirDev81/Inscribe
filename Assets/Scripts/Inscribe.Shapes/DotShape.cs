@@ -5,12 +5,27 @@ namespace Inscribe.Shapes
 {
     public class DotShape : Shape
     {
-        public DotShape(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType)
+        private readonly PlayerStats stats;
+
+        public DotShape(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
         {
             type = shapeType;
             Icon = icon;
+            this.stats = stats;
+
             foreach (var s in shapeStat)
-                modifiers.Add(UpgradedStatModifier.GetModifier(PlayerStats.Instance.TargetStat(s.statType), s.modifierType, s.amount));
+            {
+                if (s == null || stats == null) continue;
+
+                Stat stat = stats.TargetStat(s.statType);
+                if (stat == null)
+                {
+                    Debug.LogWarning($"[DotShape] Shape {shapeType} references stat {s.statType}, which has no backing stat.", s);
+                    continue;
+                }
+
+                modifiers.Add(UpgradedStatModifier.GetModifier(stat, s.modifierType, s.amount));
+            }
         }
 
         public override void DoubleStats()
@@ -30,17 +45,14 @@ namespace Inscribe.Shapes
 
         public void ApplyDamage(float amount)
         {
-            var diff = PlayerStats.Instance.ProjectileDamagePercent.Count - PlayerStats.Instance.ProjectileCount.Value;
-            if (diff < 0)
-            {
-                for (int i = 0; i < -diff; i++)
-                    PlayerStats.Instance.AddProjectile(0);
-            }
+            if (stats == null) return;
 
-            for (int i = 1; i < PlayerStats.Instance.ProjectileCount.Value; i++)
-            {
-                PlayerStats.Instance.ProjectileDamagePercent[i] = new Stat(amount, AllStats.ProjectileDamagePercent);
-            }
+            int projectileCount = Mathf.Max(1, (int)stats.ProjectileCount.Value);
+            while (stats.ProjectileDamagePercent.Count < projectileCount)
+                stats.AddProjectile(0f);
+
+            for (int i = 1; i < projectileCount; i++)
+                stats.ProjectileDamagePercent[i] = new Stat(amount, AllStats.ProjectileDamagePercent);
         }
 
         public override void NormalizeStats()

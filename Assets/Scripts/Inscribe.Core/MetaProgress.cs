@@ -53,15 +53,18 @@ namespace Inscribe.Core
 
         private static void Save()
         {
-            PlayerPrefs.SetInt(EssenceKey, Essence);
-            PlayerPrefs.SetInt(UnlockStepKey, UnlockedStep);
-            PlayerPrefs.Save();
+            SaveService.SetInt(EssenceKey, Essence);
+            SaveService.SetInt(UnlockStepKey, UnlockedStep);
+            SaveService.Flush();
         }
 
         private static void Load()
         {
-            Essence = PlayerPrefs.GetInt(EssenceKey, 0);
-            UnlockedStep = PlayerPrefs.GetInt(UnlockStepKey, 0);
+            Essence = SaveService.GetInt(EssenceKey, 0);
+            UnlockedStep = SaveService.GetInt(UnlockStepKey, 0);
         }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ReloadStatics() => Load();
     }
 }

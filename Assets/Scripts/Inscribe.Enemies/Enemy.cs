@@ -12,6 +12,7 @@ namespace Inscribe.Enemies
         public RoomEnemySpawner spawner { get; private set; }
 
         [SerializeField] protected float _normalMoveSpeed;
+        [SerializeField] protected float _minApproachDistance;
         [SerializeField] protected float _maxHp;
 
         protected Vector3 playerPosition => PlayerScript.Instance.transform.position;
@@ -19,6 +20,7 @@ namespace Inscribe.Enemies
         protected Rigidbody2D rb;
         protected SpriteRenderer spriteRenderer;
 
+        private bool isDead;
 
         [Header("Contact Damage")]
         [SerializeField] protected bool contactDamage;
@@ -46,21 +48,20 @@ namespace Inscribe.Enemies
         public void SetSpawner(RoomEnemySpawner spawner) => this.spawner = spawner;
         protected virtual void ModifyHp(float value)
         {
-            hp += value;
-            hp = Mathf.Clamp(hp, 0, _maxHp);
-            if (hp <= 0f) Die();
+            if (isDead) return;
+
+            hp = Mathf.Clamp(hp + value, 0, _maxHp);
+            if (hp <= 0f)
+            {
+                isDead = true;
+                Die();
+            }
         }
 
-        public virtual void Flash()
-        {
-            if (this == null)
-                return;
-            StartCoroutine(FlashEnum());
-        }
+        public virtual void Flash() => StartCoroutine(FlashEnum());
+
         public IEnumerator FlashEnum()
         {
-            if (spriteRenderer == null)
-                yield break;
             spriteRenderer.color = Color.red;
             yield return new WaitForSeconds(0.08f);
             spriteRenderer.color = Color.white;
@@ -69,8 +70,8 @@ namespace Inscribe.Enemies
         protected virtual void Die()
         {
             spawner?.NotifyEnemyDeath(shapeType, bonusDropChance, transform.position);
-            Destroy(gameObject);
             spawner?.IncrementEnemiesDied();
+            Destroy(gameObject);
         }
 
         protected float DistanceToTarget(Vector2 target) => Vector2.Distance(transform.position, target);
@@ -98,8 +99,11 @@ namespace Inscribe.Enemies
 
         public virtual void TakeDamage(float damage)
         {
+            if (isDead) return;
+
             ModifyHp(-damage);
-            Flash();
+            if (!isDead)
+                Flash();
         }
 
         protected virtual void OnTriggerStay2D(Collider2D collider)

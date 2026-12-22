@@ -156,3 +156,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 094ce0d58043b27409eaed548190ab78, type: 2}
   - {fileID: 11400000, guid: b89fe21a263c42b4faaea64987b693ca, type: 2}
   - {fileID: 11400000, guid: b022fdd91c69a2f42b3c57932c96af11, type: 2}
+  dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}

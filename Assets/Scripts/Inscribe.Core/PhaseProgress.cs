@@ -11,7 +11,7 @@ namespace Inscribe.Core
 
         static PhaseProgress()
         {
-            CurrentPhase = Mathf.Clamp(PlayerPrefs.GetInt(PhaseKey, 1), 1, MaxPhase);
+            CurrentPhase = Mathf.Clamp(SaveService.GetInt(PhaseKey, 1), 1, MaxPhase);
         }
 
         public static bool HasReached(int phase) => phase <= CurrentPhase;
@@ -34,8 +34,14 @@ namespace Inscribe.Core
 
         private static void Save()
         {
-            PlayerPrefs.SetInt(PhaseKey, CurrentPhase);
-            PlayerPrefs.Save();
+            SaveService.SetInt(PhaseKey, CurrentPhase);
+            SaveService.Flush();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ReloadStatics()
+        {
+            CurrentPhase = Mathf.Clamp(SaveService.GetInt(PhaseKey, 1), 1, MaxPhase);
         }
     }
 }

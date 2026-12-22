@@ -1,17 +1,17 @@
 using Inscribe.Core;
 using UnityEngine;
 using Inscribe.Utility;
-using Inscribe.ComboLogic;
 namespace Inscribe.Player
 {
     public class PlayerShieldManager
     {
         private float shield, shieldRegen, maxShield;
         private Timer shieldRegenTimer;
-        private bool fortressActive => CombosActive.IsActive(ComboType.Fortress);
+        public bool FortressActive { get; private set; }
 
         public void SetFortress(bool toggle)
         {
+            FortressActive = toggle;
             if (toggle) SetMaxShield();
         }
         public void Start()
@@ -29,9 +29,9 @@ namespace Inscribe.Player
 
         public void Update()
         {
-            PlayerScript.Instance.uiManager.ModifyShieldUI(shield, maxShield, shieldRegen);
+            PlayerScript.Instance.uiManager.ModifyShieldUI(shield, maxShield, shieldRegen, FortressActive);
 
-            if (fortressActive)
+            if (FortressActive)
                 ModifyShield();
         }
 

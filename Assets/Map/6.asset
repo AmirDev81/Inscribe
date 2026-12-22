@@ -16,4 +16,5 @@ MonoBehaviour:
   displayName: NormalRoom
   description: 
   prefab: {fileID: 5579969705381841386, guid: 38eefb19133259642ab0cdf4b7b9b334, type: 3}
-  behaviors: []
+  behaviors:
+  - {fileID: 11400000, guid: 86fe30fa62e84c6ca98a570f5b00825c, type: 2}

@@ -68,9 +68,10 @@ namespace Inscribe.Core
             dirty = true;
         }
 
-        public void ResetModifiers()
+        public virtual void ResetModifiers()
         {
             modifiers.Clear();
+            dirty = true;
         }
 
         protected virtual void Recalculate()

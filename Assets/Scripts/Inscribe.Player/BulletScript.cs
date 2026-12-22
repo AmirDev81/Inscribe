@@ -10,9 +10,6 @@ namespace Inscribe.Player
         private Rigidbody2D _rb;
         private float damageMultiplier = 1;
 
-        private bool novaActive => CombosActive.IsActive(ComboType.Nova);
-        private bool razorActive => CombosActive.IsActive(ComboType.Razor);
-
         public void SetDamageMultiplier(float multiplier)
         {
             damageMultiplier = multiplier;
@@ -25,29 +22,44 @@ namespace Inscribe.Player
 
         void Update()
         {
-            _rb.AddForce(transform.right * _stats.ProjectileSpeed.Value);
-
             if (Vector2.Distance(PlayerScript.Instance.transform.position, transform.position) > PlayerStats.Instance.Range.Value)
                 Destroy(gameObject);
+        }
+
+        private void FixedUpdate()
+        {
+            // Physics forces belong in FixedUpdate; applying them in Update made bullet speed frame-rate dependent.
+            if (_rb != null)
+                _rb.AddForce(transform.right * _stats.ProjectileSpeed.Value);
         }
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("enemy"))
             {
-                bool isCrit = Random.value < _stats.CritChance.Value;
+                var stats = _stats;
+                bool isCrit = Random.value < stats.CritChance.Value;
+                float baseDamage = isCrit ? stats.AttackDamage.Value * stats.CritDamage.Value : stats.AttackDamage.Value;
 
-                var damage = !isCrit ? _stats.AttackDamage.Value : _stats.AttackDamage.Value * _stats.CritDamage.Value;
+                var hit = new BulletHitInfo
+                {
+                    IsCrit = isCrit,
+                    BaseDamage = baseDamage,
+                    FinalDamage = baseDamage * damageMultiplier,
+                    Position = transform.position,
+                };
 
-                float razorMultiplier = isCrit && razorActive ? 1.12f : 1f;
-                bool pierce = isCrit && razorActive ? true : false;
+                var combos = PlayerScript.Instance != null ? PlayerScript.Instance.Combos : null;
+                if (combos != null)
+                    combos.ModifyBulletHit(hit);
 
-                if (novaActive && isCrit)
-                    Explode(transform.position, damage);
+                if (hit.Explode)
+                    Explode(hit.Position, hit.ExplosionDamage);
 
-                collision.GetComponent<IDamageable>().TakeDamage(damage * damageMultiplier * razorMultiplier);
+                if (collision.TryGetComponent<IDamageable>(out var damageable))
+                    damageable.TakeDamage(hit.FinalDamage);
 
-                if (!pierce)
+                if (!hit.Pierce)
                     Destroy(gameObject);
             }
 

@@ -12,7 +12,6 @@ namespace Inscribe.Player
     {
         public bool isMoving => _movementInput.magnitude > 0;
         public float MaxHP => maxHp;
-        public void SetNegateDamage(bool negateDamage) => this.negateDamage = negateDamage;
 
         public PlayerUIManger uiManager;
 
@@ -21,13 +20,20 @@ namespace Inscribe.Player
         private Rigidbody2D _rb2d;
         private Vector2 _movementInput;
         private float hp, maxHp, _moveSpeed;
-        private bool negateDamage = false;
         public DashManager _dashManager;
         public PlayerShieldManager _shieldManager = new PlayerShieldManager();
         public SpriteRenderer spriteRenderer;
 
         private readonly HashSet<KeyData> _heldKeys = new HashSet<KeyData>();
         public IReadOnlyCollection<KeyData> HeldKeys => _heldKeys;
+
+        private ComboRuntime _combos;
+        public ComboRuntime Combos => _combos;
+
+        private void Awake()
+        {
+            _combos = new ComboRuntime();
+        }
 
         private void Start()
         {
@@ -38,17 +44,24 @@ namespace Inscribe.Player
             _dashManager = new DashManager(this, _rb2d, GetComponent<SpriteRenderer>());
             _dashManager.Start();
             _shieldManager.Start();
-            CombosActive.OnComboToggled += HandleComboToggled;
+            RegisterComboEffects();
             MaxHpStat.OnMaxHpChanged += SetMaxHp;
+        }
+
+        private void RegisterComboEffects()
+        {
+            _combos.Register(ComboType.Nova, new NovaEffect());
+            _combos.Register(ComboType.Razor, new RazorEffect());
+            _combos.Register(ComboType.Barrage, new BarrageEffect());
+            _combos.Register(ComboType.Fortress, new FortressEffect(this));
+            _combos.Register(ComboType.Bastion, new BastionEffect());
+            _combos.Register(ComboType.Regrowth, new RegrowthEffect());
+            _combos.Register(ComboType.Blink, new BlinkEffect());
+            _combos.Register(ComboType.Phase, new PhaseEffect());
         }
 
         private void Update()
         {
-
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                MetaProgress.AddEssence(2);
-            }
             essence.SetText($"Essence: {MetaProgress.Essence}");
 
             _dashManager.Update();
@@ -60,23 +73,19 @@ namespace Inscribe.Player
         private void FixedUpdate() => Move();
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("enemy"))
-            {
-                if (CombosActive.IsActive(ComboType.Phase) && _dashManager.isDashing())
-                {
-                    if (collision.TryGetComponent<IDamageable>(out var damageable))
-                        damageable.TakeDamage(PlayerStats.Instance.AttackDamage.Value * 0.5f);
-                }
-            }
+            if (!_dashManager.IsDashing) return;
+            if (!collision.CompareTag("enemy")) return;
+
+            if (collision.TryGetComponent<IDamageable>(out var damageable))
+                _combos.NotifyDashContact(damageable);
         }
-        private void OnDestroy() => MaxHpStat.OnMaxHpChanged -= SetMaxHp;
+        private void OnDestroy()
+        {
+            MaxHpStat.OnMaxHpChanged -= SetMaxHp;
+            _combos?.Dispose();
+        }
 
         public void AddKey(KeyData key) => _heldKeys.Add(key);
-        private void HandleComboToggled(ComboType type, bool toggle)
-        {
-            if (type == ComboType.Fortress) SetFortress(toggle);
-            if (type == ComboType.Bastion) SetNegateDamage(toggle);
-        }
 
         private void ModifyHP()
         {
@@ -91,7 +100,7 @@ namespace Inscribe.Player
             if (PlayerMovementModifier.IsInverted)
                 input = -input;
 
-            if (_dashManager.isDashing() && !CombosActive.IsActive(ComboType.Blink))
+            if (_dashManager.IsDashing && _dashManager.OverridesMovement)
                 _rb2d.linearVelocity = _dashManager.DashDirection * _moveSpeed;
             else
                 _rb2d.linearVelocity = input * _moveSpeed;
@@ -101,27 +110,26 @@ namespace Inscribe.Player
         public void TakeDamage(float damage)
         {
             if (_dashManager.IsInvisincible) return;
-            if (negateDamage)
+
+            var stats = PlayerStats.Instance;
+            float reduction = stats.DamageReduction.Value;
+            var info = new IncomingDamage
             {
-                negateDamage = false;
-                return;
-            }
+                RawDamage = damage,
+                DamageReduction = reduction,
+                FinalDamage = (damage - stats.Armor.Value) * (1f - reduction),
+            };
 
-            var damageTaken = (damage - PlayerStats.Instance.Armor.Value) * (1 - PlayerStats.Instance.DamageReduction.Value);
+            _combos.ApplyIncomingDamage(info);
 
-            if (CombosActive.IsActive(ComboType.Regrowth))
-            {
-                var afterPercentOnly = damage * (1 - PlayerStats.Instance.DamageReduction.Value);
-                if (afterPercentOnly < 7)
-                {
-                    hp += 2;
-                    return;
-                }
-            }
+            if (info.Heal > 0f)
+                hp += info.Heal;
+            if (info.Cancelled) return;
 
-            if (CombosActive.IsActive(ComboType.Fortress))
-                _shieldManager.TakeDamageOnShield(damageTaken);
-            else TakePureDamage(damageTaken);
+            if (info.UseShield)
+                _shieldManager.TakeDamageOnShield(info.FinalDamage);
+            else
+                TakePureDamage(info.FinalDamage);
         }
 
         public void TakePureDamage(float damage)
@@ -132,7 +140,7 @@ namespace Inscribe.Player
 
         public void SetMaxHp(float maxHp)
         {
-            var p = hp / this.maxHp;
+            var p = this.maxHp > 0 ? hp / this.maxHp : 1f;
             this.maxHp = PlayerStats.Instance.MaxHealth.Value;
             hp = p * this.maxHp;
             _shieldManager.SetMaxShield();

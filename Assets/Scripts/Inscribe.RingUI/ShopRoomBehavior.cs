@@ -57,13 +57,14 @@ namespace Inscribe.RingUI
         public override void OnExit(Room room)
         {
             ShopUIManager.Instance?.HideStock();
+            ShopUIManager.Instance?.HideButton(false);
         }
 
         public bool TryBuyShape(ShapeEntry stock)
         {
             if (!PlayerStats.Instance.TrySpendShards(stock.price)) return false;
 
-            var item = ShapeFactory.Create(stock.shapeType, stock.icon, stock.shapeStats);
+            var item = ShapeFactory.Create(stock.shapeType, stock.icon, stock.shapeStats, PlayerStats.Instance);
             Inventory.Instance.Add(item);
 
             currentShapeStock.Remove(stock);
@@ -75,7 +76,7 @@ namespace Inscribe.RingUI
         {
             if (!PlayerStats.Instance.TrySpendShards(stock.price)) return false;
 
-            var combo = new Combo(stock.recipe);
+            var combo = new Combo(stock.recipe, PlayerStats.Instance);
             Inventory.Instance.AddCombo(combo);
 
             currentFragmentStock.Remove(stock);

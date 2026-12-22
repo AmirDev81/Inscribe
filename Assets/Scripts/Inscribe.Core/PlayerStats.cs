@@ -1,10 +1,12 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+
 namespace Inscribe.Core
 {
     public class PlayerStats : Singleton<PlayerStats>
     {
+        public const int StartingShards = 20;
+
         public Stat AttackDamage { get; private set; }
         public Stat Firerate { get; private set; }
         public Stat MaxHealth { get; private set; }
@@ -22,13 +24,17 @@ namespace Inscribe.Core
         public Stat DashDistance { get; private set; }
         public Stat DashCharge { get; private set; }
         public Stat DashInvincibility { get; private set; }
+
+        /// <summary>Damage multiplier for each extra projectile fired by a single shot (index 0 = first bullet).</summary>
         public List<Stat> ProjectileDamagePercent { get; private set; } = new List<Stat>();
 
-        public int RoomCleared;
+        public int RoomCleared { get; private set; }
 
-        public int Shards { get; private set; } = 20;
+        public int Shards { get; private set; } = StartingShards;
 
-        List<Stat> AllStatsList;
+        private readonly Dictionary<AllStats, Stat> statLookup = new();
+        private readonly List<Stat> allStats = new();
+        private FlatModifier roomHpRegenModifier;
 
         public void ModifyRoomCleared(int value)
         {
@@ -39,6 +45,14 @@ namespace Inscribe.Core
         public void AddProjectile(float p)
         {
             ProjectileDamagePercent.Add(new Stat(p, AllStats.ProjectileDamagePercent));
+        }
+
+        /// <summary>Safe lookup of a bullet's damage multiplier; never throws on out-of-range indices.</summary>
+        public float GetProjectileDamageMultiplier(int index)
+        {
+            if (ProjectileDamagePercent.Count == 0) return 1f;
+            int clamped = Mathf.Clamp(index, 0, ProjectileDamagePercent.Count - 1);
+            return ProjectileDamagePercent[clamped].Value;
         }
 
         public void ModifyShards(int value)
@@ -54,6 +68,20 @@ namespace Inscribe.Core
             return true;
         }
 
+        /// <summary>Resets everything that belongs to a single run. Meta progress lives elsewhere.</summary>
+        public void ResetRun()
+        {
+            RoomCleared = 0;
+            Shards = StartingShards;
+            if (allStats.Count == 0) return;
+
+            foreach (var stat in allStats)
+                stat.ResetModifiers();
+            foreach (var stat in ProjectileDamagePercent)
+                stat.ResetModifiers();
+
+            UpdateHpRegen();
+        }
 
         private void Awake()
         {
@@ -76,27 +104,35 @@ namespace Inscribe.Core
             DashInvincibility = new Stat(0.25f, AllStats.DashInvincibility);
             ProjectileDamagePercent.Add(new Stat(1f, AllStats.ProjectileDamagePercent));
 
-            AllStatsList = new List<Stat> { AttackDamage, Firerate, MaxHealth, MoveSpeed, CritChance, CritDamage, ProjectileSpeed, Range, ProjectileCount, Armor,
-            HPRegen, HPRegenPerRoom, DamageReduction, DashCooldown, DashDistance, DashCharge, DashInvincibility,ProjectileDamage()};
+            allStats.AddRange(new[]
+            {
+                AttackDamage, Firerate, MaxHealth, MoveSpeed, CritChance, CritDamage,
+                ProjectileSpeed, Range, ProjectileCount, Armor, HPRegen, HPRegenPerRoom,
+                DamageReduction, DashCooldown, DashDistance, DashCharge, DashInvincibility,
+                ProjectileDamagePercent[0]
+            });
 
+            foreach (var stat in allStats)
+                statLookup[stat.statType] = stat;
         }
 
+        /// <summary>Returns the stat for a type, or null if the type has no single backing stat.</summary>
         public Stat TargetStat(AllStats statType)
         {
-            return AllStatsList.Where(t => t.statType == statType).FirstOrDefault();
+            if (statLookup.TryGetValue(statType, out var stat))
+                return stat;
 
+            if (statType == AllStats.ProjectileDamagePercent && ProjectileDamagePercent.Count > 0)
+                return ProjectileDamagePercent[0];
+
+            return null;
         }
-
-        public Stat ProjectileDamage()
-        {
-            return ProjectileDamagePercent[(int)ProjectileCount.Value - 1];
-        }
-
 
         public void UpdateHpRegen()
         {
-            HPRegen.ResetModifiers();
-            new FlatModifier(HPRegen, RoomCleared * HPRegenPerRoom.Value).Apply();
+            roomHpRegenModifier?.Remove();
+            roomHpRegenModifier = new FlatModifier(HPRegen, RoomCleared * HPRegenPerRoom.Value);
+            roomHpRegenModifier.Apply();
         }
     }
 }

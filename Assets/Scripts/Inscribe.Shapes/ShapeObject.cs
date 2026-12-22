@@ -6,13 +6,24 @@ namespace Inscribe.Shapes
 {
     public class ShapeObject : Shape
     {
-        public ShapeObject(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType)
+        public ShapeObject(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
         {
             type = shapeType;
             Icon = icon;
 
             foreach (var s in shapeStat)
-                modifiers.Add(UpgradedStatModifier.GetModifier(PlayerStats.Instance.TargetStat(s.statType), s.modifierType, s.amount));
+            {
+                if (s == null || stats == null) continue;
+
+                Stat stat = stats.TargetStat(s.statType);
+                if (stat == null)
+                {
+                    Debug.LogWarning($"[ShapeObject] Shape {shapeType} references stat {s.statType}, which has no backing stat.", s);
+                    continue;
+                }
+
+                modifiers.Add(UpgradedStatModifier.GetModifier(stat, s.modifierType, s.amount));
+            }
         }
 
         public override void Equip()

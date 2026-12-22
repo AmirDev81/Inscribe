@@ -1,5 +1,5 @@
-using Inscribe.Utility;
 using Inscribe.Core;
+using Inscribe.Utility;
 using Inscribe.Shapes;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,11 @@ using UnityEngine;
 
 namespace Inscribe.Enemies
 {
-    public class RoomEnemySpawner : Singleton<RoomEnemySpawner>,IEnemyCounter
+    /// <summary>
+    /// Wave director for a room. Drop rolls and clear rewards live in RoomDropService and
+    /// RoomRewardService; this class only owns spawning and wave flow.
+    /// </summary>
+    public class RoomEnemySpawner : MonoBehaviour, IEnemyCounter
     {
         [Header("Room Difficulty")]
         [Range(1, 5)] public int roomTier = 1;
@@ -42,8 +46,19 @@ namespace Inscribe.Enemies
         public int AliveEnemies => aliveEnemies;
         private Timer spawnTimer = new Timer(0);
 
-        private readonly HashSet<ShapeTypes> typesEncounteredThisRoom = new HashSet<ShapeTypes>();
-        private int bonusDropsThisRoom;
+        private RoomDropService drops;
+        private RoomRewardService rewards;
+
+        private bool started;
+        private bool cleared;
+        private bool spawning;
+
+        /// <summary>True while the encounter is active and waves are advancing.</summary>
+        public bool IsSpawning => spawning;
+        /// <summary>True once every wave was spawned and every enemy was defeated.</summary>
+        public bool IsCleared => cleared;
+        /// <summary>Raised once when the room is cleared.</summary>
+        public event System.Action<RoomEnemySpawner> OnCleared;
 
         public int RoomTier => roomTier;
         /// <summary>Lets the map/room system assign the tier at runtime. Call it before the first Update.</summary>
@@ -58,8 +73,6 @@ namespace Inscribe.Enemies
             }
         }
 
-        private bool Spawning = false;
-
         public int EnemiesPerWave =>
             Mathf.Max(1, enemiesPerWaveBase + Mathf.RoundToInt(WaveCount * enemiesPerWaveCountFactor));
 
@@ -67,55 +80,68 @@ namespace Inscribe.Enemies
         private void Awake()
         {
             waveIndex = 0;
+            aliveEnemies = 0;
+            drops = new RoomDropService(dropTable, MaxBonusDropsPerRoom, SpawnShapeDrop);
+            rewards = new RoomRewardService(shardsOnClear);
         }
 
+        /// <summary>
+        /// Starts the encounter the first time it is called. Calling it again after StopSpawn
+        /// resumes the same encounter (same wave, same living enemies); cleared rooms stay cleared.
+        /// </summary>
         public void StartSpawn()
         {
-            spawnTimer.StartTimer(2);
-            waveIndex = 0;
-            Spawning = true;
+            if (cleared) return;
+
+            if (!started)
+            {
+                started = true;
+                waveIndex = 0;
+                drops.ResetRoom();
+                spawnTimer.StartTimer(2);
+            }
+
+            spawning = true;
         }
+
+        /// <summary>Pauses the encounter, e.g. when the player leaves the room. Enemies and wave progress are kept.</summary>
         public void StopSpawn()
         {
-            Spawning = false;
+            spawning = false;
         }
 
         public void IncrementEnemiesDied()
         {
-            aliveEnemies--;
+            aliveEnemies = Mathf.Max(0, aliveEnemies - 1);
         }
 
         public void NotifyEnemyDeath(ShapeTypes shapeType, float bonusChance, Vector3 position)
         {
-            bool firstOfThisType = typesEncounteredThisRoom.Add(shapeType);
-            if (!firstOfThisType) return;
-
-            if (bonusDropsThisRoom >= MaxBonusDropsPerRoom) return;
-            if (dropTable == null || !dropTable.IsUnlocked(shapeType)) return;
-
-            if (Random.value <= bonusChance)
-            {
-                SpawnShapeDrop(shapeType, position);
-                bonusDropsThisRoom++;
-            }
+            drops.OnEnemyDied(shapeType, bonusChance, position);
         }
 
-        private void SpawnShapeDrop(ShapeTypes shapeType, Vector3 position)
+        private bool SpawnShapeDrop(ShapeTypes shapeType, Vector3 position)
         {
             var prefab = dropTable != null ? dropTable.GetPrefab(shapeType) : null;
-            if (prefab != null)
-                Instantiate(prefab, position, Quaternion.identity);
+            if (prefab == null) return false;
+
+            Instantiate(prefab, position, Quaternion.identity);
+            return true;
         }
 
         private void Update()
         {
-            if (!Spawning)
+            if (!spawning)
                 return;
 
             spawnTimer.UpdateTimer();
             int totalWaves = WaveCount;
 
-            if (waveIndex < totalWaves && (spawnTimer.TimeOut() || aliveEnemies == 0))
+            bool waveReady = waveIndex == 0
+                ? spawnTimer.TimeOut()
+                : spawnTimer.TimeOut() || aliveEnemies == 0;
+
+            if (waveIndex < totalWaves && waveReady)
             {
                 SpawnWave();
                 spawnTimer.StartTimer(spawnDelay);
@@ -161,9 +187,19 @@ namespace Inscribe.Enemies
 
         private void SpawnOne(ShapeEntry entry)
         {
-            var point = spawnPoint.position + (Vector3)(Random.insideUnitCircle * spawnScatter);
+            if (entry == null || entry.enemyPrefab == null) return;
+
+            Vector3 origin = spawnPoint != null ? spawnPoint.position : transform.position;
+            var point = origin + (Vector3)(Random.insideUnitCircle * spawnScatter);
             var e = Instantiate(entry.enemyPrefab, point, Quaternion.identity);
-            e.GetComponent<Enemy>().SetSpawner(this);
+            var enemy = e.GetComponent<Enemy>();
+            if (enemy == null)
+            {
+                Destroy(e);
+                return;
+            }
+
+            enemy.SetSpawner(this);
             aliveEnemies++;
         }
 
@@ -213,21 +249,13 @@ namespace Inscribe.Enemies
 
         private void RoomClear()
         {
+            if (cleared) return;
 
-            PlayerStats.Instance.ModifyRoomCleared(1);
-            PlayerStats.Instance.ModifyShards(shardsOnClear);
-
-            if (dropTable != null)
-            {
-                var unlockedTypes = typesEncounteredThisRoom.Where(t => dropTable.IsUnlocked(t)).ToList();
-                if (unlockedTypes.Count > 0)
-                {
-                    var guaranteed = unlockedTypes[Random.Range(0, unlockedTypes.Count)];
-                    SpawnShapeDrop(guaranteed, spawnPoint.position);
-                }
-            }
-
-            this.enabled = false;
+            cleared = true;
+            spawning = false;
+            rewards.GrantClearReward();
+            drops.RollRoomClearDrop(spawnPoint != null ? spawnPoint.position : transform.position);
+            OnCleared?.Invoke(this);
         }
 
         /// <summary>Right-click the component header and choose "Log Spawn Plan" to see the numbers for the current progress.</summary>

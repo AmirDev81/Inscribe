@@ -2,7 +2,6 @@ using Inscribe.Core;
 using Inscribe.Shapes;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using Inscribe.ComboLogic;
 namespace Inscribe.RingUI
 {
@@ -14,7 +13,6 @@ namespace Inscribe.RingUI
         [SerializeField] private List<StoredShapes> storedShapes = new List<StoredShapes>();
 
         [SerializeField] private List<ComboRecipe> comboRecipes = new List<ComboRecipe>();
-        [SerializeField] private List<Image> questionMarks = new List<Image>();
 
         private RingFrontIndexManager _frontIndexManager;
         private SlotsManager _slotsManager;
@@ -29,7 +27,7 @@ namespace Inscribe.RingUI
             _comboManager = new ComboManager(slots);
             _frontIndexManager = new RingFrontIndexManager(MAXCOUNT, slots);
             _slotsManager = new SlotsManager(slots, storedShapes, MAXSTORED, Center);
-            _comboAdder = new ComboAdder(_comboManager, comboRecipes);
+            _comboAdder = new ComboAdder(_comboManager, comboRecipes, PlayerStats.Instance);
             _comboAdder.AddAllCombos();
             _frontIndexManager.Awake();
         }
@@ -40,21 +38,24 @@ namespace Inscribe.RingUI
         }
         public void Add(Shape shape)
         {
-            DumpLeftover();
+            if (Center.shape != null && !DumpLeftover())
+                Debug.LogWarning("[Inventory] Shape storage is full; replacing the shape in the center slot.");
+
             Center.SetShape(shape);
         }
 
-        public void DumpLeftover() => _slotsManager.DumpLeftover(Center);
+        public bool DumpLeftover() => _slotsManager.DumpLeftover(Center);
 
-        public void AddToSlot(int slotIndex)
+        public bool AddToSlot(int slotIndex)
         {
-            _slotsManager.AddToSlot(slotIndex);
+            if (!_slotsManager.AddToSlot(slotIndex)) return false;
+
             _comboManager.CheckCombos();
+            return true;
         }
         public void AddCombo(Combo combo)
         {
             _comboManager.AddCombo(combo);
-            print("fuckthislife");
         }
 
 

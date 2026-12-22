@@ -1,4 +1,4 @@
-using Inscribe.Player;
+using Inscribe.Core;
 using UnityEngine;
 
 namespace Inscribe.Enemies
@@ -27,21 +27,29 @@ namespace Inscribe.Enemies
         private void Start()
         {
             startPosition = transform.position;
+
+            if (_rb == null) _rb = GetComponent<Rigidbody2D>();
         }
 
         void Update()
         {
-            _rb.AddForce(transform.right * speed);
-
             if (Vector2.Distance(startPosition, transform.position) > range)
                 Destroy(gameObject);
+        }
+
+        private void FixedUpdate()
+        {
+            // Physics forces belong in FixedUpdate; applying them in Update made bullet speed frame-rate dependent.
+            if (_rb != null)
+                _rb.AddForce(transform.right * speed);
         }
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player"))
             {
-                collision.GetComponent<PlayerScript>().TakeDamage(damage);
+                if (collision.TryGetComponent<IDamageable>(out var target))
+                    target.TakeDamage(damage);
                 Destroy(gameObject);
             }
 

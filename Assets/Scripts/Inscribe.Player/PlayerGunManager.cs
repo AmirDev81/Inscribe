@@ -27,6 +27,14 @@ namespace Inscribe.Player
             railshootin = new RailShooting(beamRenderer);
             railshootin.Awake();
         }
+
+        private void Start()
+        {
+            var player = PlayerScript.Instance;
+            if (player != null)
+                player.Combos.Register(ComboType.RailShot, railshootin);
+        }
+
         private void Update()
         {
             railshootin.Update();
@@ -35,9 +43,10 @@ namespace Inscribe.Player
             _mousePosition = _mCamera.ScreenToWorldPoint(Input.mousePosition);
             _gun.transform.RotateTowardsObject2DLerp(_mousePosition, 0, 0);
 
-            if (Input.GetMouseButton(0) && fireRate.Done && !isFiring && !CombosActive.IsActive(ComboType.RailShot))
+            var combos = PlayerScript.Instance.Combos;
+            if (Input.GetMouseButton(0) && fireRate.Done && !isFiring && !combos.BlocksDefaultFire)
             {
-                Shoot(CombosActive.IsActive(ComboType.Barrage) ? 5 : (int)PlayerStats.Instance.ProjectileCount.Value);
+                Shoot(combos.ModifyBulletCount((int)PlayerStats.Instance.ProjectileCount.Value));
             }
         }
         private void Shoot(int count)
@@ -49,11 +58,14 @@ namespace Inscribe.Player
         public IEnumerator PartialShoot(int number)
         {
             isFiring = true;
+            var combos = PlayerScript.Instance.Combos;
+
             for (int i = number; i > 0; i--)
             {
                 var bullet = Instantiate(_projectile, transform.position, _gun.rotation).gameObject.GetComponent<BulletScript>();
-                float damageM = !CombosActive.IsActive(ComboType.Barrage) ? _stats.ProjectileDamagePercent[i - 1].Value : 0.7f;
-                bullet.SetDamageMultiplier(damageM);
+                int bulletIndex = i - 1;
+                float baseMultiplier = _stats.GetProjectileDamageMultiplier(bulletIndex);
+                bullet.SetDamageMultiplier(combos.ModifyBulletDamageMultiplier(bulletIndex, baseMultiplier));
 
                 yield return new WaitForSeconds(0.09f);
             }

@@ -17,7 +17,7 @@ namespace Inscribe.Map
         {
             if (unlockWhenNoEnemies)
             {
-                return EnemyCounter.Current.AliveEnemies == 0;
+                return EnemyCounter.Current == null || EnemyCounter.Current.AliveEnemies == 0;
             }
 
             if (requiredKeys.Count == 0) return true;

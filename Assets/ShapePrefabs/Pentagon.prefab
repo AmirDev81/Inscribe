@@ -154,3 +154,4 @@ MonoBehaviour:
   shapeType: 4
   shapeStats:
   - {fileID: 11400000, guid: b0f64a63b5183cd438844be6bb645bec, type: 2}
+  dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}

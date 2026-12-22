@@ -66,6 +66,11 @@ namespace Inscribe.RingUI
             ShopPanel.enabled = toggle;
             ShopButton.SetActive(!toggle);
         }
+        public void HideButton(bool toggle)
+        {
+            ShopButton.SetActive(toggle);
+
+        }
 
         private void UpdateShardsDisplay()
         {

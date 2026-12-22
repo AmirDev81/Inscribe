@@ -32,7 +32,7 @@ namespace Inscribe.Enemies.Unmade.Phases
             if (revealedCombo.HasValue)
                 Debug.Log($"[UnmadeBoss] Boss defeat revealed combo: {revealedCombo.Value}");
 
-            MetaProgress.AwardForRun(PlayerStats.Instance.RoomCleared);
+            RunManager.EndRun();
         }
 
         public override void OnTick(float dt)

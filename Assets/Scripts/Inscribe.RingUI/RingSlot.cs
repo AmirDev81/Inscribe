@@ -36,7 +36,7 @@ namespace Inscribe.RingUI
 
 
 
-            if (hovered && !PanelManager.Instance.enabled)
+            if (hovered && !PanelManager.Instance.RingPanel.enabled)
             {
                 HoverExit();
             }
@@ -90,7 +90,8 @@ namespace Inscribe.RingUI
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            Inventory.Instance.AddToSlot(index);
+            if (Inventory.Instance.AddToSlot(index))
+                PanelManager.Instance.ToggleRingPanel(false);
         }
 
 

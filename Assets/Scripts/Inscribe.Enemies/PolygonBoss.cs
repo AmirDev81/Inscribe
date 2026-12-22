@@ -394,7 +394,7 @@ namespace Inscribe.Enemies
             if (revealedCombo.HasValue)
             Debug.Log($"[PolygonBoss] First boss kill revealed combo: {revealedCombo.Value}");
 
-            MetaProgress.AwardForRun(PlayerStats.Instance.RoomCleared);
+            RunManager.EndRun();
 
             Destroy(gameObject);
         }

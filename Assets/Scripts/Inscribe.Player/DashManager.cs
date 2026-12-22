@@ -20,6 +20,9 @@ namespace Inscribe.Player
 
         private PlayerScript player;
         private PlayerStats stats => PlayerStats.Instance;
+
+        /// <summary>True while a dash should lock movement to the dash direction (false for teleport dashes like Blink).</summary>
+        public bool OverridesMovement { get; private set; }
         public DashManager(PlayerScript player, Rigidbody2D _rb2d, SpriteRenderer sprite)
         {
             this._rb2d = _rb2d;
@@ -71,10 +74,22 @@ namespace Inscribe.Player
 
             _dashDirection = input.normalized;
 
-            if (CombosActive.IsActive(ComboType.Blink))
-                BlinkDash();
+            var replacingDash = player.Combos.FindReplacingDash();
+            if (replacingDash != null)
+            {
+                OverridesMovement = false;
+                replacingDash.PerformDash(new DashContext
+                {
+                    Rigidbody = _rb2d,
+                    Direction = _dashDirection,
+                    Distance = stats.DashDistance.Value * 20f,
+                });
+            }
             else
-                NormalDash();
+            {
+                OverridesMovement = true;
+                SetMoveSpeed(20);
+            }
 
             _dashTimer.StartTimer(stats.DashDistance.Value);
             _dashInvincibilityTimer.StartTimer(stats.DashInvincibility.Value);
@@ -82,21 +97,9 @@ namespace Inscribe.Player
             _dashCooldownTimer.StartTimer(stats.DashCooldown.Value);
         }
 
-        private void NormalDash()
-        {
-            SetMoveSpeed(20);
-        }
-        private void BlinkDash()
-        {
-            _rb2d.MovePosition(_rb2d.position + _dashDirection * stats.DashDistance.Value * 20);
-        }
-
         public Vector2 DashDirection => _dashDirection;
         public bool IsInvisincible => _dashInvincibilityTimer.Value > 0;
         private void SetMoveSpeed(float speed) => player.SetMoveSpeed(speed);
-        public bool isDashing()
-        {
-            return _dashTimer.Value > 0;
-        }
+        public bool IsDashing => _dashTimer.Value > 0;
     }
 }

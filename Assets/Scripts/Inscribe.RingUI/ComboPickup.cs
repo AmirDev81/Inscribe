@@ -7,7 +7,7 @@ namespace Inscribe.RingUI
         public ComboRecipe Recipe;
         protected override void PickUpAction()
         {
-            var combo = new Combo(Recipe);
+            var combo = new Combo(Recipe, PlayerStats.Instance);
             Inventory.Instance.AddCombo(combo);
             Destroy(gameObject);
         }

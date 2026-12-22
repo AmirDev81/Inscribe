@@ -13,7 +13,7 @@ namespace Inscribe.RingUI
         {
             var icon = dropTable.GetIcon(shapeType);
             var stats = dropTable.GetShapeStats(shapeType);
-            var item = ShapeFactory.Create(shapeType, icon, stats);
+            var item = ShapeFactory.Create(shapeType, icon, stats, PlayerStats.Instance);
             Inventory.Instance.Add(item);
             Destroy(gameObject);
         }

@@ -17,45 +17,47 @@ namespace Inscribe.RingUI
             MAXSTORED = mAXSTORED;
             this.center = center;
         }
-        public void Add(Shape shape)
-        {
-            DumpLeftover(center);
-            center.SetShape(shape);
-            PanelManager.Instance.ToggleRingPanel(true);
-        }
-        public void AddToSlot(int slotIndex)
+
+        public bool AddToSlot(int slotIndex)
         {
             if (center.shape == null)
-                return;
+                return false;
 
             var temp = center.shape;
 
             if (slots[slotIndex].shape != null)
             {
-                slots[slotIndex].shape.Unequip();
-                DumpLeftover(slots[slotIndex]);
+                var previous = slots[slotIndex].shape;
+                previous.Unequip();
+                if (!DumpLeftover(slots[slotIndex]))
+                {
+                    // No room in storage: keep the old shape equipped instead of losing it.
+                    previous.Equip();
+                    return false;
+                }
             }
 
             slots[slotIndex].SetShape(temp);
             slots[slotIndex].shape.Equip();
             center.SetShape(null);
-            PanelManager.Instance.ToggleRingPanel(false);
+            return true;
         }
 
-        public void DumpLeftover(Slot slot)
+        /// <summary>Moves the shape in <paramref name="slot"/> to storage. Returns false when storage is full.</summary>
+        public bool DumpLeftover(Slot slot)
         {
+            if (slot.shape == null) return true;
 
-            if (slot.shape != null)
+            for (int i = 0; i < MAXSTORED; i++)
             {
-                for (int i = 0; i < MAXSTORED; i++)
-                    if (storedShapes[i].shape == null)
-                    {
-                        storedShapes[i].SetShape(slot.shape);
-                        break;
-                    }
+                if (storedShapes[i].shape != null) continue;
 
+                storedShapes[i].SetShape(slot.shape);
                 slot.SetShape(null);
+                return true;
             }
+
+            return false;
         }
     }
 }

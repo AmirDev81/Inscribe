@@ -4,9 +4,10 @@ using Inscribe.ComboLogic;
 using Inscribe.Utility;
 namespace Inscribe.Player
 {
-    public class RailShooting
+    public class RailShooting : IGunFireEffect
     {
-        public bool railShotActive => CombosActive.IsActive(ComboType.RailShot);
+        private bool _active;
+        public bool railShotActive => _active;
 
         public float railShotRange => PlayerStats.Instance.Range.Value;
         public float railShotCooldownMultiplier = 1.7f;
@@ -21,34 +22,52 @@ namespace Inscribe.Player
         private Vector3 origin;
         private Vector3 aimDir;
 
+        public bool BlocksDefaultFire => _active;
+
         public RailShooting(LineRenderer beamRenderer)
         {
             this.beamRenderer = beamRenderer;
         }
 
+        public void OnEquip() => _active = true;
+
+        public void OnUnequip()
+        {
+            _active = false;
+            if (beamRenderer != null) beamRenderer.enabled = false;
+        }
+
+        public int ModifyBulletCount(int count) => count;
+        public float ModifyDamageMultiplier(int bulletIndex, float currentMultiplier) => currentMultiplier;
+
         public void Awake()
         {
-            if (beamRenderer != null) beamRenderer.enabled = false;
+            if (beamRenderer != null)
+            {
+                beamRenderer.enabled = false;
+                beamRenderer.positionCount = 2;
+            }
             beamVisualTimer = new Timer();
             _cam = Camera.main;
-            beamRenderer.positionCount = 2;
             origin = PlayerScript.Instance.transform.position;
         }
 
         public void Update()
         {
-            if (!railShotActive)
+            if (!_active)
                 return;
+
+            origin = PlayerScript.Instance.transform.position;
             aimDir = GetAimDirection();
 
             beamVisualTimer.UpdateTimer();
             _cooldownTimer -= Time.deltaTime;
 
-            if (Input.GetMouseButton(0) && _cooldownTimer <= 0f && railShotActive)
+            if (Input.GetMouseButton(0) && _cooldownTimer <= 0f)
             {
                 FireRailShot();
             }
-            if (beamVisualTimer.Done)
+            if (beamVisualTimer.Done && beamRenderer != null)
             {
                 beamRenderer.enabled = false;
             }

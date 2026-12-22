@@ -14,10 +14,8 @@ namespace Inscribe.RingUI
         {
             if (shape == null) return;
 
-            if (Inventory.Instance.Center.shape != null)
-            {
-                Inventory.Instance.DumpLeftover();
-            }
+            if (Inventory.Instance.Center.shape != null && !Inventory.Instance.DumpLeftover())
+                return;
 
             Inventory.Instance.Add(shape);
             SetShape(null);

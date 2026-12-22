@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Inscribe.ComboLogic
 {
@@ -17,6 +18,14 @@ namespace Inscribe.ComboLogic
             active[type] = toggle;
 
             OnComboToggled?.Invoke(type, toggle);
+        }
+
+        /// <summary>Clears static state when entering play mode with domain reload disabled.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            active.Clear();
+            OnComboToggled = null;
         }
     }
 }

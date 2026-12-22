@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Inscribe.Core;
 
 namespace Inscribe.ComboLogic
 {
@@ -27,7 +28,7 @@ namespace Inscribe.ComboLogic
         }
         public static ComboType? TryGrantFirstBossCombo()
         {
-            if (PlayerPrefs.GetInt(FirstBossRewardKey, 0) == 1) return null;
+            if (SaveService.GetInt(FirstBossRewardKey, 0) == 1) return null;
 
             var undiscovered = Enum.GetValues(typeof(ComboType))
                 .Cast<ComboType>()
@@ -39,22 +40,22 @@ namespace Inscribe.ComboLogic
             var reward = undiscovered[UnityEngine.Random.Range(0, undiscovered.Count)];
             Discover(reward);
 
-            PlayerPrefs.SetInt(FirstBossRewardKey, 1);
-            PlayerPrefs.Save();
+            SaveService.SetInt(FirstBossRewardKey, 1);
+            SaveService.Flush();
 
             return reward;
         }
 
         private static void Save()
         {
-            PlayerPrefs.SetString(DiscoveredKey, string.Join(",", discovered));
-            PlayerPrefs.Save();
+            SaveService.SetString(DiscoveredKey, string.Join(",", discovered));
+            SaveService.Flush();
         }
 
         private static void Load()
         {
             discovered.Clear();
-            string raw = PlayerPrefs.GetString(DiscoveredKey, "");
+            string raw = SaveService.GetString(DiscoveredKey, "");
             if (string.IsNullOrEmpty(raw)) return;
             foreach (var token in raw.Split(','))
             {
@@ -63,5 +64,11 @@ namespace Inscribe.ComboLogic
             }
         }
 
+        /// <summary>Reloads persisted state when entering play mode with domain reload disabled.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ReloadStatics()
+        {
+            Load();
+        }
     }
 }
