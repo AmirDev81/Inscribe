@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3913895129798087231
 Transform:
   m_ObjectHideFlags: 0
@@ -135,6 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Inscribe.Enemies::Inscribe.Enemies.EnemyWisp
   _normalMoveSpeed: 2
+  _minApproachDistance: 0
   _maxHp: 20
   contactDamage: 1
   contactDamageAmount: 10

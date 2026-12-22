@@ -62,6 +62,8 @@ namespace Inscribe.Enemies
 
         public IEnumerator FlashEnum()
         {
+            if (spriteRenderer == null)
+                yield break;
             spriteRenderer.color = Color.red;
             yield return new WaitForSeconds(0.08f);
             spriteRenderer.color = Color.white;

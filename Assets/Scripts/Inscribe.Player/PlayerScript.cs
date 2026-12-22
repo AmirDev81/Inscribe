@@ -30,9 +30,12 @@ namespace Inscribe.Player
         private ComboRuntime _combos;
         public ComboRuntime Combos => _combos;
 
+        private Color _originalColor;
+
         private void Awake()
         {
             _combos = new ComboRuntime();
+            _originalColor = GetComponent<SpriteRenderer>().color;
         }
 
         private void Start()
@@ -165,9 +168,7 @@ namespace Inscribe.Player
         {
             spriteRenderer.color = Color.red;
             yield return new WaitForSeconds(0.08f);
-            spriteRenderer.color = Color.white;
+            spriteRenderer.color = _originalColor;
         }
-
-
     }
 }

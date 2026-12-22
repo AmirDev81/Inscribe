@@ -6,8 +6,8 @@ namespace Inscribe.Core
     {
         void Start()
         {
-            print(SaveService.GetInt("Inscribe_CurrentPhase"));
-            print("unlock: " + SaveService.GetInt("Geomering_UnlockStep"));
+            //print(SaveService.GetInt("Inscribe_CurrentPhase"));
+            //print("unlock: " + SaveService.GetInt("Geomering_UnlockStep"));
         }
     }
 }

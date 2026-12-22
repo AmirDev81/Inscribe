@@ -34,63 +34,63 @@ MonoBehaviour:
   - fromIndex: 0
     fromDirection: 1
     toIndex: 1
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 1
     fromDirection: 0
     toIndex: 4
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 1
     fromDirection: 1
     toIndex: 2
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 2
     fromDirection: 1
     toIndex: 3
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 2
     fromDirection: 2
     toIndex: 6
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 4
     fromDirection: 1
     toIndex: 5
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 5
     fromDirection: 2
     toIndex: 2
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 6
     fromDirection: 1
     toIndex: 7
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: 59a0f4a1e7998ba4095b33efe994a519, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
   - fromIndex: 7
     fromDirection: 0
     toIndex: 3
-    lockData: {fileID: 0}
+    lockData: {fileID: 11400000, guid: 4418b4323ffe10149a63a751a6440dea, type: 2}
     symmetric: 0
     doorPrefab: {fileID: 4076386258213676616, guid: bc9b285cd4ff943499d09370b42b4723, type: 3}
     doorLocalOffset: {x: 0, y: 0, z: 0}
