@@ -18,10 +18,10 @@ namespace Inscribe.RingUI
 
             SetShapeIcon(item != null ? item.Icon : null);
         }
-        public virtual void SetShapeIcon(Sprite sprite)
+        public virtual void SetShapeIcon(Texture2D sprite)
         {
             image.enabled = sprite == null ? false : true;
-            image.sprite = sprite;
+            //image.sprite = sprite;
         }
     }
 }

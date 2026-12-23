@@ -6,7 +6,7 @@ namespace Inscribe.Shapes
 {
     public static class ShapeFactory
     {
-        public static Shape Create(ShapeTypes type, Sprite icon, List<ShapeStats> shapeStats, PlayerStats stats)
+        public static Shape Create(ShapeTypes type, Texture2D icon, List<ShapeStats> shapeStats, PlayerStats stats)
         {
             return type switch
             {

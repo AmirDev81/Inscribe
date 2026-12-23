@@ -14,7 +14,7 @@ namespace Inscribe.Shapes
         public int groupMin = 1;
         public int groupMax = 1;
         public List<ShapeStats> shapeStats;
-        public Sprite icon;
+        public Texture2D icon;
         public int price;
         public int unlockStep;
     }

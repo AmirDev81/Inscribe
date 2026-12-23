@@ -12,29 +12,7 @@
                     <ui:Label text="RESERVE" class="title" />
                     <ui:Label name="reserveCounter" text="03 / 03" class="counter" />
                     <ui:Label text="Uninstalled shapes don't provide bonuses." class="hint" />
-                    <ui:VisualElement name="starSlot" class="reserve-slot new-shape">
-                        <ui:VisualElement class="slot-icon icon-star" />
-                        <ui:VisualElement>
-                            <ui:Label text="STAR" class="slot-name" />
-                            <ui:Label text="+12% damage" class="slot-stat" />
-                            <ui:Label text="-8% fire rate" class="slot-stat" />
-                        </ui:VisualElement>
-                        <ui:Label text="NEW" class="new-tag" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="diamondSlot" class="reserve-slot">
-                        <ui:VisualElement class="slot-icon icon-diamond" />
-                        <ui:VisualElement>
-                            <ui:Label text="DIAMOND" class="slot-name" />
-                            <ui:Label text="+10% crit chance" class="slot-stat" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="hexagonSlot" class="reserve-slot">
-                        <ui:VisualElement class="slot-icon icon-hexagon" />
-                        <ui:VisualElement>
-                            <ui:Label text="HEXAGON" class="slot-name" />
-                            <ui:Label text="+4 HP per room" class="slot-stat" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
+                    <ui:VisualElement name="reserveList" />
                     <ui:VisualElement class="reserve-note">
                         <ui:Label text="Select a reserve shape, then choose an empty ring slot or replace an installed shape." class="note-body" />
                         <ui:Label text="Replaced shapes are lost." class="note-warning" />

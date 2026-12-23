@@ -76,7 +76,7 @@ namespace Inscribe.RingUI
                 {
                     var iconA = dropTable != null ? dropTable.GetIcon(recipe.shape1) : null;
                     var iconB = dropTable != null ? dropTable.GetIcon(recipe.shape2) : null;
-                    entries[i].SetDiscovered(recipe, iconA, iconB);
+                    //entries[i].SetDiscovered(recipe, iconA, iconB);
                     discoveredCount++;
 
                 }

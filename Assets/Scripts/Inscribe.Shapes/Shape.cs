@@ -7,9 +7,7 @@ namespace Inscribe.Shapes
     public abstract class Shape
     {
         public ShapeTypes type { get; protected set; }
-
-        public Sprite Icon { get; protected set; }
-
+        public Texture2D Icon { get; protected set; }
         protected readonly List<StatModifier> modifiers = new();
 
         public virtual void Equip()

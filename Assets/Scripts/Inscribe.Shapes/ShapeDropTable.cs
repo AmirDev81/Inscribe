@@ -41,7 +41,7 @@ namespace Inscribe.Shapes
             return entry != null && IsEnemyAvailable(entry) ? entry.enemyPrefab : null;
         }
 
-        public Sprite GetIcon(ShapeTypes type)
+        public Texture2D GetIcon(ShapeTypes type)
         {
             return Find(type)?.icon;
         }

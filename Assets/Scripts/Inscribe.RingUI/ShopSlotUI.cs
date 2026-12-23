@@ -29,7 +29,7 @@ namespace Inscribe.RingUI
             fragmentStock = null;
             this.owner = owner;
 
-            icon.sprite = stock.icon;
+            //icon.sprite = stock.icon;
             nameLabel.SetText(stock.shapeType.ToString());
             priceLabel.SetText(stock.price.ToString());
 

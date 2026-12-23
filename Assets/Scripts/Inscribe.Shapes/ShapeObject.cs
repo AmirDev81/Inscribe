@@ -6,7 +6,7 @@ namespace Inscribe.Shapes
 {
     public class ShapeObject : Shape
     {
-        public ShapeObject(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
+        public ShapeObject(Texture2D icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
         {
             type = shapeType;
             Icon = icon;

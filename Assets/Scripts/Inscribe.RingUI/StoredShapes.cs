@@ -33,11 +33,11 @@ namespace Inscribe.RingUI
             image.gameObject.transform.position = new Vector3(image.gameObject.transform.position.x + 3, transform.position.y);
         }
 
-        public override void SetShapeIcon(Sprite sprite)
+        public override void SetShapeIcon(Texture2D sprite)
         {
             image.gameObject.transform.position = new Vector3(transform.position.x, transform.position.y);
             image.enabled = sprite == null ? false : true;
-            image.sprite = sprite;
+            //image.sprite = sprite;
         }
     }
 }

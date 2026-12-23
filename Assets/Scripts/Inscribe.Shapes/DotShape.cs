@@ -7,7 +7,7 @@ namespace Inscribe.Shapes
     {
         private readonly PlayerStats stats;
 
-        public DotShape(Sprite icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
+        public DotShape(Texture2D icon, List<ShapeStats> shapeStat, ShapeTypes shapeType, PlayerStats stats)
         {
             type = shapeType;
             Icon = icon;

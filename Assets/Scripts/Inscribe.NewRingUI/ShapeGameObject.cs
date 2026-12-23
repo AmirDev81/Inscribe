@@ -2,7 +2,7 @@ using Inscribe.Core;
 using System.Collections.Generic;
 using Inscribe.Shapes;
 
-namespace Inscribe.RingUI
+namespace Inscribe.NewRingUI
 {
     public class ShapeGameObject : PickUp
     {
@@ -14,7 +14,7 @@ namespace Inscribe.RingUI
             var icon = dropTable.GetIcon(shapeType);
             var stats = dropTable.GetShapeStats(shapeType);
             var item = ShapeFactory.Create(shapeType, icon, stats, PlayerStats.Instance);
-            Inventory.Instance.Add(item);
+            ShapeReserve.Instance.Add(ShapeDataFactory.Create(shapeType,icon,stats,item));
             Destroy(gameObject);
         }
     }

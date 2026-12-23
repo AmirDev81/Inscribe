@@ -5,6 +5,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+
+
 namespace Inscribe.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
