@@ -1,0 +1,199 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="RingScreen.uss" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="screen" class="screen">
+            <ui:VisualElement class="top-bar">
+                <ui:Label text="INSCRIBE / CONFIGURATION" class="brand" />
+                <ui:Label text="SAFE ZONE" class="safe-status" />
+            </ui:VisualElement>
+            <ui:VisualElement class="main">
+                <ui:VisualElement name="reservePanel" class="panel reserve-panel">
+                    <ui:Label text="COLLECTED SHAPES" class="eyebrow" />
+                    <ui:Label text="RESERVE" class="title" />
+                    <ui:Label name="reserveCounter" text="03 / 03" class="counter" />
+                    <ui:Label text="Uninstalled shapes don't provide bonuses." class="hint" />
+                    <ui:VisualElement name="starSlot" class="reserve-slot new-shape">
+                        <ui:VisualElement class="slot-icon icon-star" />
+                        <ui:VisualElement>
+                            <ui:Label text="STAR" class="slot-name" />
+                            <ui:Label text="+12% damage" class="slot-stat" />
+                            <ui:Label text="-8% fire rate" class="slot-stat" />
+                        </ui:VisualElement>
+                        <ui:Label text="NEW" class="new-tag" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="diamondSlot" class="reserve-slot">
+                        <ui:VisualElement class="slot-icon icon-diamond" />
+                        <ui:VisualElement>
+                            <ui:Label text="DIAMOND" class="slot-name" />
+                            <ui:Label text="+10% crit chance" class="slot-stat" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="hexagonSlot" class="reserve-slot">
+                        <ui:VisualElement class="slot-icon icon-hexagon" />
+                        <ui:VisualElement>
+                            <ui:Label text="HEXAGON" class="slot-name" />
+                            <ui:Label text="+4 HP per room" class="slot-stat" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="reserve-note">
+                        <ui:Label text="Select a reserve shape, then choose an empty ring slot or replace an installed shape." class="note-body" />
+                        <ui:Label text="Replaced shapes are lost." class="note-warning" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="ringPanel" class="panel ring-panel">
+                    <ui:Label text="YOUR CONFIGURATION" class="eyebrow" />
+                    <ui:Label text="THE RING" class="title" />
+                    <ui:Label name="ringCounter" text="04 / 06 INSTALLED" class="counter" />
+                    <ui:VisualElement class="ring-wrap">
+                        <ui:VisualElement name="ringArea" class="ring-area">
+                            <ui:Label text="FRONT" class="front-label" />
+                            <ui:VisualElement class="ring-orbit" />
+                            <ui:VisualElement class="ring-core">
+                                <ui:Label text="INSCRIBE" class="core-title" />
+                                <ui:Label text="ACTIVE BUILD" class="core-sub" />
+                            </ui:VisualElement>
+                        <ui:Button name="slot1" class="ring-slot pos-1 selected">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:VisualElement class="ring-icon ring-triangle" />
+                            </ui:VisualElement>
+                            <ui:Label text="01" class="slot-index" />
+                        </ui:Button>
+                        <ui:Button name="slot2" class="ring-slot pos-2 combo-linked">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:VisualElement class="ring-icon ring-star" />
+                            </ui:VisualElement>
+                            <ui:Label text="02" class="slot-index" />
+                        </ui:Button>
+                        <ui:Button name="slot3" class="ring-slot pos-3">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:VisualElement class="ring-icon ring-square" />
+                            </ui:VisualElement>
+                            <ui:Label text="03" class="slot-index" />
+                        </ui:Button>
+                        <ui:Button name="slot4" class="ring-slot pos-4">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:VisualElement class="ring-icon ring-hexagon" />
+                            </ui:VisualElement>
+                            <ui:Label text="04" class="slot-index" />
+                        </ui:Button>
+                        <ui:Button name="slot5" class="ring-slot pos-5 empty">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:Label text="+" class="plus" />
+                            </ui:VisualElement>
+                            <ui:Label text="05" class="slot-index" />
+                        </ui:Button>
+                        <ui:Button name="slot6" class="ring-slot pos-6 empty">
+                            <ui:VisualElement class="ring-icon-box">
+                                <ui:Label text="+" class="plus" />
+                            </ui:VisualElement>
+                            <ui:Label text="06" class="slot-index" />
+                        </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="legend">
+                        <ui:VisualElement class="legend-item">
+                            <ui:VisualElement class="legend-dot dot-cyan" />
+                            <ui:Label text="Selected" class="legend-text" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="legend-item">
+                            <ui:VisualElement class="legend-dot dot-gold" />
+                            <ui:Label text="Combo connection" class="legend-text" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="legend-item">
+                            <ui:VisualElement class="legend-dot dot-muted" />
+                            <ui:Label text="Empty slot" class="legend-text" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Select a reserve shape, then select a ring slot to install it." class="ring-hint" />
+                </ui:VisualElement>
+                <ui:VisualElement name="combosPanel" class="panel combos-panel">
+                    <ui:Label text="CURRENT SYNERGIES" class="eyebrow" />
+                    <ui:Label text="ACTIVE COMBOS" class="title" />
+                    <ui:Label name="comboCounter" text="04 ACTIVE" class="counter" />
+                    <ui:ScrollView name="comboList" class="combo-list" horizontal-scroller-visibility="Hidden">
+                        <ui:Button name="novaCard" class="combo-card chosen">
+                            <ui:VisualElement class="combo-top">
+                                <ui:Label text="NOVA" class="combo-name" />
+                                <ui:Label text="×2 FRONT" class="badge-front" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="combo-pair">
+                                <ui:VisualElement class="pair-icon mini-triangle" />
+                                <ui:Label text="Triangle" class="pair-name" />
+                                <ui:Label text="+" class="pair-plus" />
+                                <ui:VisualElement class="pair-icon mini-star" />
+                                <ui:Label text="Star" class="pair-name" />
+                            </ui:VisualElement>
+                            <ui:Label text="Critical hits create explosions." class="combo-desc" />
+                        </ui:Button>
+                        <ui:Button name="fortressCard" class="combo-card">
+                            <ui:VisualElement class="combo-top">
+                                <ui:Label text="FORTRESS" class="combo-name" />
+                                <ui:Label text="ACTIVE" class="badge-active" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="combo-pair">
+                                <ui:VisualElement class="pair-icon mini-square" />
+                                <ui:Label text="Square" class="pair-name" />
+                                <ui:Label text="+" class="pair-plus" />
+                                <ui:VisualElement class="pair-icon mini-hexagon" />
+                                <ui:Label text="Hexagon" class="pair-name" />
+                            </ui:VisualElement>
+                            <ui:Label text="Shield absorbs hits and recharges." class="combo-desc" />
+                        </ui:Button>
+                        <ui:Button name="bastionCard" class="combo-card">
+                            <ui:VisualElement class="combo-top">
+                                <ui:Label text="BASTION" class="combo-name" />
+                                <ui:Label text="ACTIVE" class="badge-active" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="combo-pair">
+                                <ui:VisualElement class="pair-icon mini-square" />
+                                <ui:Label text="Square" class="pair-name" />
+                                <ui:Label text="+" class="pair-plus" />
+                                <ui:VisualElement class="pair-icon mini-hexagon" />
+                                <ui:Label text="Shell" class="pair-name" />
+                            </ui:VisualElement>
+                            <ui:Label text="Negates the first hit in each room." class="combo-desc" />
+                        </ui:Button>
+                        <ui:Button name="railShotCard" class="combo-card">
+                            <ui:VisualElement class="combo-top">
+                                <ui:Label text="RAIL SHOT" class="combo-name" />
+                                <ui:Label text="ACTIVE" class="badge-active" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="combo-pair">
+                                <ui:VisualElement class="pair-icon mini-arrow" />
+                                <ui:Label text="Arrow" class="pair-name" />
+                                <ui:Label text="+" class="pair-plus" />
+                                <ui:VisualElement class="pair-icon mini-line" />
+                                <ui:Label text="Line" class="pair-name" />
+                            </ui:VisualElement>
+                            <ui:Label text="Fires a piercing hitscan beam." class="combo-desc" />
+                        </ui:Button>
+                    </ui:ScrollView>
+                    <ui:Label text="Select a combo to inspect its effect and ring positions." class="combo-footer" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="detailsBar" class="details-bar">
+                <ui:VisualElement class="detail-title">
+                    <ui:Label text="SELECTED COMBO" class="eyebrow" />
+                    <ui:Label name="detailName" text="NOVA" class="detail-combo" />
+                </ui:VisualElement>
+                <ui:VisualElement class="detail-pair">
+                    <ui:VisualElement class="detail-icon mini-triangle" />
+                    <ui:Label text="+" class="detail-plus" />
+                    <ui:VisualElement class="detail-icon mini-star" />
+                    <ui:Label name="detailPair" text="TRIANGLE + STAR" class="detail-pair-name" />
+                </ui:VisualElement>
+                <ui:VisualElement class="detail-description">
+                    <ui:Label name="detailHeading" text="CRITICAL EXPLOSION" class="detail-heading" />
+                    <ui:Label name="detailBody" text="Critical hits trigger an explosion that damages nearby enemies." class="detail-text" />
+                </ui:VisualElement>
+                <ui:VisualElement class="detail-bonus">
+                    <ui:Label text="FRONT BONUS" class="eyebrow" />
+                    <ui:Label name="bonusValue" text="×2 EFFECT" class="bonus-value" />
+                    <ui:Label name="bonusNote" text="Triangle is in the Front slot." class="detail-text" />
+                </ui:VisualElement>
+                <ui:Button name="journalButton" text="RECIPE JOURNAL" class="journal-button" />
+                <ui:Button name="closeButton" text="CLOSE" class="close-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,279 @@
+.root {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: #100B20;
+    color: #F0EDFA;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Regular.asset");
+}
+
+.unity-label {
+    margin: 0;
+    padding: 0;
+}
+
+.screen {
+    width: 1600px;
+    height: 900px;
+    padding: 22px 28px;
+}
+
+.top-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 21px;
+    margin-bottom: 18px;
+}
+
+.main {
+    flex-direction: row;
+    flex-grow: 1;
+    margin-bottom: 18px;
+}
+
+.panel {
+    flex-basis: 0;
+    padding: 20px;
+    background-color: #19132B;
+    border-width: 1px;
+    border-color: #34284E;
+    border-radius: 9px;
+}
+
+.reserve-panel {
+    flex-grow: 82;
+    margin-right: 16px;
+}
+
+.ring-panel {
+    flex-grow: 135;
+    margin-right: 16px;
+}
+
+.combos-panel {
+    flex-grow: 105;
+}
+
+.details-bar {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    height: 81px;
+    padding: 0 20px;
+    background-color: #19132B;
+    border-width: 1px;
+    border-color: #34284E;
+    border-radius: 8px;
+}
+
+.brand, .safe-status, .eyebrow, .title, .close-button {
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset");
+    margin: 0;
+    padding: 0;
+}
+
+.brand {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.safe-status {
+    font-size: 10px;
+    color: #7EE6B2;
+}
+
+.eyebrow {
+    font-size: 9px;
+    color: #89819F;
+    letter-spacing: 1.6px;
+}
+
+.title {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset");
+}
+
+.close-button {
+    width: 70px;
+    height: 40px;
+    font-size: 9px;
+    color: #C3BBD1;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 1px;
+    border-color: #594D6E;
+    border-radius: 4px;
+}
+
+.counter {
+    position: absolute;
+    top: 33px;
+    right: 20px;
+    font-size: 9px;
+    color: #35A9FF;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset");
+}
+
+.hint {
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #89819F;
+    white-space: normal;
+}
+
+.reserve-slot {
+    flex-direction: row;
+    align-items: center;
+    min-height: 76px;
+    margin-bottom: 10px;
+    padding: 12px;
+    background-color: #171126;
+    border-width: 1px;
+    border-color: #342A49;
+    border-radius: 6px;
+}
+
+.new-shape {
+    background-color: #2C213F;
+    border-color: #FFC857;
+    border-left-width: 3px;
+}
+
+.slot-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 3px;
+    margin-right: 16px;
+}
+
+.icon-star {
+    background-image: url("project://database/Assets/UI/Ring/Icons/star.png");
+    -unity-background-image-tint-color: #FFC857;
+}
+
+.icon-diamond {
+    background-image: url("project://database/Assets/UI/Ring/Icons/diamond.png");
+    -unity-background-image-tint-color: #FF9AAF;
+}
+
+.icon-hexagon {
+    background-image: url("project://database/Assets/UI/Ring/Icons/hexagon.png");
+    -unity-background-image-tint-color: #A98AFF;
+}
+
+.slot-name {
+    font-size: 10px;
+    letter-spacing: 1px;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset");
+}
+
+.slot-stat {
+    font-size: 12px;
+    color: #89819F;
+}
+
+.new-tag {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    font-size: 8px;
+    color: #FFC857;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset");
+}
+
+.reserve-note {
+    margin-top: auto;
+    padding: 14px 12px;
+    background-color: #110D1D;
+    border-radius: 5px;
+}
+
+.note-body {
+    font-size: 13px;
+    color: #89819F;
+    white-space: normal;
+}
+
+.note-warning {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #EAA4AE;
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Bold.asset");
+}
+
+.ring-wrap { flex-grow: 1; align-items: center; justify-content: center; }
+.ring-area { width: 430px; height: 430px; }
+.front-label { position: absolute; top: -4px; left: 0; right: 0; -unity-text-align: upper-center; font-size: 9px; color: #35A9FF; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+.ring-orbit { position: absolute; left: 51.6px; top: 51.6px; width: 326.8px; height: 326.8px; border-width: 1px; border-color: #2877A8; border-radius: 50%; }
+.ring-core { position: absolute; left: 137.6px; top: 137.6px; width: 154.8px; height: 154.8px; align-items: center; justify-content: center; background-color: #141728; border-width: 1px; border-color: #31516C; border-radius: 50%; }
+.core-title { font-size: 11px; letter-spacing: 2px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+.core-sub { margin-top: 7px; font-size: 7px; letter-spacing: 1px; color: #89819F; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+
+.ring-slot, .ring-slot:hover, .ring-slot:active { position: absolute; width: 66px; height: 66px; margin: 0; padding: 0; align-items: center; justify-content: center; background-color: #201832; border-width: 1px; border-color: #4B3B69; border-radius: 50%; }
+.ring-slot.selected { border-width: 2px; border-color: #35A9FF; }
+.ring-slot.combo-linked { border-width: 2px; border-color: #FFC857; }
+.ring-slot.empty { border-width: 0; background-color: #171126; background-image: url("project://database/Assets/UI/Ring/Icons/dashed.png"); -unity-background-image-tint-color: #4B3B69; }
+
+.pos-1 { left: 182px; top: 30px; }
+.pos-2 { left: 325px; top: 107.5px; }
+.pos-3 { left: 325px; top: 256.5px; }
+.pos-4 { left: 182px; top: 334px; }
+.pos-5 { left: 39px; top: 256.5px; }
+.pos-6 { left: 39px; top: 107.5px; }
+
+.ring-icon-box { width: 30px; height: 30px; align-items: center; justify-content: center; }
+.ring-triangle { width: 14px; height: 14px; background-image: url("project://database/Assets/UI/Ring/Icons/triangle.png"); -unity-background-image-tint-color: #35A9FF; }
+.ring-star { width: 22px; height: 22px; background-image: url("project://database/Assets/UI/Ring/Icons/star.png"); -unity-background-image-tint-color: #FFC857; }
+.ring-square { width: 12px; height: 12px; background-color: #8BC7FF; }
+.ring-hexagon { width: 21px; height: 21px; background-image: url("project://database/Assets/UI/Ring/Icons/hexagon.png"); -unity-background-image-tint-color: #A98AFF; }
+.plus { font-size: 24px; color: #625875; }
+.slot-index { font-size: 9px; color: #89819F; }
+
+.legend { flex-direction: row; justify-content: center; }
+.legend-item { flex-direction: row; align-items: center; margin: 0 7px; }
+.legend-dot { width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; }
+.dot-cyan { background-color: #35A9FF; }
+.dot-gold { background-color: #FFC857; }
+.dot-muted { background-color: #625875; }
+.legend-text { font-size: 11px; color: #89819F; }
+.ring-hint { margin-top: 16px; -unity-text-align: middle-center; white-space: normal; font-size: 13px; color: #89819F; }
+
+.combo-list { flex-grow: 1; flex-basis: 0; }
+.combo-card, .combo-card:active { flex-shrink: 0; align-items: stretch; margin: 0 0 10px 0; padding: 13px; background-color: #171126; border-width: 1px; border-color: #342A49; border-radius: 6px; -unity-text-align: upper-left; transition-property: background-color, border-color; transition-duration: 0.15s; }
+.combo-card:hover, .combo-card.chosen { background-color: #1D1B35; border-color: #35A9FF; }
+.combo-top { flex-direction: row; justify-content: space-between; align-items: center; }
+.combo-name { font-size: 11px; letter-spacing: 1px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
+.badge-front { font-size: 8px; color: #FFC857; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+.badge-active { font-size: 8px; color: #83C9FF; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+.combo-pair { flex-direction: row; align-items: center; margin-top: 10px; }
+.pair-icon { width: 9px; height: 9px; margin-right: 3px; }
+.pair-name { font-size: 12px; color: #D4CDE5; }
+.pair-plus { margin: 0 8px; font-size: 12px; color: #89819F; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Bold.asset"); }
+.combo-desc { margin-top: 8px; font-size: 13px; color: #89819F; white-space: normal; }
+.combo-footer { padding-top: 13px; font-size: 12px; color: #89819F; border-top-width: 1px; border-color: #34284E; }
+
+.mini-triangle { background-image: url("project://database/Assets/UI/Ring/Icons/triangle.png"); -unity-background-image-tint-color: #D4CDE5; }
+.mini-star { background-image: url("project://database/Assets/UI/Ring/Icons/star.png"); -unity-background-image-tint-color: #D4CDE5; }
+.mini-hexagon { background-image: url("project://database/Assets/UI/Ring/Icons/hexagon.png"); -unity-background-image-tint-color: #D4CDE5; }
+.mini-arrow { background-image: url("project://database/Assets/UI/Ring/Icons/arrow.png"); -unity-background-image-tint-color: #D4CDE5; }
+.mini-square { background-color: #D4CDE5; }
+.pair-icon.mini-line { height: 2px; background-color: #D4CDE5; }
+
+.details-bar { justify-content: flex-start; }
+.detail-title { width: 130px; margin-right: 20px; }
+.detail-combo { margin-top: 5px; font-size: 17px; letter-spacing: 1.5px; color: #FFC857; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
+.detail-pair { flex-direction: row; align-items: center; width: 190px; margin-right: 20px; }
+.detail-icon { width: 18px; height: 18px; }
+.detail-icon.mini-triangle { width: 12px; height: 12px; margin: 0 6px; -unity-background-image-tint-color: #35A9FF; }
+.detail-icon.mini-star { -unity-background-image-tint-color: #FFC857; }
+.detail-plus { margin: 0 8px; font-size: 16px; color: #89819F; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Bold.asset"); }
+.detail-pair-name { margin-left: 10px; font-size: 11px; color: #C8C0D8; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Bold.asset"); }
+.detail-description { flex-grow: 1; margin-right: 20px; }
+.detail-heading { font-size: 10px; letter-spacing: 0.5px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
+.detail-text { margin-top: 4px; font-size: 12px; color: #89819F; }
+.detail-bonus { width: 190px; margin-right: 20px; }
+.bonus-value { margin-top: 5px; font-size: 10px; color: #FFC857; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
+.journal-button { height: 40px; margin: 0 20px 0 0; padding: 0 14px; font-size: 9px; color: #35A9FF; background-color: #142238; border-width: 1px; border-color: #35A9FF; border-radius: 4px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
