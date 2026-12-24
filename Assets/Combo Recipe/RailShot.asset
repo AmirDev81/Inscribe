@@ -18,5 +18,8 @@ MonoBehaviour:
   comboType: 9
   category: 3
   comboName: RAIL SHOT
-  description: Fires a lazer in a straight line
+  description: Your bullets become a straight line lazer that damages every enemy
+    it touches
+  shortDescription: Fires a lazer in a straight line
   statModifiers: []
+  heading: 

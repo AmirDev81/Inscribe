@@ -21,9 +21,19 @@ namespace Inscribe.NewRingUI
 
             return sh != null ? new ShapeData(name, icon, Color.yellow, statLines, sh) : new ShapeData(name, icon, Color.yellow, statLines);
         }
-        public static ComboData Create(ComboRecipe recipe,ShapeData shpaeA, ShapeData shpaeB)
+        public static ComboData Create(
+            ComboRecipe recipe,
+            ShapeData shapeA,
+            ShapeData shapeB)
         {
-            return new ComboData(recipe.comboName, shpaeA, shpaeB, recipe.shortDescription, recipe.heading, recipe.description);
+            return new ComboData(
+                recipe,
+                shapeA,
+                shapeB,
+                recipe.shortDescription,
+                recipe.heading,
+                recipe.description
+            );
         }
     }
 }

@@ -18,5 +18,10 @@ MonoBehaviour:
   comboType: 3
   category: 1
   comboName: FORTRESS
-  description: Shield layered on top of HP
+  description: 'it gives you a regeneratable shield that taking damage reduces the
+    shield first
+
+'
+  shortDescription: Shield layered on top of HP
   statModifiers: []
+  heading: Shield

@@ -19,7 +19,9 @@ MonoBehaviour:
   category: 2
   comboName: SLIPSTREAM
   description: Large move speed and dash-cooldown boost, -10% max HP
+  shortDescription: 'Large movespeed,less dash cooldown but, -10% max HP '
   statModifiers:
   - {fileID: 11400000, guid: 25aead3aa90e51241915e51fee107247, type: 2}
   - {fileID: 11400000, guid: 0e247d10e978e7044b5607d2e137e6a5, type: 2}
   - {fileID: 11400000, guid: e423726fa1f90a849b822d1c7446a0a0, type: 2}
+  heading: Ninja

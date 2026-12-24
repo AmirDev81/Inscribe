@@ -1,16 +1,46 @@
+using Inscribe.Shapes;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace Inscribe.ComboLogic
 {
+    public readonly struct ComboMatch
+    {
+        public int FirstSlot { get; }
+        public int SecondSlot { get; }
+
+        public bool IsFront => FirstSlot == 0 || SecondSlot == 0;
+
+        public ComboMatch(int firstSlot, int secondSlot)
+        {
+            FirstSlot = firstSlot;
+            SecondSlot = secondSlot;
+        }
+    }
+
     public class ComboManager
     {
         public IReadOnlyList<Combo> Combos => allcombos;
+
         private readonly List<Combo> allcombos = new List<Combo>();
-        private readonly int MAXCOUNT = 6;
-        private IReadOnlyList<IComboSlot> slots;
+
+        private readonly Dictionary<Combo, List<ComboMatch>> matchesByCombo =
+            new Dictionary<Combo, List<ComboMatch>>();
+
+        private const int MAXCOUNT = 6;
+        private readonly IReadOnlyList<IComboSlot> slots;
+
         public ComboManager(IReadOnlyList<IComboSlot> slots)
         {
             this.slots = slots;
+        }
+
+        public IReadOnlyList<ComboMatch> GetMatches(Combo combo)
+        {
+            if (matchesByCombo.TryGetValue(combo, out var matches))
+                return matches;
+
+            return System.Array.Empty<ComboMatch>();
         }
 
         public void SetSlot(int index, bool toggle)
@@ -27,31 +57,33 @@ namespace Inscribe.ComboLogic
             {
                 combo.State = ComboState.Null;
                 allcombos.Add(combo);
+                matchesByCombo.Add(combo, new List<ComboMatch>());
             }
             else
             {
                 allcombos[match].IncreaseFragments();
             }
+
             CheckCombos();
         }
 
         public void CheckCombos()
         {
+
             foreach (Combo combo in allcombos)
             {
+                bool comboExist = IsComboExists(combo);
+                if (comboExist)
+                    UnityEngine.Debug.Log(combo.Recipe.comboName);
                 if (combo.CompletedFragments)
                     RecipeJournal.Discover(combo.Recipe.comboType);
-
 
                 if (IsComboExists(combo))
                 {
                     if (combo.CompletedFragments)
                     {
                         if (!combo.isActive)
-                        {
                             combo.Equip();
-                            RecipeJournal.Discover(combo.Recipe.comboType);
-                        }
                     }
                     else
                     {
@@ -60,7 +92,6 @@ namespace Inscribe.ComboLogic
                 }
                 else
                 {
-                    SetSlot(combo.lowerSlotInRing, false);
                     combo.Unequip();
                 }
             }
@@ -68,33 +99,47 @@ namespace Inscribe.ComboLogic
 
         public bool IsComboExists(Combo combo)
         {
-            int index = -1;
-            var shape1 = combo.Recipe.shape1;
-            var shape2 = combo.Recipe.shape2;
-            bool flag = false;
+            List<ComboMatch> matches = matchesByCombo[combo];
+            matches.Clear();
+
+            int previousMarker = combo.lowerSlotInRing;
+            combo.lowerSlotInRing = -1;
+
+            ShapeTypes shape1 = combo.Recipe.shape1;
+            ShapeTypes shape2 = combo.Recipe.shape2;
 
             for (int i = 0; i < MAXCOUNT; i++)
             {
-                if (slots[i].shape?.type == shape1)
-                {
-                    index = i;
-                    var l = (index - 1 + MAXCOUNT) % MAXCOUNT;
-                    var u = (index + 1) % MAXCOUNT;
+                int next = (i + 1) % MAXCOUNT;
 
-                    if (slots[l].shape?.type == shape2 || slots[u].shape?.type == shape2)
-                    {
-                        combo.State = ComboState.NotActive;
-                        combo.lowerSlotInRing = slots[l].shape?.type == shape2 ? slots[l].Index : slots[i].Index;
-                        SetSlot(combo.lowerSlotInRing, true);
-                        flag = true;
-                    }
-                    else
-                    {
-                        continue;
-                    }
-                }
+                ShapeTypes? firstType = slots[i].shape?.type;
+                ShapeTypes? secondType = slots[next].shape?.type;
+
+                bool isMatch =
+                    (firstType == shape1 && secondType == shape2) ||
+                    (firstType == shape2 && secondType == shape1);
+
+                if (!isMatch)
+                    continue;
+
+                matches.Add(new ComboMatch(i, next));
             }
-            return flag;
+
+            if (matches.Count == 0)
+            {
+                SetSlot(previousMarker, false);
+                return false;
+            }
+
+            combo.lowerSlotInRing = matches[0].FirstSlot;
+
+            if (previousMarker != combo.lowerSlotInRing)
+                SetSlot(previousMarker, false);
+
+            SetSlot(combo.lowerSlotInRing, true);
+
+            combo.State = ComboState.NotActive;
+            return true;
         }
     }
 }

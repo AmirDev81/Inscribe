@@ -19,4 +19,6 @@ MonoBehaviour:
   category: 1
   comboName: BASTION
   description: Negates the first hit taken in each room entirely
+  shortDescription: Negates the first hit taken in each room entirely
   statModifiers: []
+  heading: Glass Shield

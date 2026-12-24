@@ -33,7 +33,18 @@ namespace Inscribe.NewRingUI
         private ScrollView comboList;
         private Label comboCounter;
         private ComboData chosenCombo;
-        private List<ActiveCombo> activeCombos = new List<ActiveCombo>();
+
+        private class ComboCardData
+        {
+            public Combo GameplayCombo;
+            public ComboData Data;
+            public bool IsFront;
+            public bool IsActive;
+            public readonly HashSet<int> Slots = new HashSet<int>();
+        }
+
+        private List<ComboCardData> activeCombos = new List<ComboCardData>();
+
         private void OnEnable()
         {
             AddComboData();
@@ -49,7 +60,6 @@ namespace Inscribe.NewRingUI
 
             reserve = GetComponent<ShapeReserve>();
             ring = GetComponent<ShapeRing>();
-            //ring.InitializeCombos(recipes);
 
 
             for (int i = 0; i < ShapeRing.SlotCount; i++)
@@ -76,6 +86,7 @@ namespace Inscribe.NewRingUI
 
         private void AddComboData()
         {
+            combos.Clear();
             foreach (var r in recipes)
             {
                 var icon = dropTable.GetIcon(r.shape1);
@@ -240,22 +251,63 @@ namespace Inscribe.NewRingUI
         }
         private void RefreshCombos()
         {
-            activeCombos = ComboFinder.Find(ring, combos);
+            activeCombos.Clear();
 
-            // Keep the chosen combo while it is still active.
+            foreach (Combo gameplayCombo in ring.Combos)
+            {
+                IReadOnlyList<ComboMatch> matches = ring.GetMatches(gameplayCombo);
+
+                // No adjacent pair exists for this recipe.
+                if (matches.Count == 0)
+                    continue;
+
+                // Find the presentation data belonging to this recipe.
+                ComboData data = combos.Find(c => c.Recipe == gameplayCombo.Recipe);
+
+                if (data == null)
+                {
+                    Debug.LogWarning(
+                        $"[RingScreen] No ComboData found for {gameplayCombo.Recipe.comboName}."
+                    );
+                    continue;
+                }
+
+                ComboCardData cardData = new ComboCardData
+                {
+                    GameplayCombo = gameplayCombo,
+                    Data = data,
+                    IsActive = gameplayCombo.isActive
+                };
+
+                foreach (ComboMatch match in matches)
+                {
+                    cardData.Slots.Add(match.FirstSlot);
+                    cardData.Slots.Add(match.SecondSlot);
+
+                    if (match.IsFront)
+                        cardData.IsFront = true;
+                }
+
+                activeCombos.Add(cardData);
+            }
+
+            // Preserve the selected card while its combo is still present.
             if (!activeCombos.Exists(c => c.Data == chosenCombo))
             {
-                chosenCombo = activeCombos.Count > 0 ? activeCombos[0].Data : null;
+                chosenCombo = activeCombos.Count > 0
+                    ? activeCombos[0].Data
+                    : null;
             }
 
             comboList.Clear();
 
-            foreach (ActiveCombo combo in activeCombos)
+            foreach (ComboCardData combo in activeCombos)
             {
                 comboList.Add(CreateComboCard(combo));
             }
 
-            comboCounter.text = $"{activeCombos.Count:00} ACTIVE";
+            comboCounter.text = $"{activeCombos.Count:00} FOUND";
+
             RefreshHighlights();
             RefreshDetails();
         }
@@ -266,7 +318,7 @@ namespace Inscribe.NewRingUI
             RefreshCombos();
         }
 
-        private Button CreateComboCard(ActiveCombo combo)
+        private Button CreateComboCard(ComboCardData combo)
         {
             ComboData data = combo.Data;
             Button card = new Button(() => ChooseCombo(data));
@@ -276,9 +328,15 @@ namespace Inscribe.NewRingUI
             VisualElement top = new VisualElement();
             top.AddToClassList("combo-top");
             top.Add(CreateLabel(data.DisplayName, "combo-name"));
-            top.Add(combo.IsFront
-                ? CreateLabel("×2 FRONT", "badge-front")
-                : CreateLabel("ACTIVE", "badge-active"));
+
+            if (!combo.IsActive)
+                top.Add(CreateLabel(combo.IsActive ? "ACTIVE" : "INCOMPLETE", "badge-active"));
+            else if (combo.IsFront)
+                top.Add(CreateLabel("×2 FRONT", "badge-front"));
+            else
+                top.Add(CreateLabel("ACTIVE", "badge-active"));
+
+
             card.Add(top);
 
             VisualElement pair = new VisualElement();
@@ -303,7 +361,7 @@ namespace Inscribe.NewRingUI
 
         private void RefreshHighlights()
         {
-            ActiveCombo chosen = activeCombos.Find(c => c.Data == chosenCombo);
+            ComboCardData chosen = activeCombos.Find(c => c.Data == chosenCombo);
 
             for (int i = 0; i < ShapeRing.SlotCount; i++)
             {
@@ -317,7 +375,7 @@ namespace Inscribe.NewRingUI
 
         private void RefreshDetails()
         {
-            ActiveCombo chosen = activeCombos.Find(c => c.Data == chosenCombo);
+            ComboCardData chosen = activeCombos.Find(c => c.Data == chosenCombo);
             Visibility visibility = chosen == null ? Visibility.Hidden : Visibility.Visible;
 
             foreach (string name in new[] { "detailTitle", "detailPair", "detailDescription", "detailBonus" })
@@ -332,14 +390,30 @@ namespace Inscribe.NewRingUI
 
             ComboData data = chosen.Data;
             root.Q<Label>("detailName").text = data.DisplayName;
-            root.Q<Label>("detailPairName").text =
-                $"{data.ShapeA.DisplayName} + {data.ShapeB.DisplayName}".ToUpper();
+            root.Q<Label>("detailPairName").text = $"{data.ShapeA.DisplayName} + {data.ShapeB.DisplayName}".ToUpper();
             root.Q<Label>("detailHeading").text = data.Heading;
             root.Q<Label>("detailBody").text = data.Details;
-            root.Q<Label>("bonusValue").text = chosen.IsFront ? "×2 EFFECT" : "NOT ACTIVE";
-            root.Q<Label>("bonusNote").text = chosen.IsFront
-                ? "One of the pair is in the Front slot."
-                : "Put one of the pair in the Front slot.";
+
+            if (!chosen.IsActive)
+            {
+                root.Q<Label>("bonusValue").text = "INCOMPLETE";
+                root.Q<Label>("bonusNote").text =
+                    "This pair has not met its fragment requirement.";
+            }
+            else if (chosen.IsFront)
+            {
+                root.Q<Label>("bonusValue").text = "×2 EFFECT";
+                root.Q<Label>("bonusNote").text =
+                    "One of the pair is in the Front slot.";
+            }
+            else
+            {
+                root.Q<Label>("bonusValue").text = "ACTIVE";
+                root.Q<Label>("bonusNote").text =
+                    "Move one of the pair to the Front slot for its front bonus.";
+            }
+
+
 
             SetDetailIcon("detailIconA", data.ShapeA);
             SetDetailIcon("detailIconB", data.ShapeB);

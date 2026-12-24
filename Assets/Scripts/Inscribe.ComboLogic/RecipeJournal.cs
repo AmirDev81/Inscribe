@@ -55,6 +55,7 @@ namespace Inscribe.ComboLogic
         private static void Load()
         {
             discovered.Clear();
+
             string raw = SaveService.GetString(DiscoveredKey, "");
             if (string.IsNullOrEmpty(raw)) return;
             foreach (var token in raw.Split(','))
@@ -62,6 +63,10 @@ namespace Inscribe.ComboLogic
                 if (Enum.TryParse<ComboType>(token, out var type))
                     discovered.Add(type);
             }
+
+            //only for debugging
+            SaveService.DeleteAll();
+
         }
 
         /// <summary>Reloads persisted state when entering play mode with domain reload disabled.</summary>

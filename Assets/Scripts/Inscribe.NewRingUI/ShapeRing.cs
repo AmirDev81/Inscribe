@@ -15,6 +15,19 @@ namespace Inscribe.NewRingUI
         private bool combosInitialized;
 
         public event Action Changed;
+        public IReadOnlyList<Combo> Combos
+        {
+            get
+            {
+                Initialize();
+                return comboManager.Combos;
+            }
+        }
+        public IReadOnlyList<ComboMatch> GetMatches(Combo combo)
+        {
+            Initialize();
+            return comboManager.GetMatches(combo);
+        }
 
         public int InstalledCount { get; private set; }
         private bool initialized;
@@ -43,7 +56,6 @@ namespace Inscribe.NewRingUI
             return slots[slot].Data;
         }
 
-        // A shape already in the target slot is replaced and lost.
         public void InstallFromReserve(ShapeReserve reserve, int reserveIndex, int slot)
         {
             if (slot < 0 || slot >= SlotCount)

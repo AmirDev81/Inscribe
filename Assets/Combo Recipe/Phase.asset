@@ -20,5 +20,7 @@ MonoBehaviour:
   comboName: PHASE
   description: Dash invincibility extends further; dashing through an enemy damages
     it
+  shortDescription: Invinsible and dangerous while dashing.
   statModifiers:
   - {fileID: 11400000, guid: fe1656cdc9d46414b83bf76c1c68a478, type: 2}
+  heading: Ghost Dash

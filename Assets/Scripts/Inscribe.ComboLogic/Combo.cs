@@ -65,6 +65,7 @@ namespace Inscribe.ComboLogic
                 modifier.Apply();
             }
             State = ComboState.Active;
+            Debug.Log(Recipe.comboName + "Activated");
             SetActive(true);
             isActive = true;
         }
@@ -75,6 +76,8 @@ namespace Inscribe.ComboLogic
                 modifier.Remove();
             }
             State = ComboState.Null;
+            Debug.Log(Recipe.comboName + "Deactivated");
+
             SetActive(false);
             isActive = false;
         }

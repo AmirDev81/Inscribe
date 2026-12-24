@@ -19,4 +19,6 @@ MonoBehaviour:
   category: 1
   comboName: REGROWTH
   description: If a damage is less than a threshhold it heals.
+  shortDescription: If a damage is less than a threshhold it heals.
   statModifiers: []
+  heading: Healer Bullets

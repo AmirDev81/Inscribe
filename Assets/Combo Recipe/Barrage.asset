@@ -18,5 +18,7 @@ MonoBehaviour:
   comboType: 2
   category: 0
   comboName: BARRAGE
-  description: Fire quick burst  instead of one shot
+  description: Fire multiple times in a quick succesion instead of one shot
+  shortDescription: Fire quick burst  instead of one shot
   statModifiers: []
+  heading: Rapid Fire

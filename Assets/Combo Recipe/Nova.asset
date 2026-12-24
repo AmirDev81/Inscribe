@@ -18,5 +18,8 @@ MonoBehaviour:
   comboType: 0
   category: 0
   comboName: NOVA
-  description: Crits explode
+  description: When dealing a  critical damage it explodes in a radius at the enemy's
+    location
+  shortDescription: Crits explode
   statModifiers: []
+  heading: Critical Explosion

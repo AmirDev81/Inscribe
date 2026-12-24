@@ -18,5 +18,8 @@ MonoBehaviour:
   comboType: 1
   category: 0
   comboName: RAZOR
-  description: Crits pierce and hit harder
+  description: when dealing critical damge it pierces through that enemy and it increases
+    the critical damage
+  shortDescription: Crits pierce and hit harder
   statModifiers: []
+  heading: Pierce

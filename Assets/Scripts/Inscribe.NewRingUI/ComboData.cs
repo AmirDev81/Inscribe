@@ -1,5 +1,4 @@
-using Inscribe.Shapes;
-using System.Collections.Generic;
+using Inscribe.ComboLogic;
 using UnityEngine;
 
 namespace Inscribe.NewRingUI
@@ -13,6 +12,8 @@ namespace Inscribe.NewRingUI
         [SerializeField] private string heading;
         [SerializeField, TextArea] private string details;
 
+        public ComboRecipe Recipe { get; }
+
         public string DisplayName => displayName;
         public ShapeData ShapeA => shapeA;
         public ShapeData ShapeB => shapeB;
@@ -20,9 +21,16 @@ namespace Inscribe.NewRingUI
         public string Heading => heading;
         public string Details => details;
 
-        public ComboData(string DisplayName, ShapeData shapeA, ShapeData shapeB, string shortDescription, string heading, string details)
+        public ComboData(
+            ComboRecipe recipe,
+            ShapeData shapeA,
+            ShapeData shapeB,
+            string shortDescription,
+            string heading,
+            string details)
         {
-            this.displayName = DisplayName;
+            Recipe = recipe;
+            displayName = recipe.comboName;
             this.shapeA = shapeA;
             this.shapeB = shapeB;
             this.shortDescription = shortDescription;

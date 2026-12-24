@@ -18,5 +18,7 @@ MonoBehaviour:
   comboType: 6
   category: 2
   comboName: BLINK
-  description: Dash becomes a short teleport
+  description: Dashing teleports you forward instead of pushing you
+  shortDescription: Dash becomes a short teleport
   statModifiers: []
+  heading: Blinking
