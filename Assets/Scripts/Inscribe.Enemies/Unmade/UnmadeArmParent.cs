@@ -1,7 +1,5 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
-using UnityEditor.Search;
-using Inscribe.Player;
+﻿using Inscribe.Player;
+using UnityEngine;
 
 namespace Inscribe.Enemies.Unmade
 {
@@ -11,7 +9,7 @@ namespace Inscribe.Enemies.Unmade
 
         private void Start()
         {
-            for(int i = 0; i< arms.Length; i++)
+            for (int i = 0; i < arms.Length; i++)
             {
                 var step = 360 / arms.Length;
                 arms[i].transform.rotation = Quaternion.Euler(new Vector3(0, 0, step * i));
@@ -35,10 +33,10 @@ namespace Inscribe.Enemies.Unmade
             float min = float.MaxValue;
             UnmadeArm closestArm = arms[0];
 
-            foreach(var arm in arms)
+            foreach (var arm in arms)
             {
                 var distanceToPlayer = Vector3.Distance(arm.TargetPosition, PlayerScript.Instance.transform.position);
-                
+
                 if (min > distanceToPlayer)
                 {
                     min = distanceToPlayer;
@@ -46,7 +44,7 @@ namespace Inscribe.Enemies.Unmade
                 }
             }
 
-            closestArm.ExtendTwordsTarget(d,PlayerScript.Instance.transform.position);
+            closestArm.ExtendTwordsTarget(d, PlayerScript.Instance.transform.position);
         }
     }
 }

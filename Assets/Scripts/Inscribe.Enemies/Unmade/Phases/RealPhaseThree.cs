@@ -105,7 +105,7 @@ namespace Inscribe.Enemies.Unmade.Phases
                 return;
             }
 
-             DrawRandomPair();
+            DrawRandomPair();
             _pairsDrawnThisSequence++;
             _pairPauseTimer.StartTimer(BetweenPairs);
         }

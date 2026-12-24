@@ -1,7 +1,6 @@
 using Inscribe.Enemies.Unmade.SpiralAttacks;
 using Inscribe.Player;
 using Inscribe.Utility;
-using UnityEngine;
 
 namespace Inscribe.Enemies.Unmade.Phases
 {
@@ -60,13 +59,13 @@ namespace Inscribe.Enemies.Unmade.Phases
 
             if (_madFrenzyTimer.Done)
             {
-                if (_madFrenzyOnCD)  _madFrenzyTimer.StartTimer(_madFrenzyDuration);    else      _madFrenzyTimer.StartTimer(_madFrenzyCooldown);
-                    _madFrenzyOnCD = !_madFrenzyOnCD;
+                if (_madFrenzyOnCD) _madFrenzyTimer.StartTimer(_madFrenzyDuration); else _madFrenzyTimer.StartTimer(_madFrenzyCooldown);
+                _madFrenzyOnCD = !_madFrenzyOnCD;
             }
 
             _movementManager.StartMovement(!_madFrenzyOnCD ? 1.4f : 0);
             TickArmRotation(!_madFrenzyOnCD ? dt : 0);
-            
+
             TickArmThrust(dt);
             TickPull();
         }
@@ -91,7 +90,7 @@ namespace Inscribe.Enemies.Unmade.Phases
         {
             _armRotation.PassiveRotation(dt);
         }
-        
+
         private void TickArmThrust(float dt)
         {
             if (!_madFrenzyOnCD)

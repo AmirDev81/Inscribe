@@ -1,5 +1,5 @@
-using UnityEngine;
 using Inscribe.Utility;
+using UnityEngine;
 namespace Inscribe.Map
 {
     public class DoorControl : MonoBehaviour

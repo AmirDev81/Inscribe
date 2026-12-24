@@ -277,3 +277,12 @@
 .detail-bonus { width: 190px; margin-right: 20px; }
 .bonus-value { margin-top: 5px; font-size: 10px; color: #FFC857; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
 .journal-button { height: 40px; margin: 0 20px 0 0; padding: 0 14px; font-size: 9px; color: #35A9FF; background-color: #142238; border-width: 1px; border-color: #35A9FF; border-radius: 4px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
+
+.reserve-slot:hover, .reserve-slot.selected { border-color: #35A9FF; }
+.reserve-slot.selected { background-color: #1D1B35; border-width: 2px; }
+.installed-icon { width: 24px; height: 24px; }
+.ring-area.placing .ring-slot:hover { background-color: #173C59; }
+.ring-area.placing .ring-slot { border-color: #35A9FF; }
+.ring-area.placing .ring-slot.empty { -unity-background-image-tint-color: #35A9FF; }
+
+.pair-icon { -unity-background-image-tint-color: #D4CDE5; }

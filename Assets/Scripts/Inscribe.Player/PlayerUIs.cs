@@ -1,6 +1,6 @@
 using Inscribe.Core;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine.UI;
 namespace Inscribe.Player
 {
     [System.Serializable]

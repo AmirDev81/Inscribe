@@ -1,8 +1,8 @@
-using UnityEngine;
+using Inscribe.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Inscribe.Core;
+using UnityEngine;
 
 namespace Inscribe.ComboLogic
 {
@@ -18,7 +18,7 @@ namespace Inscribe.ComboLogic
             Load();
         }
 
-        public static bool IsDiscovered (ComboType type) => discovered.Contains (type);
+        public static bool IsDiscovered(ComboType type) => discovered.Contains(type);
 
         public static bool Discover(ComboType type)
         {

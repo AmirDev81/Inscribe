@@ -1,5 +1,5 @@
-using UnityEngine;
 using Inscribe.Utility;
+using UnityEngine;
 namespace Inscribe.Enemies
 {
     [RequireComponent(typeof(Rigidbody2D))]

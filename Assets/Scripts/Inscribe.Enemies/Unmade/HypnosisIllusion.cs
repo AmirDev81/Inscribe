@@ -10,7 +10,7 @@ namespace Inscribe.Enemies.Unmade
     public class HypnosisIllusion : MonoBehaviour
     {
         [SerializeField] private float _moveSpeed = 1.5f;
-        [SerializeField] private float _lifetime  = 2.5f;
+        [SerializeField] private float _lifetime = 2.5f;
 
         private Vector2 _target;
         private SpriteRenderer _sr;

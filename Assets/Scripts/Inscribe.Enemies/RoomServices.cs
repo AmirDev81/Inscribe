@@ -1,8 +1,8 @@
+using Inscribe.Core;
+using Inscribe.Shapes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Inscribe.Core;
-using Inscribe.Shapes;
 using UnityEngine;
 
 namespace Inscribe.Enemies

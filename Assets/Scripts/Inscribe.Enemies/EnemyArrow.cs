@@ -1,6 +1,6 @@
 using Inscribe.Player;
-using UnityEngine;
 using Inscribe.Utility;
+using UnityEngine;
 namespace Inscribe.Enemies
 {
     public class EnemyArrow : Enemy

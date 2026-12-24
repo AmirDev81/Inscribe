@@ -1,6 +1,6 @@
+using Inscribe.Core;
 using System;
 using System.Collections.Generic;
-using Inscribe.Core;
 
 namespace Inscribe.ComboLogic
 {

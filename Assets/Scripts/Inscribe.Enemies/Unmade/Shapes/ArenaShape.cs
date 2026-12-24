@@ -1,4 +1,3 @@
-using Inscribe.Enemies.Unmade.Shapes;
 using Inscribe.Player;
 using Inscribe.Utility;
 using UnityEngine;
@@ -110,8 +109,8 @@ namespace Inscribe.Enemies.Unmade.Shapes
         protected static int SidesFor(GeometricShapeType type) => type switch
         {
             GeometricShapeType.Triangle => 3,
-            GeometricShapeType.Square   => 4,
-            GeometricShapeType.Hexagon  => 6,
+            GeometricShapeType.Square => 4,
+            GeometricShapeType.Hexagon => 6,
             _ => 3
         };
 
@@ -167,7 +166,7 @@ namespace Inscribe.Enemies.Unmade.Shapes
         {
             if (_lineRenderer == null) return;
             _lineRenderer.startColor = c;
-            _lineRenderer.endColor   = c;
+            _lineRenderer.endColor = c;
         }
 
         private void UpdateEdgeCollider()
@@ -184,13 +183,13 @@ namespace Inscribe.Enemies.Unmade.Shapes
 
         protected virtual void OnTriggerStay2D(Collider2D collision)
         {
-            if(collision.IsTouching(edgeCollider) && collision.CompareTag("Player"))
+            if (collision.IsTouching(edgeCollider) && collision.CompareTag("Player"))
             {
                 Debug.Log("fuckTheLine");
                 if (!lineDamageTimer.Done) return;
 
                 lineDamageTimer.StartTimer(lineDamageInterval);
-  
+
                 PlayerScript.Instance?.TakeDamage(lineDamage);
             }
         }

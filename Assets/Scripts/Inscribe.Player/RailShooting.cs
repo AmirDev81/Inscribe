@@ -1,7 +1,7 @@
-using Inscribe.Core;
-using UnityEngine;
 using Inscribe.ComboLogic;
+using Inscribe.Core;
 using Inscribe.Utility;
+using UnityEngine;
 namespace Inscribe.Player
 {
     public class RailShooting : IGunFireEffect

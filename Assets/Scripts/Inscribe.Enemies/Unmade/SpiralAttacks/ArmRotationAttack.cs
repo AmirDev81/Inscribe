@@ -1,4 +1,3 @@
-using Inscribe.Utility;
 using UnityEngine;
 
 namespace Inscribe.Enemies.Unmade.SpiralAttacks

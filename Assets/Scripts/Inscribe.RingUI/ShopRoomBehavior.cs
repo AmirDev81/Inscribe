@@ -2,7 +2,6 @@ using Inscribe.ComboLogic;
 using Inscribe.Core;
 using Inscribe.Map;
 using Inscribe.Shapes;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 

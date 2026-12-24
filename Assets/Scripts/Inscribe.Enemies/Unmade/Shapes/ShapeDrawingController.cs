@@ -1,7 +1,6 @@
 using Inscribe.Utility;
 using System.Collections.Generic;
 using UnityEngine;
-using Inscribe.Enemies.Unmade;
 namespace Inscribe.Enemies.Unmade.Shapes
 {
     /// <summary>
@@ -84,8 +83,8 @@ namespace Inscribe.Enemies.Unmade.Shapes
             GameObject prefab = type switch
             {
                 GeometricShapeType.Triangle => _boss.ArenaShapeTrianglePrefab,
-                GeometricShapeType.Square   => _boss.ArenaShapeSquarePrefab,
-                GeometricShapeType.Hexagon  => _boss.ArenaShapeHexagonPrefab,
+                GeometricShapeType.Square => _boss.ArenaShapeSquarePrefab,
+                GeometricShapeType.Hexagon => _boss.ArenaShapeHexagonPrefab,
                 _ => null
             };
 
@@ -112,8 +111,8 @@ namespace Inscribe.Enemies.Unmade.Shapes
         private static float DefaultRotFor(GeometricShapeType t) => t switch
         {
             GeometricShapeType.Triangle => 0f,
-            GeometricShapeType.Square   => -45f,  // axis-aligned square
-            GeometricShapeType.Hexagon  => 0f,    // pointy-top hexagon
+            GeometricShapeType.Square => -45f,  // axis-aligned square
+            GeometricShapeType.Hexagon => 0f,    // pointy-top hexagon
             _ => 0f
         };
     }

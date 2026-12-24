@@ -15,8 +15,8 @@ namespace Inscribe.ComboLogic
     public class Combo
     {
         public ComboRecipe Recipe;
-        public int numberOfFragments = 0;
         public ComboState State = ComboState.Null;
+        public int numberOfFragments = 0;
 
         public bool CompletedFragments => numberOfFragments >= Recipe.Fragments;
 
@@ -37,7 +37,7 @@ namespace Inscribe.ComboLogic
                 Stat stat = stats != null ? stats.TargetStat(s.statType) : null;
                 if (stat == null)
                 {
-                    Debug.LogWarning($"[Combo] '{recipe.name}' references stat {s.statType}, which has no backing stat.", recipe);
+                    Debug.LogWarning($"[Combo] '{recipe.comboName}' references stat {s.statType}, which has no backing stat.");
                     continue;
                 }
 

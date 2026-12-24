@@ -30,13 +30,13 @@
                                 <ui:Label text="INSCRIBE" class="core-title" />
                                 <ui:Label text="ACTIVE BUILD" class="core-sub" />
                             </ui:VisualElement>
-                        <ui:Button name="slot1" class="ring-slot pos-1 selected">
+                        <ui:Button name="slot1" class="ring-slot pos-1">
                             <ui:VisualElement class="ring-icon-box">
                                 <ui:VisualElement class="ring-icon ring-triangle" />
                             </ui:VisualElement>
                             <ui:Label text="01" class="slot-index" />
                         </ui:Button>
-                        <ui:Button name="slot2" class="ring-slot pos-2 combo-linked">
+                        <ui:Button name="slot2" class="ring-slot pos-2">
                             <ui:VisualElement class="ring-icon-box">
                                 <ui:VisualElement class="ring-icon ring-star" />
                             </ui:VisualElement>
@@ -54,13 +54,13 @@
                             </ui:VisualElement>
                             <ui:Label text="04" class="slot-index" />
                         </ui:Button>
-                        <ui:Button name="slot5" class="ring-slot pos-5 empty">
+                        <ui:Button name="slot5" class="ring-slot pos-5">
                             <ui:VisualElement class="ring-icon-box">
                                 <ui:Label text="+" class="plus" />
                             </ui:VisualElement>
                             <ui:Label text="05" class="slot-index" />
                         </ui:Button>
-                        <ui:Button name="slot6" class="ring-slot pos-6 empty">
+                        <ui:Button name="slot6" class="ring-slot pos-6">
                             <ui:VisualElement class="ring-icon-box">
                                 <ui:Label text="+" class="plus" />
                             </ui:VisualElement>
@@ -88,83 +88,26 @@
                     <ui:Label text="CURRENT SYNERGIES" class="eyebrow" />
                     <ui:Label text="ACTIVE COMBOS" class="title" />
                     <ui:Label name="comboCounter" text="04 ACTIVE" class="counter" />
-                    <ui:ScrollView name="comboList" class="combo-list" horizontal-scroller-visibility="Hidden">
-                        <ui:Button name="novaCard" class="combo-card chosen">
-                            <ui:VisualElement class="combo-top">
-                                <ui:Label text="NOVA" class="combo-name" />
-                                <ui:Label text="×2 FRONT" class="badge-front" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="combo-pair">
-                                <ui:VisualElement class="pair-icon mini-triangle" />
-                                <ui:Label text="Triangle" class="pair-name" />
-                                <ui:Label text="+" class="pair-plus" />
-                                <ui:VisualElement class="pair-icon mini-star" />
-                                <ui:Label text="Star" class="pair-name" />
-                            </ui:VisualElement>
-                            <ui:Label text="Critical hits create explosions." class="combo-desc" />
-                        </ui:Button>
-                        <ui:Button name="fortressCard" class="combo-card">
-                            <ui:VisualElement class="combo-top">
-                                <ui:Label text="FORTRESS" class="combo-name" />
-                                <ui:Label text="ACTIVE" class="badge-active" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="combo-pair">
-                                <ui:VisualElement class="pair-icon mini-square" />
-                                <ui:Label text="Square" class="pair-name" />
-                                <ui:Label text="+" class="pair-plus" />
-                                <ui:VisualElement class="pair-icon mini-hexagon" />
-                                <ui:Label text="Hexagon" class="pair-name" />
-                            </ui:VisualElement>
-                            <ui:Label text="Shield absorbs hits and recharges." class="combo-desc" />
-                        </ui:Button>
-                        <ui:Button name="bastionCard" class="combo-card">
-                            <ui:VisualElement class="combo-top">
-                                <ui:Label text="BASTION" class="combo-name" />
-                                <ui:Label text="ACTIVE" class="badge-active" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="combo-pair">
-                                <ui:VisualElement class="pair-icon mini-square" />
-                                <ui:Label text="Square" class="pair-name" />
-                                <ui:Label text="+" class="pair-plus" />
-                                <ui:VisualElement class="pair-icon mini-hexagon" />
-                                <ui:Label text="Shell" class="pair-name" />
-                            </ui:VisualElement>
-                            <ui:Label text="Negates the first hit in each room." class="combo-desc" />
-                        </ui:Button>
-                        <ui:Button name="railShotCard" class="combo-card">
-                            <ui:VisualElement class="combo-top">
-                                <ui:Label text="RAIL SHOT" class="combo-name" />
-                                <ui:Label text="ACTIVE" class="badge-active" />
-                            </ui:VisualElement>
-                            <ui:VisualElement class="combo-pair">
-                                <ui:VisualElement class="pair-icon mini-arrow" />
-                                <ui:Label text="Arrow" class="pair-name" />
-                                <ui:Label text="+" class="pair-plus" />
-                                <ui:VisualElement class="pair-icon mini-line" />
-                                <ui:Label text="Line" class="pair-name" />
-                            </ui:VisualElement>
-                            <ui:Label text="Fires a piercing hitscan beam." class="combo-desc" />
-                        </ui:Button>
-                    </ui:ScrollView>
+                    <ui:ScrollView name="comboList" class="combo-list" horizontal-scroller-visibility="Hidden" />
                     <ui:Label text="Select a combo to inspect its effect and ring positions." class="combo-footer" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="detailsBar" class="details-bar">
-                <ui:VisualElement class="detail-title">
+                <ui:VisualElement name="detailTitle" class="detail-title">
                     <ui:Label text="SELECTED COMBO" class="eyebrow" />
                     <ui:Label name="detailName" text="NOVA" class="detail-combo" />
                 </ui:VisualElement>
-                <ui:VisualElement class="detail-pair">
-                    <ui:VisualElement class="detail-icon mini-triangle" />
+                <ui:VisualElement name="detailPair" class="detail-pair">
+                    <ui:VisualElement name="detailIconA" class="detail-icon" />
                     <ui:Label text="+" class="detail-plus" />
-                    <ui:VisualElement class="detail-icon mini-star" />
-                    <ui:Label name="detailPair" text="TRIANGLE + STAR" class="detail-pair-name" />
+                    <ui:VisualElement name="detailIconB" class="detail-icon" />
+                    <ui:Label name="detailPairName" text="TRIANGLE + STAR" class="detail-pair-name" />
                 </ui:VisualElement>
-                <ui:VisualElement class="detail-description">
+                <ui:VisualElement name="detailDescription" class="detail-description">
                     <ui:Label name="detailHeading" text="CRITICAL EXPLOSION" class="detail-heading" />
                     <ui:Label name="detailBody" text="Critical hits trigger an explosion that damages nearby enemies." class="detail-text" />
                 </ui:VisualElement>
-                <ui:VisualElement class="detail-bonus">
+                <ui:VisualElement name="detailBonus" class="detail-bonus">
                     <ui:Label text="FRONT BONUS" class="eyebrow" />
                     <ui:Label name="bonusValue" text="×2 EFFECT" class="bonus-value" />
                     <ui:Label name="bonusNote" text="Triangle is in the Front slot." class="detail-text" />

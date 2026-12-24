@@ -1,6 +1,6 @@
 using Inscribe.Core;
-using Inscribe.Utility;
 using Inscribe.Shapes;
+using Inscribe.Utility;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

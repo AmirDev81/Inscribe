@@ -1,6 +1,6 @@
+using Inscribe.ComboLogic;
 using Inscribe.Core;
 using UnityEngine;
-using Inscribe.ComboLogic;
 
 namespace Inscribe.Player
 {

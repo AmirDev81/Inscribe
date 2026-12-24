@@ -7017,6 +7017,7 @@ GameObject:
   - component: {fileID: 497510826}
   - component: {fileID: 497510825}
   - component: {fileID: 497510828}
+  - component: {fileID: 497510829}
   m_Layer: 0
   m_Name: RingScreen
   m_TagString: Untagged
@@ -7036,6 +7037,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dda841830b602144fbc783b9cd2aebe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingScreen
+  recipes:
+  - {fileID: 11400000, guid: 67ff1f245ef0ec34c90728fdf38c36ea, type: 2}
+  - {fileID: 11400000, guid: 94116f5c678616c43b086e421d0d98c1, type: 2}
+  - {fileID: 11400000, guid: 91b891dca3424de41bf80031868485d7, type: 2}
+  - {fileID: 11400000, guid: 547ba8a04d2f60444a49ca10acf44f7f, type: 2}
+  - {fileID: 11400000, guid: 65d0701719912174585508b573b5e880, type: 2}
+  - {fileID: 11400000, guid: 7aa8db8cebda05d4cbea8e4890dd9695, type: 2}
+  - {fileID: 11400000, guid: 0fbf5484a8c39e24096fcc2cf4eb2e03, type: 2}
+  - {fileID: 11400000, guid: 5d59d7c6e2a2994469e947772b959ef4, type: 2}
+  - {fileID: 11400000, guid: f0d900d0c58c3c64ba4f4310083ac3cb, type: 2}
+  - {fileID: 11400000, guid: 14e9c493769b7854a9ba686ebee96da7, type: 2}
+  dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}
 --- !u!114 &497510826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7050,7 +7063,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 1bfbaf7d64feb1a459d97fc94d1b505b, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 83d3c9a8207c40645be90048ff52c13b, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 8247a9ad7f49e9e4ea0c3742b361cd93, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -7086,6 +7099,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33180bfc977c20343a00e14be64236a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Inscribe.NewRingUI::Inscribe.NewRingUI.ShapeReserve
+--- !u!114 &497510829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497510824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aac577b3ae6a9244b059a548a694c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Inscribe.NewRingUI::Inscribe.NewRingUI.ShapeRing
 --- !u!1 &498132270
 GameObject:
   m_ObjectHideFlags: 0
@@ -8413,6 +8438,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 554791762}
   m_CullTransparentMesh: 1
+--- !u!1001 &561011029
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2135962647348287759, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_Name
+      value: Star
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.3720164
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.307044
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3733340083329603840, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93d0c3832c510984bb3925cbae800509, type: 3}
 --- !u!1 &572980365
 GameObject:
   m_ObjectHideFlags: 0
@@ -15263,7 +15345,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -23631084, y: 10368542}
+  m_AnchoredPosition: {x: -24085484, y: 10567491}
   m_SizeDelta: {x: -4.1788, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1074815753
@@ -16087,17 +16169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Inscribe.RingUI::Inscribe.RingUI.JournalUIManager
   JournalPanel: {fileID: 1138296099}
   dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}
-  allRecipes:
-  - {fileID: 11400000, guid: 65d0701719912174585508b573b5e880, type: 2}
-  - {fileID: 11400000, guid: 5d59d7c6e2a2994469e947772b959ef4, type: 2}
-  - {fileID: 11400000, guid: 67ff1f245ef0ec34c90728fdf38c36ea, type: 2}
-  - {fileID: 11400000, guid: 94116f5c678616c43b086e421d0d98c1, type: 2}
-  - {fileID: 11400000, guid: f0d900d0c58c3c64ba4f4310083ac3cb, type: 2}
-  - {fileID: 11400000, guid: 547ba8a04d2f60444a49ca10acf44f7f, type: 2}
-  - {fileID: 11400000, guid: 7aa8db8cebda05d4cbea8e4890dd9695, type: 2}
-  - {fileID: 11400000, guid: 14e9c493769b7854a9ba686ebee96da7, type: 2}
-  - {fileID: 11400000, guid: 91b891dca3424de41bf80031868485d7, type: 2}
-  - {fileID: 11400000, guid: 0fbf5484a8c39e24096fcc2cf4eb2e03, type: 2}
+  allRecipes: []
   entries:
   - {fileID: 799134947}
   - {fileID: 1334245286}
@@ -20597,17 +20669,7 @@ MonoBehaviour:
   - {fileID: 1655926679}
   - {fileID: 498132272}
   - {fileID: 1504917960}
-  comboRecipes:
-  - {fileID: 11400000, guid: 65d0701719912174585508b573b5e880, type: 2}
-  - {fileID: 11400000, guid: 5d59d7c6e2a2994469e947772b959ef4, type: 2}
-  - {fileID: 11400000, guid: 67ff1f245ef0ec34c90728fdf38c36ea, type: 2}
-  - {fileID: 11400000, guid: 547ba8a04d2f60444a49ca10acf44f7f, type: 2}
-  - {fileID: 11400000, guid: 94116f5c678616c43b086e421d0d98c1, type: 2}
-  - {fileID: 11400000, guid: f0d900d0c58c3c64ba4f4310083ac3cb, type: 2}
-  - {fileID: 11400000, guid: 91b891dca3424de41bf80031868485d7, type: 2}
-  - {fileID: 11400000, guid: 14e9c493769b7854a9ba686ebee96da7, type: 2}
-  - {fileID: 11400000, guid: 7aa8db8cebda05d4cbea8e4890dd9695, type: 2}
-  - {fileID: 11400000, guid: 0fbf5484a8c39e24096fcc2cf4eb2e03, type: 2}
+  comboRecipes: []
 --- !u!1 &1476225223
 GameObject:
   m_ObjectHideFlags: 0
@@ -26922,3 +26984,4 @@ SceneRoots:
   - {fileID: 8606731363613086883}
   - {fileID: 480257260}
   - {fileID: 497510827}
+  - {fileID: 561011029}

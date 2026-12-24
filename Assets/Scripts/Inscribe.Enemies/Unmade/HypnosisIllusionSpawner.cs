@@ -7,8 +7,8 @@ namespace Inscribe.Enemies.Unmade
     public class HypnosisIllusionSpawner
     {
         private readonly GameObject _prefab;
-        private readonly Transform  _boss;
-        private readonly Transform  _parent;
+        private readonly Transform _boss;
+        private readonly Transform _parent;
 
         private readonly Timer _spawnTimer = new Timer();
         private readonly Timer _windowTimer = new Timer();

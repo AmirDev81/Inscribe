@@ -9,7 +9,7 @@ namespace Inscribe.Enemies.Unmade.Shapes
         private bool isPlayerInsideTriangle;
         public override void ApplyEffect(PlayerScript player)
         {
-            if(isPlayerInsideTriangle)
+            if (isPlayerInsideTriangle)
                 PlayerMovementModifier.AddInversion();
         }
 

@@ -40,8 +40,8 @@ namespace Inscribe.Enemies.Unmade
                 PickNextTarget();
             }
         }
-        
-        public virtual void StartMovement(Transform boss,float moveSpeed)
+
+        public virtual void StartMovement(Transform boss, float moveSpeed)
         {
             TickMovement(boss);
             MoveSpeed = moveSpeed;
@@ -72,6 +72,6 @@ namespace Inscribe.Enemies.Unmade
 
         public void StartMovement(float moveSpeed) => currentType?.StartMovement(Boss, moveSpeed);
         public void TickMovement() => currentType?.TickMovement(Boss);
-        public void StopMovement() => currentType?.StopMovement();    
+        public void StopMovement() => currentType?.StopMovement();
     }
 }

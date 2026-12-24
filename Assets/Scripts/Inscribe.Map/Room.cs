@@ -1,7 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Inscribe.Utility;
-using System.Collections;
 
 namespace Inscribe.Map
 {
@@ -65,7 +64,7 @@ namespace Inscribe.Map
             var door = GetDoor(d);
             if (door != null && !door.IsOpen) door.Open();
             dest = c.room;
-            if(CurrentRoom)
+            if (CurrentRoom)
                 StartCoroutine(CurrentRoom.Exit());
             CurrentRoom = dest;
             StartCoroutine(dest.Enter());

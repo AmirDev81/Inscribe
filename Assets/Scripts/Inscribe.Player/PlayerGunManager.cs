@@ -1,8 +1,8 @@
+using Inscribe.ComboLogic;
 using Inscribe.Core;
+using Inscribe.Utility;
 using System.Collections;
 using UnityEngine;
-using Inscribe.Utility;
-using Inscribe.ComboLogic;
 namespace Inscribe.Player
 {
     public class PlayerGunManager : Singleton<PlayerGunManager>

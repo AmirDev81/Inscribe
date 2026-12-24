@@ -1,9 +1,9 @@
 using Inscribe.Core;
 using Inscribe.Player;
+using Inscribe.Shapes;
 using Inscribe.Utility;
 using System.Collections;
 using UnityEngine;
-using Inscribe.Shapes;
 
 namespace Inscribe.Enemies
 {

@@ -1,6 +1,6 @@
 using Inscribe.Core;
-using UnityEngine;
 using Inscribe.Utility;
+using UnityEngine;
 namespace Inscribe.Player
 {
     public class PlayerShieldManager

@@ -1,5 +1,5 @@
-using UnityEngine;
 using Inscribe.Core;
+using UnityEngine;
 
 namespace Inscribe.ComboLogic
 {

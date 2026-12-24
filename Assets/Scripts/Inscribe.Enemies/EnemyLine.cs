@@ -1,13 +1,12 @@
 ﻿using Inscribe.Player;
 using UnityEngine;
-using UnityEngine.Accessibility;
 
 namespace Inscribe.Enemies
 {
     public class EnemyLine : Enemy
     {
         enum State { Patrol, Extend }
-        enum PatrolState { Horizontal,Vertical }
+        enum PatrolState { Horizontal, Vertical }
         PatrolState currentPatrolState = PatrolState.Vertical;
         private EnemyStateMachine<State> sm;
 

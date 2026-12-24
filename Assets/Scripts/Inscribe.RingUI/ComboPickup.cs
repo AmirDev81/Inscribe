@@ -1,5 +1,5 @@
-using Inscribe.Core;
 using Inscribe.ComboLogic;
+using Inscribe.Core;
 namespace Inscribe.RingUI
 {
     public class ComboPickup : PickUp

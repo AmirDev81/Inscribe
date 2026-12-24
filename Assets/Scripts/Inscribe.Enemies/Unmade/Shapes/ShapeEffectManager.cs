@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using Inscribe.Player;
+using System.Collections.Generic;
 
 namespace Inscribe.Enemies.Unmade.Shapes
 {

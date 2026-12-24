@@ -1,5 +1,5 @@
-using UnityEngine;
 using Inscribe.Player;
+using UnityEngine;
 namespace Inscribe.Enemies
 {
     public class EnemyStar : Enemy
@@ -76,7 +76,7 @@ namespace Inscribe.Enemies
             transform.localScale = bodyBaseScale * (1f + 0.3f * t);
 
             if (blastIndicator != null)
-                blastIndicator.localScale = new Vector3(1/bodyBaseScale.x,1/bodyBaseScale.y,1/bodyBaseScale.z) * (blastRadius * 2f) * t;
+                blastIndicator.localScale = new Vector3(1 / bodyBaseScale.x, 1 / bodyBaseScale.y, 1 / bodyBaseScale.z) * (blastRadius * 2f) * t;
 
             if (sm.StateTimer.Done)
                 Detonate();

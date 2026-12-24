@@ -7,7 +7,7 @@ namespace Inscribe.Enemies.Unmade.Phases
 {
     public class SpiralPhaseOne : UnmadePhase
     {
-        private const int   ProjectileCount = 6;
+        private const int ProjectileCount = 6;
         private const float OrbitRadius = 4f;
         private const float OrbitAngularSpeed = 90f;
         private const float ProjectileDamage = 8f;
@@ -52,7 +52,7 @@ namespace Inscribe.Enemies.Unmade.Phases
             _recallTimer.UpdateTimer();
             if (_awaitingRespawn) _respawnTimer.UpdateTimer();
 
-            if (_pushTimer.Done && Vector2.Distance(PlayerScript.Instance.transform.position,boss.transform.position) < 4)
+            if (_pushTimer.Done && Vector2.Distance(PlayerScript.Instance.transform.position, boss.transform.position) < 4)
             {
                 GravitationalForce.Spawn(boss.transform.position, PushStrength, isPull: false, duration: PushDuration);
                 _pushTimer.StartTimer(PushInterval);

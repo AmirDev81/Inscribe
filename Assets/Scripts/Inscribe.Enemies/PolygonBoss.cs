@@ -1,11 +1,11 @@
+using Inscribe.ComboLogic;
 using Inscribe.Core;
 using Inscribe.Player;
+using Inscribe.Utility;
 using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using Inscribe.Utility;
-using Inscribe.ComboLogic;
 namespace Inscribe.Enemies
 {
     [RequireComponent(typeof(Rigidbody2D))]
@@ -392,7 +392,7 @@ namespace Inscribe.Enemies
 
             var revealedCombo = RecipeJournal.TryGrantFirstBossCombo();
             if (revealedCombo.HasValue)
-            Debug.Log($"[PolygonBoss] First boss kill revealed combo: {revealedCombo.Value}");
+                Debug.Log($"[PolygonBoss] First boss kill revealed combo: {revealedCombo.Value}");
 
             RunManager.EndRun();
 

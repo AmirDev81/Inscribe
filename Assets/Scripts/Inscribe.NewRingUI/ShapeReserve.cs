@@ -1,7 +1,7 @@
+using Inscribe.Core;
+using Inscribe.Shapes;
 using System;
 using System.Collections.Generic;
-using Inscribe.Shapes;
-using Inscribe.Core;
 
 namespace Inscribe.NewRingUI
 {
@@ -21,24 +21,34 @@ namespace Inscribe.NewRingUI
             }
 
             shapes.Add(shape);
-            NewIndex = shapes.Count - 1;
+            if(!RingScreen.isPanelOn)
+                NewIndex = shapes.Count - 1;
+            
             Changed?.Invoke();
+
+            RingScreen.Instance.ToggleSelection(Shapes.Count - 1);
         }
 
         public void RemoveAt(int index)
         {
             shapes.RemoveAt(index);
-
-            if (index == NewIndex)
+            if (!RingScreen.isPanelOn)
             {
-                NewIndex = -1;
-            }
-            else if (index < NewIndex)
-            {
-                NewIndex--;
+                if (index == NewIndex)
+                {
+                    NewIndex = -1;
+                }
+                else if (index < NewIndex)
+                {
+                    NewIndex--;
+                }
             }
 
             Changed?.Invoke();
+        }
+        public void SetNewIndex(int index)
+        {
+            NewIndex = index;
         }
     }
 

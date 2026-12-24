@@ -1,4 +1,3 @@
-using Inscribe.Shapes;
 using System.Collections.Generic;
 
 namespace Inscribe.RingUI

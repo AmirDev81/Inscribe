@@ -1,8 +1,8 @@
+using Inscribe.ComboLogic;
 using Inscribe.Core;
 using Inscribe.Shapes;
 using System.Collections.Generic;
 using UnityEngine;
-using Inscribe.ComboLogic;
 namespace Inscribe.RingUI
 {
     public class Inventory : Singleton<Inventory>
@@ -11,7 +11,6 @@ namespace Inscribe.RingUI
 
         [SerializeField] private List<RingSlot> slots = new List<RingSlot>();
         [SerializeField] private List<StoredShapes> storedShapes = new List<StoredShapes>();
-
         [SerializeField] private List<ComboRecipe> comboRecipes = new List<ComboRecipe>();
 
         private RingFrontIndexManager _frontIndexManager;
@@ -43,9 +42,7 @@ namespace Inscribe.RingUI
 
             Center.SetShape(shape);
         }
-
         public bool DumpLeftover() => _slotsManager.DumpLeftover(Center);
-
         public bool AddToSlot(int slotIndex)
         {
             if (!_slotsManager.AddToSlot(slotIndex)) return false;
@@ -57,7 +54,5 @@ namespace Inscribe.RingUI
         {
             _comboManager.AddCombo(combo);
         }
-
-
     }
 }

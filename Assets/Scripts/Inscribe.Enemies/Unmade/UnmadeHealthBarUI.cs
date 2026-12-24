@@ -32,7 +32,7 @@ namespace Inscribe.Enemies.Unmade
 
         public void Tick(UnmadeHealthPool first, UnmadeHealthPool second)
         {
-            if (_spiralBar != null && first != null)  _spiralBar.value = first.Value01;
+            if (_spiralBar != null && first != null) _spiralBar.value = first.Value01;
             if (_unmadeBar != null && second != null) _unmadeBar.value = second.Value01;
         }
     }

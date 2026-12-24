@@ -1,7 +1,7 @@
+using Inscribe.Utility;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Inscribe.Utility;
 namespace Inscribe.Enemies
 {
     public class EnemyStateMachine<TState> where TState : Enum

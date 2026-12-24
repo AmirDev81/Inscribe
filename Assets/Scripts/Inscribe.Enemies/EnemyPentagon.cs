@@ -1,6 +1,6 @@
+using Inscribe.Utility;
 using System.Collections;
 using UnityEngine;
-using Inscribe.Utility;
 
 namespace Inscribe.Enemies
 {

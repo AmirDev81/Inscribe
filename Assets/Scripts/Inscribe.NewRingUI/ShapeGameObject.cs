@@ -1,6 +1,8 @@
 using Inscribe.Core;
-using System.Collections.Generic;
 using Inscribe.Shapes;
+using System;
+using System.Collections.Generic;
+using UnityEditor.MPE;
 
 namespace Inscribe.NewRingUI
 {
@@ -14,7 +16,8 @@ namespace Inscribe.NewRingUI
             var icon = dropTable.GetIcon(shapeType);
             var stats = dropTable.GetShapeStats(shapeType);
             var item = ShapeFactory.Create(shapeType, icon, stats, PlayerStats.Instance);
-            ShapeReserve.Instance.Add(ShapeDataFactory.Create(shapeType,icon,stats,item));
+            ShapeReserve.Instance.Add(DataFactory.Create(shapeType, icon, stats, item));
+            RingScreen.Instance.Show();
             Destroy(gameObject);
         }
     }

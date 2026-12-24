@@ -1,58 +1,209 @@
+using Inscribe.ComboLogic;
+using Inscribe.Core;
+using Inscribe.Shapes;
+using System;
+using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Inscribe.Shapes;
+using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 namespace Inscribe.NewRingUI
 {
     [RequireComponent(typeof(UIDocument))]
-    public class RingScreen : MonoBehaviour
+    public class RingScreen : Singleton<RingScreen>
     {
+        public static bool isPanelOn = false;
         private ShapeReserve reserve;
+        private ShapeRing ring;
+
+        private List<ComboData> combos = new List<ComboData>();
+        [SerializeField] private List<ComboRecipe> recipes;
+        [SerializeField] private ShapeDropTable dropTable;
 
         private VisualElement root;
         private VisualElement reserveList;
         private Label reserveCounter;
         private Button closeButton;
+        private VisualElement ringArea;
+        private Label ringCounter;
+        private readonly Button[] ringButtons = new Button[ShapeRing.SlotCount];
+        private readonly Action[] ringClicks = new Action[ShapeRing.SlotCount];
+        private int selectedIndex = -1;
 
+        private ScrollView comboList;
+        private Label comboCounter;
+        private ComboData chosenCombo;
+        private List<ActiveCombo> activeCombos = new List<ActiveCombo>();
         private void OnEnable()
         {
+            AddComboData();
+
             root = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("root");
             reserveList = root.Q<VisualElement>("reserveList");
             reserveCounter = root.Q<Label>("reserveCounter");
             closeButton = root.Q<Button>("closeButton");
+            ringArea = root.Q<VisualElement>("ringArea");
+            ringCounter = root.Q<Label>("ringCounter");
+            comboList = root.Q<ScrollView>("comboList");
+            comboCounter = root.Q<Label>("comboCounter");
 
+            reserve = GetComponent<ShapeReserve>();
+            ring = GetComponent<ShapeRing>();
+
+
+
+            for (int i = 0; i < ShapeRing.SlotCount; i++)
+            {
+                int slot = i;
+                ringButtons[i] = root.Q<Button>($"slot{i + 1}");
+                ringClicks[i] = () => InstallSelected(slot);
+                ringButtons[i].clicked += ringClicks[i];
+            }
             closeButton.clicked += Hide;
-            reserve = ShapeReserve.Instance;
-            reserve.Changed += RefreshReserve;
-            RefreshReserve();
+            reserve.Changed += OnReserveChanged;
+            ring.Changed += RefreshRing;
+            OnReserveChanged();
+            RefreshRing();
+            Hide();
+
+
+        }
+
+        private void AddComboData()
+        {
+            foreach (var r in recipes)
+            {
+                var icon = dropTable.GetIcon(r.shape1);
+                var stats = dropTable.GetShapeStats(r.shape1);
+                var shape1 = DataFactory.Create(r.shape1, icon, stats);
+
+                icon = dropTable.GetIcon(r.shape2);
+                stats = dropTable.GetShapeStats(r.shape2);
+                var shape2 = DataFactory.Create(r.shape2, icon, stats);
+
+                combos.Add(DataFactory.Create(r, shape1, shape2));
+            }
         }
 
         private void OnDisable()
         {
+            for (int i = 0; i < ShapeRing.SlotCount; i++)
+            {
+                ringButtons[i].clicked -= ringClicks[i];
+            }
+
             closeButton.clicked -= Hide;
-            reserve.Changed -= RefreshReserve;
+            reserve.Changed -= OnReserveChanged;
+            ring.Changed -= RefreshRing;
         }
 
         public void Show()
         {
             root.style.display = DisplayStyle.Flex;
+            isPanelOn = true;
         }
 
         public void Hide()
         {
             root.style.display = DisplayStyle.None;
+            if (reserve.NewIndex != -1)
+            {
+                reserve.SetNewIndex(-1);
+                RefreshReserve();
+            }
+            isPanelOn = false;
+        }
+
+        private void OnReserveChanged()
+        {
+            // Indexes shift when the reserve changes, so drop the selection.
+            selectedIndex = -1;
+            RefreshReserve();
+        }
+
+        public void ToggleSelection(int index)
+        {
+            selectedIndex = selectedIndex == index ? -1 : index;
+            RefreshReserve();
+        }
+
+        private void InstallSelected(int slot)
+        {
+            if (selectedIndex < 0)
+            {
+                return;
+            }
+
+            ring.InstallFromReserve(reserve, selectedIndex, slot);
+
+            if(slot == reserve.NewIndex)
+            {
+                reserve.SetNewIndex(-1);
+                RefreshReserve();
+            }
         }
 
         private void RefreshReserve()
         {
             reserveList.Clear();
 
-            // Newest first.
             for (int i = reserve.Shapes.Count - 1; i >= 0; i--)
             {
-                reserveList.Add(CreateReserveSlot(reserve.Shapes[i], i == reserve.NewIndex));
+                int index = i;
+                VisualElement card = CreateReserveSlot(reserve.Shapes[i], i == reserve.NewIndex);
+                card.EnableInClassList("selected", i == selectedIndex);
+                card.RegisterCallback<ClickEvent>(_ => ToggleSelection(index));
+                reserveList.Add(card);
             }
 
             reserveCounter.text = $"{reserve.Shapes.Count:00} / {ShapeReserve.Capacity:00}";
+            ringArea.EnableInClassList("placing", selectedIndex >= 0);
+        }
+
+        private void RefreshRing()
+        {
+            for (int i = 0; i < ShapeRing.SlotCount; i++)
+            {
+                ShapeData shape = ring.Get(i);
+                VisualElement box = ringButtons[i].Q<VisualElement>(className: "ring-icon-box");
+                box.Clear();
+                ringButtons[i].EnableInClassList("empty", shape == null);
+                ringButtons[i].RemoveFromClassList("selected");
+                ringButtons[i].RemoveFromClassList("combo-linked");
+                if (shape == null)
+                {
+                    box.Add(CreateLabel("+", "plus"));
+                    continue;
+                }
+
+                VisualElement icon = new VisualElement();
+                icon.AddToClassList("installed-icon");
+                SetIcon(icon, shape);
+                icon.style.unityBackgroundImageTintColor = shape.Color;
+
+                box.Add(icon);
+            }
+
+            ringCounter.text = $"{ring.InstalledCount:00} / {ShapeRing.SlotCount:00} INSTALLED";
+            RefreshCombos();
+        }
+        private void SetDetailIcon(string name, ShapeData shape)
+        {
+            VisualElement icon = root.Q<VisualElement>(name);
+            SetIcon(icon, shape);
+            icon.style.unityBackgroundImageTintColor = shape.Color;
+        }
+        private void SetIcon(VisualElement element, ShapeData shape)
+        {
+            if (shape.Icon != null)
+            {
+                element.style.backgroundImage = new StyleBackground(shape.Icon);
+            }
+            else
+            {
+                element.style.backgroundImage = StyleKeyword.None;
+                Debug.LogWarning($"Shape  has no usable icon.");
+            }
         }
 
         private VisualElement CreateReserveSlot(ShapeData shape, bool isNew)
@@ -62,11 +213,8 @@ namespace Inscribe.NewRingUI
 
             VisualElement icon = new VisualElement();
             icon.AddToClassList("slot-icon");
-            if(shape.Icon != null)
-            {
-                icon.style.backgroundImage = new StyleBackground(shape.Icon);
-                icon.style.unityBackgroundImageTintColor = shape.Color;
-            }
+            icon.style.backgroundImage = new StyleBackground(shape.Icon);
+            icon.style.unityBackgroundImageTintColor = shape.Color;
             slot.Add(icon);
 
             VisualElement info = new VisualElement();
@@ -87,6 +235,112 @@ namespace Inscribe.NewRingUI
 
             return slot;
         }
+        private void RefreshCombos()
+        {
+            activeCombos = ComboFinder.Find(ring, combos);
+
+            // Keep the chosen combo while it is still active.
+            if (!activeCombos.Exists(c => c.Data == chosenCombo))
+            {
+                chosenCombo = activeCombos.Count > 0 ? activeCombos[0].Data : null;
+            }
+
+            comboList.Clear();
+
+            foreach (ActiveCombo combo in activeCombos)
+            {
+                comboList.Add(CreateComboCard(combo));
+            }
+
+            comboCounter.text = $"{activeCombos.Count:00} ACTIVE";
+            RefreshHighlights();
+            RefreshDetails();
+        }
+
+        private void ChooseCombo(ComboData combo)
+        {
+            chosenCombo = combo;
+            RefreshCombos();
+        }
+
+        private Button CreateComboCard(ActiveCombo combo)
+        {
+            ComboData data = combo.Data;
+            Button card = new Button(() => ChooseCombo(data));
+            card.AddToClassList("combo-card");
+            card.EnableInClassList("chosen", data == chosenCombo);
+
+            VisualElement top = new VisualElement();
+            top.AddToClassList("combo-top");
+            top.Add(CreateLabel(data.DisplayName, "combo-name"));
+            top.Add(combo.IsFront
+                ? CreateLabel("×2 FRONT", "badge-front")
+                : CreateLabel("ACTIVE", "badge-active"));
+            card.Add(top);
+
+            VisualElement pair = new VisualElement();
+            pair.AddToClassList("combo-pair");
+            AddPairShape(pair, data.ShapeA);
+            pair.Add(CreateLabel("+", "pair-plus"));
+            AddPairShape(pair, data.ShapeB);
+            card.Add(pair);
+
+            card.Add(CreateLabel(data.ShortDescription, "combo-desc"));
+            return card;
+        }
+
+        private void AddPairShape(VisualElement pair, ShapeData shape)
+        {
+            VisualElement icon = new VisualElement();
+            icon.AddToClassList("pair-icon");
+            SetIcon(icon, shape);
+            pair.Add(icon);
+            pair.Add(CreateLabel(shape.DisplayName, "pair-name"));
+        }
+
+        private void RefreshHighlights()
+        {
+            ActiveCombo chosen = activeCombos.Find(c => c.Data == chosenCombo);
+
+            for (int i = 0; i < ShapeRing.SlotCount; i++)
+            {
+                bool isChosen = chosen != null && chosen.Slots.Contains(i);
+                bool isLinked = activeCombos.Exists(c => c.Slots.Contains(i));
+
+                ringButtons[i].EnableInClassList("selected", isChosen);
+                ringButtons[i].EnableInClassList("combo-linked", isLinked && !isChosen);
+            }
+        }
+
+        private void RefreshDetails()
+        {
+            ActiveCombo chosen = activeCombos.Find(c => c.Data == chosenCombo);
+            Visibility visibility = chosen == null ? Visibility.Hidden : Visibility.Visible;
+
+            foreach (string name in new[] { "detailTitle", "detailPair", "detailDescription", "detailBonus" })
+            {
+                root.Q<VisualElement>(name).style.visibility = visibility;
+            }
+
+            if (chosen == null)
+            {
+                return;
+            }
+
+            ComboData data = chosen.Data;
+            root.Q<Label>("detailName").text = data.DisplayName;
+            root.Q<Label>("detailPairName").text =
+                $"{data.ShapeA.DisplayName} + {data.ShapeB.DisplayName}".ToUpper();
+            root.Q<Label>("detailHeading").text = data.Heading;
+            root.Q<Label>("detailBody").text = data.Details;
+            root.Q<Label>("bonusValue").text = chosen.IsFront ? "×2 EFFECT" : "NOT ACTIVE";
+            root.Q<Label>("bonusNote").text = chosen.IsFront
+                ? "One of the pair is in the Front slot."
+                : "Put one of the pair in the Front slot.";
+
+            SetDetailIcon("detailIconA", data.ShapeA);
+            SetDetailIcon("detailIconB", data.ShapeB);
+        }
 
         private Label CreateLabel(string text, string className)
         {
@@ -95,4 +349,5 @@ namespace Inscribe.NewRingUI
             return label;
         }
     }
+
 }
