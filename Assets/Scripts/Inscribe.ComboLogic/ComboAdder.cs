@@ -17,6 +17,8 @@ namespace Inscribe.ComboLogic
 
         public void AddAllCombos()
         {
+            if (stats == null)
+                stats = PlayerStats.Instance;
             foreach (var recipe in comboRecipes)
             {
                 var combo = new Combo(recipe, stats);

@@ -49,7 +49,7 @@ namespace Inscribe.NewRingUI
 
             reserve = GetComponent<ShapeReserve>();
             ring = GetComponent<ShapeRing>();
-
+            //ring.InitializeCombos(recipes);
 
 
             for (int i = 0; i < ShapeRing.SlotCount; i++)
@@ -67,6 +67,11 @@ namespace Inscribe.NewRingUI
             Hide();
 
 
+        }
+        private void Start()
+        {
+            ring.InitializeCombos(recipes);
+            RefreshRing();
         }
 
         private void AddComboData()
@@ -89,12 +94,18 @@ namespace Inscribe.NewRingUI
         {
             for (int i = 0; i < ShapeRing.SlotCount; i++)
             {
-                ringButtons[i].clicked -= ringClicks[i];
+                if (ringButtons[i] != null && ringClicks[i] != null)
+                    ringButtons[i].clicked -= ringClicks[i];
             }
 
-            closeButton.clicked -= Hide;
-            reserve.Changed -= OnReserveChanged;
-            ring.Changed -= RefreshRing;
+            if (closeButton != null)
+                closeButton.clicked -= Hide;
+
+            if (reserve != null)
+                reserve.Changed -= OnReserveChanged;
+
+            if (ring != null)
+                ring.Changed -= RefreshRing;
         }
 
         public void Show()

@@ -4,6 +4,7 @@ namespace Inscribe.ComboLogic
 {
     public class ComboManager
     {
+        public IReadOnlyList<Combo> Combos => allcombos;
         private readonly List<Combo> allcombos = new List<Combo>();
         private readonly int MAXCOUNT = 6;
         private IReadOnlyList<IComboSlot> slots;

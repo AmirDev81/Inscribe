@@ -1,11 +1,9 @@
 ﻿using System;
 using UnityEngine;
-using Inscribe.ComboLogic;
 using Inscribe.Shapes;
-using System.Dynamic;
 namespace Inscribe.NewRingUI
 {
-    public class ShapeData : IComboSlot
+    public class ShapeData
     {
         [SerializeField] private string displayName;
         [SerializeField] private Texture2D icon;
