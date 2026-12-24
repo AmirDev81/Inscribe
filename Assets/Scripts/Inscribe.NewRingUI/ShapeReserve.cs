@@ -12,7 +12,30 @@ namespace Inscribe.NewRingUI
         public event Action Changed;
         public IReadOnlyList<ShapeData> Shapes => shapes;
         public int NewIndex { get; private set; } = -1;
+        public ShapeData TransferForInstall(int index, ShapeData displacedShape)
+        {
+            if (index < 0 || index >= shapes.Count)
+                throw new ArgumentOutOfRangeException(nameof(index));
 
+            ShapeData selectedShape = shapes[index];
+
+            // Remove the selected shape first, freeing one reserve slot.
+            shapes.RemoveAt(index);
+
+            // Keep the NEW marker pointing at the correct item.
+            if (index == NewIndex)
+                NewIndex = -1;
+            else if (index < NewIndex)
+                NewIndex--;
+
+            // Return the displaced shape to the reserve.
+            if (displacedShape != null)
+                shapes.Add(displacedShape);
+
+            Changed?.Invoke();
+
+            return selectedShape;
+        }
         public void Add(ShapeData shape)
         {
             if (shapes.Count == Capacity)
@@ -21,8 +44,8 @@ namespace Inscribe.NewRingUI
             }
 
             shapes.Add(shape);
-            if(!RingScreen.isPanelOn)
-                NewIndex = shapes.Count - 1;
+
+            NewIndex = shapes.Count - 1;
             
             Changed?.Invoke();
 
@@ -32,19 +55,14 @@ namespace Inscribe.NewRingUI
         public void RemoveAt(int index)
         {
             shapes.RemoveAt(index);
-            if (!RingScreen.isPanelOn)
-            {
-                if (index == NewIndex)
-                {
-                    NewIndex = -1;
-                }
-                else if (index < NewIndex)
-                {
-                    NewIndex--;
-                }
-            }
+
+            if (index == NewIndex)
+                NewIndex = -1;
+            else if (index < NewIndex)
+                NewIndex--;
 
             Changed?.Invoke();
+
         }
         public void SetNewIndex(int index)
         {

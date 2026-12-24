@@ -28,23 +28,24 @@ namespace Inscribe.NewRingUI
         // A shape already in the target slot is replaced and lost.
         public void InstallFromReserve(ShapeReserve reserve, int reserveIndex, int slot)
         {
-            ShapeData shape = reserve.Shapes[reserveIndex];
+            if (slot < 0 || slot >= SlotCount)
+                throw new ArgumentOutOfRangeException(nameof(slot));
 
-            if (slots[slot] == null)
-            {
+            ShapeData oldShape = slots[slot];
+            ShapeData newShape = reserve.TransferForInstall(reserveIndex, oldShape);
+
+            if (oldShape == null)
                 InstalledCount++;
-            }
             else
-            {
-                var oldShape = slots[slot];
-                reserve.Add(oldShape);
                 oldShape.shape.Unequip();
-            }
-            slots[slot] = shape;
-            shape.shape.Equip();
-            shape.shape.CheckBounes(slot == 0);
+
+            slots[slot] = newShape;
+
+            newShape.shape.Equip();
+            newShape.shape.CheckBounes(slot == 0);
+
             comboManager.CheckCombos();
-            reserve.RemoveAt(reserveIndex);
+
             Changed?.Invoke();
         }
     }

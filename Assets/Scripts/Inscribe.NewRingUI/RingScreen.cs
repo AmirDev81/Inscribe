@@ -130,17 +130,9 @@ namespace Inscribe.NewRingUI
         private void InstallSelected(int slot)
         {
             if (selectedIndex < 0)
-            {
                 return;
-            }
 
             ring.InstallFromReserve(reserve, selectedIndex, slot);
-
-            if(slot == reserve.NewIndex)
-            {
-                reserve.SetNewIndex(-1);
-                RefreshReserve();
-            }
         }
 
         private void RefreshReserve()

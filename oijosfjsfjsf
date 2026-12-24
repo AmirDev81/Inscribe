@@ -1,0 +1,59 @@
+[33mcommit 0214499849149d9997f8f5135fc157ca9f55d0d7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Thu Dec 24 15:12:08 2026 +0330
+
+    cotinueing to hook up the new ring panel #tired #imdone
+
+[33mcommit 387d674f9c63e694ec51a850dd3283f7edbfb830[m[33m ([m[1;31morigin/master[m[33m)[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Wed Dec 23 16:09:33 2026 +0330
+
+    hookin up the new ring panel to the scripts#nightmare#helpme
+
+[33mcommit 60dbbb9098f7919ef255a71f183fb912b0fe33c4[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Wed Dec 23 04:11:30 2026 +0330
+
+    bug fixes and adding the new ring panel
+
+[33mcommit 2f6ce66867727666f9d8c0de7e500e73baada125[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Tue Dec 22 21:33:03 2026 +0330
+
+    applied visuals for player,squares,triangles
+
+[33mcommit a6bdb7b7c462c4c6edadb3cc5c53633d236450d2[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Tue Dec 22 20:53:17 2026 +0330
+
+    starting the neon visuals
+
+[33mcommit a812e4ff5747356095b8ca2a029e305ff8e19ad2[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Tue Dec 22 17:37:33 2026 +0330
+
+    room transition bug fixed
+
+[33mcommit 2bf8d4ae80b621235834efcee73260c4fdb75bd0[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Tue Dec 22 16:33:48 2026 +0330
+
+    ui and rooms bug fixes
+
+[33mcommit f78e7d64c7d268882b8efc8023bc5add701a51af[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Mon Dec 21 18:26:37 2026 +0330
+
+    fixed depenedcy issues and preparing for complete phase
+
+[33mcommit e2046b4714f291dddf58fa6adb3c3907b2350174[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Mon Dec 21 16:45:27 2026 +0330
+
+    starting demo
+
+[33mcommit faa65151d51ceea1397b6d04556a3888146bcdba[m
+Author: Asus <amirunity2018@gmail.com>
+Date:   Mon Dec 21 02:01:46 2026 +0330
+
+    first commit
