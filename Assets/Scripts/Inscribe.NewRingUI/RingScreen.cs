@@ -50,6 +50,7 @@ namespace Inscribe.NewRingUI
         private int pendingReplacementSlot = -1;
         private int pendingReserveIndex = -1;
         private Label replacementWarningLabel;
+        private Label frontSlotLabel;
         private class ComboCardData
         {
             public Combo GameplayCombo;
@@ -81,6 +82,9 @@ namespace Inscribe.NewRingUI
             cancelReplacementButton = root.Q<Button>("cancelReplacementButton");
             confirmReplacementButton = root.Q<Button>("confirmReplacementButton");
             replacementWarningLabel = root.Q<Label>(className: "replacement-warning");
+            frontSlotLabel = root.Q<Label>("frontSlotLabel");
+
+
             cancelReplacementButton.clicked += CancelReplacement;   
             confirmReplacementButton.clicked += ConfirmReplacement;
             replacementOverlay.style.display = DisplayStyle.None;
@@ -314,7 +318,7 @@ namespace Inscribe.NewRingUI
                     box.Add(CreateLabel("+", "plus"));
                     continue;
                 }
-
+                ringButtons[i].EnableInClassList("front", i == ring.FrontSlotIndex);
                 VisualElement icon = new VisualElement();
                 icon.AddToClassList("installed-icon");
                 SetIcon(icon, shape);
@@ -322,7 +326,7 @@ namespace Inscribe.NewRingUI
 
                 box.Add(icon);
             }
-
+            frontSlotLabel.text = $"FRONT SLOT {ring.FrontSlotIndex + 1:00}";
             ringCounter.text = $"{ring.InstalledCount:00} / {ShapeRing.SlotCount:00} INSTALLED";
             RefreshCombos();
         }
@@ -358,10 +362,13 @@ namespace Inscribe.NewRingUI
 
             VisualElement info = new VisualElement();
             info.Add(CreateLabel(shape.DisplayName, "slot-name"));
-
-            foreach (string line in shape.StatLines)
+            // + green - ()
+            foreach (var line in shape.StatLines)
             {
-                info.Add(CreateLabel(line, "slot-stat"));
+                if (line.normalColor)
+                    info.Add(CreateLabel(line.stat, line.stat[0] == '+' ? "slot-green-stat" : "slot-red-stat"));
+                else
+                    info.Add(CreateLabel(line.stat, line.stat[0] == '-' ? "slot-green-stat" : "slot-red-stat"));
             }
 
             slot.Add(info);

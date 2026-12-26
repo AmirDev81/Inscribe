@@ -24,11 +24,10 @@
                     <ui:Label name="ringCounter" text="04 / 06 INSTALLED" class="counter"/>
                     <ui:VisualElement class="ring-wrap">
                         <ui:VisualElement name="ringArea" class="ring-area">
-                            <ui:Label text="FRONT" class="front-label"/>
                             <ui:VisualElement class="ring-orbit"/>
                             <ui:VisualElement class="ring-core">
                                 <ui:Label text="INSCRIBE" class="core-title"/>
-                                <ui:Label text="ACTIVE BUILD" class="core-sub"/>
+                                <ui:Label name="frontSlotLabel" text="FRONT SLOT 01" class="core-sub"/>
                             </ui:VisualElement>
                             <ui:Button name="slot1" class="ring-slot pos-1">
                                 <ui:VisualElement class="ring-icon-box">

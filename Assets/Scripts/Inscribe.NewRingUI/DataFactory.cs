@@ -9,14 +9,20 @@ namespace Inscribe.NewRingUI
         public static ShapeData Create(ShapeTypes type, Texture2D icon, List<ShapeStats> shapeStats, Shape sh = null)
         {
             string name = type != ShapeTypes.Null ? type.ToString() : "Shape";
-            string[] statLines = new string[shapeStats.Count];
+            StatData[] statLines = new StatData[shapeStats.Count];
             for (int i = 0; i < statLines.Length; i++)
             {
+                statLines[i] = new StatData();
                 char plusOrMinues = shapeStats[i].amount > 0 ? '+' : '-';
-                string amount = shapeStats[i].amount.ToString();
                 char percent = shapeStats[i].modifierType == Core.ModifierType.Percentage ? '%' : ' ';
+                string amount = shapeStats[i].modifierType == Core.ModifierType.Percentage
+                    ? (shapeStats[i].amount * 100f).ToString()
+                    : shapeStats[i].amount.ToString();
+
                 string statName = shapeStats[i].statType.ToString();
-                statLines[i] += plusOrMinues + amount + percent + " " + statName;
+                statLines[i].stat += plusOrMinues + amount + percent + " " + statName;
+                statLines[i].normalColor = true ?
+                    ((shapeStats[i].statType != Core.AllStats.DashCooldown) && (shapeStats[i].statType != Core.AllStats.Firerate)) : false;
             }
 
             return sh != null ? new ShapeData(name, icon, Color.yellow, statLines, sh) : new ShapeData(name, icon, Color.yellow, statLines);

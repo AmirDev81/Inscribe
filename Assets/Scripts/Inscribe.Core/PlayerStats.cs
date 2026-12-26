@@ -8,7 +8,7 @@ namespace Inscribe.Core
         public const int StartingShards = 20;
 
         public Stat AttackDamage { get; private set; }
-        public Stat Firerate { get; private set; }
+        public Stat Firerate { get; private set; }//-
         public Stat MaxHealth { get; private set; }
         public Stat MoveSpeed { get; private set; }
         public Stat CritChance { get; private set; }
@@ -20,7 +20,7 @@ namespace Inscribe.Core
         public Stat HPRegen { get; private set; }
         public Stat HPRegenPerRoom { get; private set; }
         public Stat DamageReduction { get; private set; }
-        public Stat DashCooldown { get; private set; }
+        public Stat DashCooldown { get; private set; }//-
         public Stat DashDistance { get; private set; }
         public Stat DashCharge { get; private set; }
         public Stat DashInvincibility { get; private set; }

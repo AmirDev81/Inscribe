@@ -186,9 +186,13 @@
     -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset");
 }
 
-.slot-stat {
+.slot-green-stat {
     font-size: 12px;
-    color: #89819F;
+    color: #7EE6B2;
+}
+.slot-red-stat {
+    font-size: 12px;
+    color: #EAA4AE;
 }
 
 .new-tag {
@@ -450,4 +454,14 @@
     color: #100B20;
     background-color: #1685D0;
     border-color: #70C4FF;
+}
+
+.ring-slot.front {
+    border-width: 2px;
+    border-color: #35A9FF;
+    background-color: #173C59;
+}
+
+.ring-slot.front .slot-index {
+    color: #35A9FF;
 }
