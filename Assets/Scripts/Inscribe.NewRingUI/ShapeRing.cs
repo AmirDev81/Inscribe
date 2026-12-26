@@ -3,6 +3,7 @@ using Inscribe.Core;
 using Inscribe.Shapes;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 namespace Inscribe.NewRingUI
 {
     public class ShapeRing : Singleton<ShapeRing>
@@ -13,6 +14,7 @@ namespace Inscribe.NewRingUI
 
         private ComboManager comboManager;
         private bool combosInitialized;
+
 
         public event Action Changed;
         public IReadOnlyList<Combo> Combos
@@ -30,6 +32,8 @@ namespace Inscribe.NewRingUI
         }
 
         public int InstalledCount { get; private set; }
+        public int FrontSlotIndex { get; private set; } = 0;
+
         private bool initialized;
         private void Awake()
         {
@@ -48,14 +52,24 @@ namespace Inscribe.NewRingUI
             comboManager = new ComboManager(slots);
             initialized = true;
         }
-
+        private void Update()
+        {
+            HandleRingRotation();
+        }
         public ShapeData Get(int slot)
         {
             if(!initialized)
                 Initialize();
             return slots[slot].Data;
         }
+        private void HandleRingRotation()
+        {
+            if (Input.GetKeyDown(KeyCode.Q))
+                RotateFront(-1);
 
+            if (Input.GetKeyDown(KeyCode.E))
+                RotateFront(1);
+        }
         public void InstallFromReserve(ShapeReserve reserve, int reserveIndex, int slot)
         {
             if (slot < 0 || slot >= SlotCount)
@@ -72,7 +86,7 @@ namespace Inscribe.NewRingUI
             slots[slot].SetData(newShape);
 
             newShape.shape.Equip();
-            newShape.shape.CheckBounes(slot == 0);
+            newShape.shape.CheckBounes(slot == FrontSlotIndex);
 
             comboManager.CheckCombos();
 
@@ -94,6 +108,27 @@ namespace Inscribe.NewRingUI
             comboAdder.AddAllCombos();
 
             combosInitialized = true;
+        }
+
+        public void RotateFront(int direction)
+        {
+            if (direction != 1 && direction != -1)
+                throw new ArgumentOutOfRangeException(nameof(direction));
+
+            FrontSlotIndex = (FrontSlotIndex + direction + SlotCount) % SlotCount;
+
+            for (int i = 0; i < SlotCount; i++)
+            {
+                Shape shape = slots[i].shape;
+
+                if (shape != null)
+                    shape.CheckBounes(i == FrontSlotIndex);
+            }
+
+            comboManager.SetFrontSlotIndex(FrontSlotIndex);
+            comboManager.CheckCombos();
+
+            Changed?.Invoke();
         }
     }
 }

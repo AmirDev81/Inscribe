@@ -8,13 +8,16 @@ namespace Inscribe.ComboLogic
     {
         public int FirstSlot { get; }
         public int SecondSlot { get; }
+        public bool IsFront { get; }
 
-        public bool IsFront => FirstSlot == 0 || SecondSlot == 0;
-
-        public ComboMatch(int firstSlot, int secondSlot)
+        public ComboMatch(int firstSlot, int secondSlot, int frontSlotIndex)
         {
             FirstSlot = firstSlot;
             SecondSlot = secondSlot;
+
+            IsFront =
+                FirstSlot == frontSlotIndex ||
+                SecondSlot == frontSlotIndex;
         }
     }
 
@@ -34,7 +37,12 @@ namespace Inscribe.ComboLogic
         {
             this.slots = slots;
         }
+        private int frontSlotIndex;
 
+        public void SetFrontSlotIndex(int index)
+        {
+            frontSlotIndex = index;
+        }
         public IReadOnlyList<ComboMatch> GetMatches(Combo combo)
         {
             if (matchesByCombo.TryGetValue(combo, out var matches))
@@ -119,7 +127,7 @@ namespace Inscribe.ComboLogic
                 if (!isMatch)
                     continue;
 
-                matches.Add(new ComboMatch(i, next));
+                matches.Add(new ComboMatch(i, next, frontSlotIndex));
             }
 
             if (matches.Count == 0)
