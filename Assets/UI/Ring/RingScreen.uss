@@ -292,7 +292,6 @@
 .detail-text { margin-top: 4px; font-size: 12px; color: #89819F; }
 .detail-bonus { width: 190px; margin-right: 20px; }
 .bonus-value { margin-top: 5px; font-size: 10px; color: #FFC857; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Bold.asset"); }
-.journal-button { height: 40px; margin: 0 20px 0 0; padding: 0 14px; font-size: 12px; color: #35A9FF; background-color: #142238; border-width: 1px; border-color: #35A9FF; border-radius: 4px; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset"); }
 
 .reserve-slot:hover, .reserve-slot.selected { border-color: #35A9FF; }
 .reserve-slot.selected { background-color: #1D1B35; border-width: 2px; }
@@ -302,6 +301,13 @@
 .ring-area.placing .ring-slot.empty { -unity-background-image-tint-color: #35A9FF; }
 
 .pair-icon { -unity-background-image-tint-color: #D4CDE5; }
+
+
+.detail-bonus .detail-text {
+    white-space: normal;
+}
+
+
 .replacement-overlay {
     position: absolute;
     left: 0;
@@ -411,11 +417,37 @@
     background-color: #171126;
     border-width: 1px;
     border-color: #594D6E;
-}
 
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+.replacement-cancel:hover {
+    color: #FFFFFF;
+    background-color: #30213D;
+    border-color: #A98AFF;
+}
+.replacement-cancel:active {
+    color: #FFFFFF;
+    background-color: #49305F;
+    border-color: #C4ADFF;
+}
 .replacement-confirm {
     color: #100B20;
     background-color: #35A9FF;
     border-width: 1px;
     border-color: #35A9FF;
+
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.15s;
+}
+.replacement-confirm:hover {
+    color: #100B20;
+    background-color: #70C4FF;
+    border-color: #A1DAFF;
+}
+
+.replacement-confirm:active {
+    color: #100B20;
+    background-color: #1685D0;
+    border-color: #70C4FF;
 }

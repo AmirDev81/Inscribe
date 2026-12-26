@@ -37,7 +37,6 @@ namespace Inscribe.NewRingUI
         private int hoveredSlot = -1;
 
         private int selectedIndex = -1;
-        private int pendingSlot = -1;
         private ScrollView comboList;
         private Label comboCounter;
         private ComboData chosenCombo;
@@ -82,8 +81,7 @@ namespace Inscribe.NewRingUI
             cancelReplacementButton = root.Q<Button>("cancelReplacementButton");
             confirmReplacementButton = root.Q<Button>("confirmReplacementButton");
             replacementWarningLabel = root.Q<Label>(className: "replacement-warning");
-            // Confirmation will be enabled when we implement the purchase.
-            cancelReplacementButton.clicked += CancelReplacement;
+            cancelReplacementButton.clicked += CancelReplacement;   
             confirmReplacementButton.clicked += ConfirmReplacement;
             replacementOverlay.style.display = DisplayStyle.None;
             reserve = GetComponent<ShapeReserve>();
@@ -164,8 +162,7 @@ namespace Inscribe.NewRingUI
                 if (ringPointerLeaves[i] != null)
                     ringButtons[i].UnregisterCallback(ringPointerLeaves[i]);
             }
-            if (cancelReplacementButton != null)
-                cancelReplacementButton.clicked -= CancelReplacement;
+
             if (cancelReplacementButton != null)
                 cancelReplacementButton.clicked -= CancelReplacement;
 

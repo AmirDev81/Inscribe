@@ -112,7 +112,6 @@
                     <ui:Label name="bonusValue" text="×2 EFFECT" class="bonus-value"/>
                     <ui:Label name="bonusNote" text="Triangle is in the Front slot." class="detail-text"/>
                 </ui:VisualElement>
-                <ui:Button name="journalButton" text="RECIPE JOURNAL" class="journal-button"/>
                 <ui:Button name="closeButton" text="CLOSE" class="close-button"/>
             </ui:VisualElement>
         </ui:VisualElement>
