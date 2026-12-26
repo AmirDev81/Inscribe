@@ -386,7 +386,7 @@
 .replacement-warning {
     margin-top: 16px;
     font-size: 12px;
-    color: #89819F;
+    color: #EAA4AE;
     -unity-text-align: middle-center;
 }
 

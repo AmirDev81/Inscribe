@@ -37,11 +37,20 @@ namespace Inscribe.NewRingUI
         private int hoveredSlot = -1;
 
         private int selectedIndex = -1;
-
+        private int pendingSlot = -1;
         private ScrollView comboList;
         private Label comboCounter;
         private ComboData chosenCombo;
         private Label placementHint;
+        private VisualElement replacementOverlay;
+        private Label currentShapeLabel;
+        private Label incomingShapeLabel;
+        private Label replacementCostLabel;
+        private Button cancelReplacementButton;
+        private Button confirmReplacementButton;
+        private int pendingReplacementSlot = -1;
+        private int pendingReserveIndex = -1;
+        private Label replacementWarningLabel;
         private class ComboCardData
         {
             public Combo GameplayCombo;
@@ -66,9 +75,19 @@ namespace Inscribe.NewRingUI
             comboList = root.Q<ScrollView>("comboList");
             comboCounter = root.Q<Label>("comboCounter");
             placementHint = root.Q<Label>("placementHint");
+            replacementOverlay = root.Q<VisualElement>("replacementOverlay");
+            currentShapeLabel = root.Q<Label>("currentShapeLabel");
+            incomingShapeLabel = root.Q<Label>("incomingShapeLabel");
+            replacementCostLabel = root.Q<Label>("replacementCostLabel");
+            cancelReplacementButton = root.Q<Button>("cancelReplacementButton");
+            confirmReplacementButton = root.Q<Button>("confirmReplacementButton");
+            replacementWarningLabel = root.Q<Label>(className: "replacement-warning");
+            // Confirmation will be enabled when we implement the purchase.
+            cancelReplacementButton.clicked += CancelReplacement;
+            confirmReplacementButton.clicked += ConfirmReplacement;
+            replacementOverlay.style.display = DisplayStyle.None;
             reserve = GetComponent<ShapeReserve>();
             ring = GetComponent<ShapeRing>();
-
 
             for (int i = 0; i < ShapeRing.SlotCount; i++)
             {
@@ -145,6 +164,13 @@ namespace Inscribe.NewRingUI
                 if (ringPointerLeaves[i] != null)
                     ringButtons[i].UnregisterCallback(ringPointerLeaves[i]);
             }
+            if (cancelReplacementButton != null)
+                cancelReplacementButton.clicked -= CancelReplacement;
+            if (cancelReplacementButton != null)
+                cancelReplacementButton.clicked -= CancelReplacement;
+
+            if (confirmReplacementButton != null)
+                confirmReplacementButton.clicked -= ConfirmReplacement;
 
             if (closeButton != null)
                 closeButton.clicked -= Hide;
@@ -193,9 +219,71 @@ namespace Inscribe.NewRingUI
             if (selectedIndex < 0)
                 return;
 
-            ring.InstallFromReserve(reserve, selectedIndex, slot);
-        }
+            ShapeData currentShape = ring.Get(slot);
 
+            // Empty slots are always free to install into.
+            if (currentShape == null)
+            {
+                ring.InstallFromReserve(reserve, selectedIndex, slot);
+                return;
+            }
+
+            // Store the exact operation awaiting confirmation.
+            pendingReplacementSlot = slot;
+            pendingReserveIndex = selectedIndex;
+
+            ShapeData incomingShape = reserve.Shapes[pendingReserveIndex];
+
+            currentShapeLabel.text = currentShape.DisplayName;
+            incomingShapeLabel.text = incomingShape.DisplayName;
+            replacementCostLabel.text =
+                $"{PlayerStats.Instance.NextRingReplacementCost} SHARDS";
+
+            replacementWarningLabel.text =
+                "The displaced shape will return to your reserve.";
+
+            replacementOverlay.style.display = DisplayStyle.Flex;
+        }
+        private void CancelReplacement()
+        {
+            pendingReplacementSlot = -1;
+            pendingReserveIndex = -1;
+
+            replacementOverlay.style.display = DisplayStyle.None;
+        }
+        private void ConfirmReplacement()
+        {
+            // Validate the pending operation before charging.
+            if (pendingReplacementSlot < 0 ||
+                pendingReplacementSlot >= ShapeRing.SlotCount ||
+                pendingReserveIndex < 0 ||
+                pendingReserveIndex >= reserve.Shapes.Count)
+            {
+                CancelReplacement();
+                return;
+            }
+
+            // The target must still contain an installed shape.
+            if (ring.Get(pendingReplacementSlot) == null)
+            {
+                CancelReplacement();
+                return;
+            }
+
+            if (!PlayerStats.Instance.TryPurchaseRingReplacement())
+            {
+                replacementWarningLabel.text = "NOT ENOUGH SHARDS.";
+                return;
+            }
+
+            ring.InstallFromReserve(
+                reserve,
+                pendingReserveIndex,
+                pendingReplacementSlot
+            );
+
+            CancelReplacement();
+        }
         private void RefreshReserve()
         {
             reserveList.Clear();
