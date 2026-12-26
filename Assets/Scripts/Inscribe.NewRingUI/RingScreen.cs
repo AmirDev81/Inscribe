@@ -28,12 +28,20 @@ namespace Inscribe.NewRingUI
         private Label ringCounter;
         private readonly Button[] ringButtons = new Button[ShapeRing.SlotCount];
         private readonly Action[] ringClicks = new Action[ShapeRing.SlotCount];
+        
+        private readonly EventCallback<PointerEnterEvent>[] ringPointerEnters =
+            new EventCallback<PointerEnterEvent>[ShapeRing.SlotCount];
+        private readonly EventCallback<PointerLeaveEvent>[] ringPointerLeaves =
+            new EventCallback<PointerLeaveEvent>[ShapeRing.SlotCount];
+
+        private int hoveredSlot = -1;
+
         private int selectedIndex = -1;
 
         private ScrollView comboList;
         private Label comboCounter;
         private ComboData chosenCombo;
-
+        private Label placementHint;
         private class ComboCardData
         {
             public Combo GameplayCombo;
@@ -57,7 +65,7 @@ namespace Inscribe.NewRingUI
             ringCounter = root.Q<Label>("ringCounter");
             comboList = root.Q<ScrollView>("comboList");
             comboCounter = root.Q<Label>("comboCounter");
-
+            placementHint = root.Q<Label>("placementHint");
             reserve = GetComponent<ShapeReserve>();
             ring = GetComponent<ShapeRing>();
 
@@ -68,14 +76,34 @@ namespace Inscribe.NewRingUI
                 ringButtons[i] = root.Q<Button>($"slot{i + 1}");
                 ringClicks[i] = () => InstallSelected(slot);
                 ringButtons[i].clicked += ringClicks[i];
+
+                ringPointerEnters[i] = _ =>
+                {
+                    hoveredSlot = slot;
+                    RefreshPlacementHint();
+                };
+
+                ringPointerLeaves[i] = _ =>
+                {
+                    if (hoveredSlot == slot)
+                    {
+                        hoveredSlot = -1;
+                        RefreshPlacementHint();
+                    }
+                };
+
+                ringButtons[i].RegisterCallback(ringPointerEnters[i]);
+                ringButtons[i].RegisterCallback(ringPointerLeaves[i]);
+
             }
+
+
             closeButton.clicked += Hide;
             reserve.Changed += OnReserveChanged;
             ring.Changed += RefreshRing;
             OnReserveChanged();
             RefreshRing();
             Hide();
-
 
         }
         private void Start()
@@ -105,8 +133,17 @@ namespace Inscribe.NewRingUI
         {
             for (int i = 0; i < ShapeRing.SlotCount; i++)
             {
-                if (ringButtons[i] != null && ringClicks[i] != null)
+                if (ringButtons[i] == null)
+                    return;
+
+                if (ringClicks[i] != null)
                     ringButtons[i].clicked -= ringClicks[i];
+
+                if (ringPointerEnters[i] != null)
+                    ringButtons[i].UnregisterCallback(ringPointerEnters[i]);
+
+                if (ringPointerLeaves[i] != null)
+                    ringButtons[i].UnregisterCallback(ringPointerLeaves[i]);
             }
 
             if (closeButton != null)
@@ -117,6 +154,8 @@ namespace Inscribe.NewRingUI
 
             if (ring != null)
                 ring.Changed -= RefreshRing;
+
+
         }
 
         public void Show()
@@ -172,6 +211,7 @@ namespace Inscribe.NewRingUI
 
             reserveCounter.text = $"{reserve.Shapes.Count:00} / {ShapeReserve.Capacity:00}";
             ringArea.EnableInClassList("placing", selectedIndex >= 0);
+            RefreshPlacementHint();
         }
 
         private void RefreshRing()
@@ -425,6 +465,39 @@ namespace Inscribe.NewRingUI
             label.AddToClassList(className);
             return label;
         }
+
+        private void RefreshPlacementHint()
+        {
+            if (selectedIndex < 0)
+            {
+                placementHint.text = "Select a reserve shape to begin.";
+                return;
+            }
+
+            ShapeData selectedShape = reserve.Shapes[selectedIndex];
+
+            if (hoveredSlot < 0)
+            {
+                placementHint.text =
+                    $"Choose a ring slot to install {selectedShape.DisplayName}.";
+                return;
+            }
+
+            ShapeData targetShape = ring.Get(hoveredSlot);
+
+            if (targetShape == null)
+            {
+                placementHint.text =
+                    $"Install {selectedShape.DisplayName} in slot {hoveredSlot + 1}.";
+            }
+            else
+            {
+                placementHint.text =
+                    $"Replace {targetShape.DisplayName} with {selectedShape.DisplayName} in slot {hoveredSlot + 1}. " +
+                    "The displaced shape returns to the reserve.";
+            }
+        }
+
     }
 
 }

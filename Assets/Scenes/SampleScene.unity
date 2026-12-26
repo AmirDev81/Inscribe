@@ -7063,7 +7063,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 1bfbaf7d64feb1a459d97fc94d1b505b, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 8247a9ad7f49e9e4ea0c3742b361cd93, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 7b6c8cb152515fd4a82100b08cb7fcf2, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -15345,7 +15345,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -25060486, y: 10994444}
+  m_AnchoredPosition: {x: -25957716, y: 11387246}
   m_SizeDelta: {x: -4.1788, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1074815753

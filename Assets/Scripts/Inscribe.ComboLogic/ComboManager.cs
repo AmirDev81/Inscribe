@@ -72,9 +72,6 @@ namespace Inscribe.ComboLogic
 
             foreach (Combo combo in allcombos)
             {
-                bool comboExist = IsComboExists(combo);
-                if (comboExist)
-                    UnityEngine.Debug.Log(combo.Recipe.comboName);
                 if (combo.CompletedFragments)
                     RecipeJournal.Discover(combo.Recipe.comboType);
 

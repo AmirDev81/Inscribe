@@ -32,6 +32,16 @@ namespace Inscribe.Core
 
         public int Shards { get; private set; } = StartingShards;
 
+        public const int StartingRingReplacementCost = 3;
+        public const int RingReplacementCostIncrement = 2;
+
+        public int RingReplacementsThisRun { get; private set; }
+
+        public int NextRingReplacementCost =>
+            StartingRingReplacementCost +
+            RingReplacementsThisRun * RingReplacementCostIncrement;
+
+
         private readonly Dictionary<AllStats, Stat> statLookup = new();
         private readonly List<Stat> allStats = new();
         private FlatModifier roomHpRegenModifier;
@@ -67,12 +77,21 @@ namespace Inscribe.Core
             Shards -= amount;
             return true;
         }
+        public bool TryPurchaseRingReplacement()
+        {
+            if (!TrySpendShards(NextRingReplacementCost))
+                return false;
+
+            RingReplacementsThisRun++;
+            return true;
+        }
 
         /// <summary>Resets everything that belongs to a single run. Meta progress lives elsewhere.</summary>
         public void ResetRun()
         {
             RoomCleared = 0;
             Shards = StartingShards;
+            RingReplacementsThisRun = 0;
             if (allStats.Count == 0) return;
 
             foreach (var stat in allStats)

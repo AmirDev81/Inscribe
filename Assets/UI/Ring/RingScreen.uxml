@@ -1,119 +1,151 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:Style src="RingScreen.uss" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Ring/RingScreen.uss?fileID=7433441132597879392&amp;guid=a013fec81f4fc2a43ade0e96756e419e&amp;type=3"/>
     <ui:VisualElement name="root" class="root">
         <ui:VisualElement name="screen" class="screen">
             <ui:VisualElement class="top-bar">
-                <ui:Label text="INSCRIBE / CONFIGURATION" class="brand" />
-                <ui:Label text="SAFE ZONE" class="safe-status" />
+                <ui:Label text="INSCRIBE / CONFIGURATION" class="brand"/>
+                <ui:Label text="SAFE ZONE" class="safe-status"/>
             </ui:VisualElement>
             <ui:VisualElement class="main">
                 <ui:VisualElement name="reservePanel" class="panel reserve-panel">
-                    <ui:Label text="COLLECTED SHAPES" class="eyebrow" />
-                    <ui:Label text="RESERVE" class="title" />
-                    <ui:Label name="reserveCounter" text="03 / 03" class="counter" />
-                    <ui:Label text="Uninstalled shapes don't provide bonuses." class="hint" />
-                    <ui:VisualElement name="reserveList" />
+                    <ui:Label text="COLLECTED SHAPES" class="eyebrow"/>
+                    <ui:Label text="RESERVE" class="title"/>
+                    <ui:Label name="reserveCounter" text="03 / 03" class="counter"/>
+                    <ui:Label text="Uninstalled shapes don&apos;t provide bonuses." class="hint"/>
+                    <ui:VisualElement name="reserveList"/>
                     <ui:VisualElement class="reserve-note">
-                        <ui:Label text="Select a reserve shape, then choose an empty ring slot or replace an installed shape." class="note-body" />
-                        <ui:Label text="Replaced shapes are lost." class="note-warning" />
+                        <ui:Label text="Select a reserve shape, then choose a ring slot to install or replace its shape." class="note-body"/>
+                        <ui:Label text="Reserve Only Holds 3 Shapes. More is lost" class="note-warning" style="height: 22px;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="ringPanel" class="panel ring-panel">
-                    <ui:Label text="YOUR CONFIGURATION" class="eyebrow" />
-                    <ui:Label text="THE RING" class="title" />
-                    <ui:Label name="ringCounter" text="04 / 06 INSTALLED" class="counter" />
+                    <ui:Label text="YOUR CONFIGURATION" class="eyebrow"/>
+                    <ui:Label text="THE RING" class="title"/>
+                    <ui:Label name="ringCounter" text="04 / 06 INSTALLED" class="counter"/>
                     <ui:VisualElement class="ring-wrap">
                         <ui:VisualElement name="ringArea" class="ring-area">
-                            <ui:Label text="FRONT" class="front-label" />
-                            <ui:VisualElement class="ring-orbit" />
+                            <ui:Label text="FRONT" class="front-label"/>
+                            <ui:VisualElement class="ring-orbit"/>
                             <ui:VisualElement class="ring-core">
-                                <ui:Label text="INSCRIBE" class="core-title" />
-                                <ui:Label text="ACTIVE BUILD" class="core-sub" />
+                                <ui:Label text="INSCRIBE" class="core-title"/>
+                                <ui:Label text="ACTIVE BUILD" class="core-sub"/>
                             </ui:VisualElement>
-                        <ui:Button name="slot1" class="ring-slot pos-1">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:VisualElement class="ring-icon ring-triangle" />
-                            </ui:VisualElement>
-                            <ui:Label text="01" class="slot-index" />
-                        </ui:Button>
-                        <ui:Button name="slot2" class="ring-slot pos-2">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:VisualElement class="ring-icon ring-star" />
-                            </ui:VisualElement>
-                            <ui:Label text="02" class="slot-index" />
-                        </ui:Button>
-                        <ui:Button name="slot3" class="ring-slot pos-3">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:VisualElement class="ring-icon ring-square" />
-                            </ui:VisualElement>
-                            <ui:Label text="03" class="slot-index" />
-                        </ui:Button>
-                        <ui:Button name="slot4" class="ring-slot pos-4">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:VisualElement class="ring-icon ring-hexagon" />
-                            </ui:VisualElement>
-                            <ui:Label text="04" class="slot-index" />
-                        </ui:Button>
-                        <ui:Button name="slot5" class="ring-slot pos-5">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:Label text="+" class="plus" />
-                            </ui:VisualElement>
-                            <ui:Label text="05" class="slot-index" />
-                        </ui:Button>
-                        <ui:Button name="slot6" class="ring-slot pos-6">
-                            <ui:VisualElement class="ring-icon-box">
-                                <ui:Label text="+" class="plus" />
-                            </ui:VisualElement>
-                            <ui:Label text="06" class="slot-index" />
-                        </ui:Button>
+                            <ui:Button name="slot1" class="ring-slot pos-1">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:VisualElement class="ring-icon ring-triangle"/>
+                                </ui:VisualElement>
+                                <ui:Label text="01" class="slot-index"/>
+                            </ui:Button>
+                            <ui:Button name="slot2" class="ring-slot pos-2">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:VisualElement class="ring-icon ring-star"/>
+                                </ui:VisualElement>
+                                <ui:Label text="02" class="slot-index"/>
+                            </ui:Button>
+                            <ui:Button name="slot3" class="ring-slot pos-3">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:VisualElement class="ring-icon ring-square"/>
+                                </ui:VisualElement>
+                                <ui:Label text="03" class="slot-index"/>
+                            </ui:Button>
+                            <ui:Button name="slot4" class="ring-slot pos-4">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:VisualElement class="ring-icon ring-hexagon"/>
+                                </ui:VisualElement>
+                                <ui:Label text="04" class="slot-index"/>
+                            </ui:Button>
+                            <ui:Button name="slot5" class="ring-slot pos-5">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:Label text="+" class="plus"/>
+                                </ui:VisualElement>
+                                <ui:Label text="05" class="slot-index"/>
+                            </ui:Button>
+                            <ui:Button name="slot6" class="ring-slot pos-6">
+                                <ui:VisualElement class="ring-icon-box">
+                                    <ui:Label text="+" class="plus"/>
+                                </ui:VisualElement>
+                                <ui:Label text="06" class="slot-index"/>
+                            </ui:Button>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="legend">
                         <ui:VisualElement class="legend-item">
-                            <ui:VisualElement class="legend-dot dot-cyan" />
-                            <ui:Label text="Selected" class="legend-text" />
+                            <ui:VisualElement class="legend-dot dot-cyan"/>
+                            <ui:Label text="Selected" class="legend-text"/>
                         </ui:VisualElement>
                         <ui:VisualElement class="legend-item">
-                            <ui:VisualElement class="legend-dot dot-gold" />
-                            <ui:Label text="Combo connection" class="legend-text" />
+                            <ui:VisualElement class="legend-dot dot-gold"/>
+                            <ui:Label text="Combo connection" class="legend-text"/>
                         </ui:VisualElement>
                         <ui:VisualElement class="legend-item">
-                            <ui:VisualElement class="legend-dot dot-muted" />
-                            <ui:Label text="Empty slot" class="legend-text" />
+                            <ui:VisualElement class="legend-dot dot-muted"/>
+                            <ui:Label text="Empty slot" class="legend-text"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Label text="Select a reserve shape, then select a ring slot to install it." class="ring-hint" />
+                    <ui:Label name="placementHint" text="Select a reserve shape to begin." class="ring-hint" />
                 </ui:VisualElement>
                 <ui:VisualElement name="combosPanel" class="panel combos-panel">
-                    <ui:Label text="CURRENT SYNERGIES" class="eyebrow" />
-                    <ui:Label text="ACTIVE COMBOS" class="title" />
-                    <ui:Label name="comboCounter" text="04 ACTIVE" class="counter" />
-                    <ui:ScrollView name="comboList" class="combo-list" horizontal-scroller-visibility="Hidden" />
-                    <ui:Label text="Select a combo to inspect its effect and ring positions." class="combo-footer" />
+                    <ui:Label text="CURRENT SYNERGIES" class="eyebrow"/>
+                    <ui:Label text="ACTIVE COMBOS" class="title"/>
+                    <ui:Label name="comboCounter" text="04 ACTIVE" class="counter"/>
+                    <ui:ScrollView name="comboList" horizontal-scroller-visibility="Hidden" class="combo-list"/>
+                    <ui:Label text="Select a combo to inspect its effect and ring positions." class="combo-footer"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="detailsBar" class="details-bar">
                 <ui:VisualElement name="detailTitle" class="detail-title">
-                    <ui:Label text="SELECTED COMBO" class="eyebrow" />
-                    <ui:Label name="detailName" text="NOVA" class="detail-combo" />
+                    <ui:Label text="SELECTED COMBO" class="eyebrow"/>
+                    <ui:Label name="detailName" text="NOVA" class="detail-combo"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="detailPair" class="detail-pair">
-                    <ui:VisualElement name="detailIconA" class="detail-icon" />
-                    <ui:Label text="+" class="detail-plus" />
-                    <ui:VisualElement name="detailIconB" class="detail-icon" />
-                    <ui:Label name="detailPairName" text="TRIANGLE + STAR" class="detail-pair-name" />
+                    <ui:VisualElement name="detailIconA" class="detail-icon"/>
+                    <ui:Label text="+" class="detail-plus"/>
+                    <ui:VisualElement name="detailIconB" class="detail-icon"/>
+                    <ui:Label name="detailPairName" text="TRIANGLE + STAR" class="detail-pair-name"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="detailDescription" class="detail-description">
-                    <ui:Label name="detailHeading" text="CRITICAL EXPLOSION" class="detail-heading" />
-                    <ui:Label name="detailBody" text="Critical hits trigger an explosion that damages nearby enemies." class="detail-text" />
+                    <ui:Label name="detailHeading" text="CRITICAL EXPLOSION" class="detail-heading"/>
+                    <ui:Label name="detailBody" text="Critical hits trigger an explosion that damages nearby enemies." class="detail-text"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="detailBonus" class="detail-bonus">
-                    <ui:Label text="FRONT BONUS" class="eyebrow" />
-                    <ui:Label name="bonusValue" text="×2 EFFECT" class="bonus-value" />
-                    <ui:Label name="bonusNote" text="Triangle is in the Front slot." class="detail-text" />
+                    <ui:Label text="FRONT BONUS" class="eyebrow"/>
+                    <ui:Label name="bonusValue" text="×2 EFFECT" class="bonus-value"/>
+                    <ui:Label name="bonusNote" text="Triangle is in the Front slot." class="detail-text"/>
                 </ui:VisualElement>
-                <ui:Button name="journalButton" text="RECIPE JOURNAL" class="journal-button" />
-                <ui:Button name="closeButton" text="CLOSE" class="close-button" />
+                <ui:Button name="journalButton" text="RECIPE JOURNAL" class="journal-button"/>
+                <ui:Button name="closeButton" text="CLOSE" class="close-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+            <ui:VisualElement name="replacementOverlay" class="replacement-overlay">
+                <ui:VisualElement class="replacement-dialog">
+                <ui:Label text="RECONFIGURE RING" class="replacement-title" />
+                <ui:Label text="Replace the installed shape?" class="replacement-description" />
+
+                <ui:VisualElement class="replacement-shapes">
+                    <ui:VisualElement class="replacement-shape">
+                        <ui:Label text="CURRENT SHAPE" class="replacement-label" />
+                        <ui:Label name="currentShapeLabel" text="Triangle" class="replacement-shape-name" />
+                    </ui:VisualElement>
+
+                    <ui:Label text="→" class="replacement-arrow" />
+
+                    <ui:VisualElement class="replacement-shape">
+                        <ui:Label text="NEW SHAPE" class="replacement-label" />
+                        <ui:Label name="incomingShapeLabel" text="Star" class="replacement-shape-name" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="replacement-cost">
+                    <ui:Label text="REPLACEMENT COST" class="replacement-label" />
+                    <ui:Label name="replacementCostLabel" text="3 SHARDS" class="replacement-cost-value" />
+                </ui:VisualElement>
+
+                <ui:Label text="The displaced shape will return to your reserve." class="replacement-warning" />
+
+                <ui:VisualElement class="replacement-actions">
+                    <ui:Button name="cancelReplacementButton" text="CANCEL" class="replacement-cancel" />
+                    <ui:Button name="confirmReplacementButton" text="CONFIRM" class="replacement-confirm" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
