@@ -17,11 +17,23 @@ public class EnemyShell : Enemy
 
         sm = new EnemyStateMachine<State>();
         sm.Define(State.Open,
-            enter: () => { sm.StateTimer.StartTimer(openDuration); anim.SetBool("open", true); },
-            tick: () => { if (sm.StateTimer.Done) sm.ChangeState(State.Close); });
+            enter: () => { 
+                sm.StateTimer.StartTimer(openDuration); 
+                anim?.SetBool("open", true); 
+            },
+            tick: () => { 
+                if (sm.StateTimer.Done) 
+                    sm.ChangeState(State.Close); 
+            });
         sm.Define(State.Close,
-            enter: () => { sm.StateTimer.StartTimer(closeDuration); anim.SetBool("open", false); },
-            tick: () => { if (sm.StateTimer.Done) sm.ChangeState(State.Open); });
+            enter: () => { 
+                sm.StateTimer.StartTimer(closeDuration); 
+                
+                anim?.SetBool("open", false); 
+            },
+            tick: () => { if (sm.StateTimer.Done) 
+                    sm.ChangeState(State.Open); 
+            });
         sm.Start(State.Close);
     }
     private void Update()

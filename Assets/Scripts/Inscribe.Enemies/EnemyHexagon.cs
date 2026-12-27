@@ -3,7 +3,6 @@ using UnityEngine;
 namespace Inscribe.Enemies
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(Collider2D))]
     public class EnemyHexagon : Enemy
     {
         [Header("Stats")]

@@ -26,7 +26,6 @@ namespace Inscribe.Enemies
         private void Awake()
         {
             SetInitialStats();
-            spriteRenderer = GetComponent<SpriteRenderer>();
             col = GetComponent<Collider2D>();
             baseColor = spriteRenderer.color;
 

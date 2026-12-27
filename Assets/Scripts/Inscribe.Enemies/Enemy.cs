@@ -18,7 +18,7 @@ namespace Inscribe.Enemies
         protected Vector3 playerPosition => PlayerScript.Instance.transform.position;
         protected float hp, _moveSpeed;
         protected Rigidbody2D rb;
-        protected SpriteRenderer spriteRenderer;
+        [SerializeField] protected SpriteRenderer spriteRenderer;
 
         private bool isDead;
 
@@ -36,6 +36,8 @@ namespace Inscribe.Enemies
         public ShapeTypes shapeType;
         [Range(0f, 1f)] public float bonusDropChance = 0.15f;
 
+        private Color originalColor;
+
         protected virtual void SetInitialStats()
         {
             _moveSpeed = _normalMoveSpeed;
@@ -43,6 +45,8 @@ namespace Inscribe.Enemies
             rb = GetComponent<Rigidbody2D>();
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
+
+            originalColor = spriteRenderer.color;
         }
 
         public void SetSpawner(RoomEnemySpawner spawner) => this.spawner = spawner;
@@ -66,7 +70,7 @@ namespace Inscribe.Enemies
                 yield break;
             spriteRenderer.color = Color.red;
             yield return new WaitForSeconds(0.08f);
-            spriteRenderer.color = Color.white;
+            spriteRenderer.color = originalColor;
         }
 
         protected virtual void Die()

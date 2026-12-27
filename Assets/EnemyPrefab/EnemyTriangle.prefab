@@ -142,6 +142,7 @@ MonoBehaviour:
   _normalMoveSpeed: 2.6
   _minApproachDistance: 0
   _maxHp: 20
+  spriteRenderer: {fileID: 4654043918954033472}
   contactDamage: 0
   contactDamageAmount: 5
   contactDamageInterval: 0.75
@@ -199,10 +200,9 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.10164118, y: 0.76424694}
-      - {x: -0.81475925, y: -0.78375643}
-      - {x: 0.00031757355, y: -0.5130353}
-      - {x: 0.79836535, y: -0.7411327}
+    - - {x: -0.0032687187, y: 0.7793812}
+      - {x: -0.7958412, y: -0.69673425}
+      - {x: 0.7948675, y: -0.70599735}
   m_UseDelaunayMesh: 1
 --- !u!50 &8958304540833660287
 Rigidbody2D:
