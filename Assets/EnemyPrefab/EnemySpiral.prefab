@@ -169,7 +169,7 @@ MonoBehaviour:
   _normalMoveSpeed: 0
   _minApproachDistance: 0
   _maxHp: 15
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 1518560476356075818}
   contactDamage: 1
   contactDamageAmount: 5
   contactDamageInterval: 0.75

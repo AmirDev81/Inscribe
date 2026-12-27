@@ -16,10 +16,6 @@ namespace Inscribe.ComboLogic
     {
         public ComboRecipe Recipe;
         public ComboState State = ComboState.Null;
-        public int numberOfFragments = 0;
-
-        public bool CompletedFragments => numberOfFragments >= Recipe.Fragments;
-
         public int lowerSlotInRing = -1;
 
         protected readonly List<StatModifier> modifiers = new();
@@ -51,10 +47,7 @@ namespace Inscribe.ComboLogic
             || Recipe.shape2 == shape1 && Recipe.shape1 == shape2;
         }
 
-        public void IncreaseFragments()
-        {
-            numberOfFragments++;
-        }
+
 
         public void SetActive(bool active) => CombosActive.SetActive(Recipe.comboType, active);
 

@@ -1,6 +1,6 @@
 using Inscribe.Shapes;
 using System.Collections.Generic;
-using System.Diagnostics;
+using Inscribe.Core;
 
 namespace Inscribe.ComboLogic
 {
@@ -67,41 +67,42 @@ namespace Inscribe.ComboLogic
                 allcombos.Add(combo);
                 matchesByCombo.Add(combo, new List<ComboMatch>());
             }
-            else
-            {
-                allcombos[match].IncreaseFragments();
-            }
 
             CheckCombos();
         }
 
         public void CheckCombos()
         {
-
             foreach (Combo combo in allcombos)
             {
-                if (combo.CompletedFragments)
-                    RecipeJournal.Discover(combo.Recipe.comboType);
+                bool exists = IsComboExists(combo);
 
-                if (IsComboExists(combo))
+                if (!exists)
                 {
-                    if (combo.CompletedFragments)
-                    {
-                        if (!combo.isActive)
-                            combo.Equip();
-                    }
+                    if (combo.isActive)
+                        combo.Unequip();
                     else
-                    {
-                        combo.State = ComboState.NotActive;
-                    }
+                        combo.State = ComboState.Null;
+
+                    continue;
+                }
+
+                CombosActive.Discover(combo.Recipe.comboType);
+
+                if (CombosActive.IsUnlocked(combo.Recipe.comboType))
+                {
+                    if (!combo.isActive)
+                        combo.Equip();
                 }
                 else
                 {
-                    combo.Unequip();
+                    if (combo.isActive)
+                        combo.Unequip();
+                    else
+                        combo.State = ComboState.NotActive;
                 }
             }
         }
-
         public bool IsComboExists(Combo combo)
         {
             List<ComboMatch> matches = matchesByCombo[combo];
@@ -146,5 +147,30 @@ namespace Inscribe.ComboLogic
             combo.State = ComboState.NotActive;
             return true;
         }
+        public bool TryUnlockCombo(ComboType type)
+        {
+            Combo combo = allcombos.Find(c => c.Recipe.comboType == type);
+
+            if (combo == null || CombosActive.IsUnlocked(type))
+                return false;
+
+            if (!IsComboExists(combo))
+                return false;
+
+            PlayerStats stats = PlayerStats.Instance;
+
+            if (stats == null || !stats.TrySpendActivationRune())
+                return false;
+
+            if (!CombosActive.TryUnlock(type))
+            {
+                stats.AddActivationRunes(1);
+                return false;
+            }
+
+            CheckCombos();
+            return true;
+        }
     }
+
 }

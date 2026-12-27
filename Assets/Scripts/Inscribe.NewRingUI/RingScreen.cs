@@ -51,12 +51,20 @@ namespace Inscribe.NewRingUI
         private int pendingReserveIndex = -1;
         private Label replacementWarningLabel;
         private Label frontSlotLabel;
+
+        private Label activationRuneCounter;
+        private PlayerStats playerStats;
+
+
         private class ComboCardData
         {
             public Combo GameplayCombo;
             public ComboData Data;
-            public bool IsFront;
+            public bool IsAssembled;
+            public bool IsUnlocked;
             public bool IsActive;
+            public bool IsFront;
+
             public readonly HashSet<int> Slots = new HashSet<int>();
         }
 
@@ -65,7 +73,6 @@ namespace Inscribe.NewRingUI
         private void OnEnable()
         {
             AddComboData();
-
             root = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("root");
             reserveList = root.Q<VisualElement>("reserveList");
             reserveCounter = root.Q<Label>("reserveCounter");
@@ -74,6 +81,7 @@ namespace Inscribe.NewRingUI
             ringCounter = root.Q<Label>("ringCounter");
             comboList = root.Q<ScrollView>("comboList");
             comboCounter = root.Q<Label>("comboCounter");
+            activationRuneCounter = root.Q<Label>("activationRuneCounter");
             placementHint = root.Q<Label>("placementHint");
             replacementOverlay = root.Q<VisualElement>("replacementOverlay");
             currentShapeLabel = root.Q<Label>("currentShapeLabel");
@@ -84,7 +92,12 @@ namespace Inscribe.NewRingUI
             replacementWarningLabel = root.Q<Label>(className: "replacement-warning");
             frontSlotLabel = root.Q<Label>("frontSlotLabel");
 
-
+            playerStats = PlayerStats.Instance;
+            if (playerStats != null)
+            {
+                playerStats.ActivationRunesChanged += RefreshActivationRuneCount;
+                RefreshActivationRuneCount(playerStats.ActivationRunes);
+            }
             cancelReplacementButton.clicked += CancelReplacement;   
             confirmReplacementButton.clicked += ConfirmReplacement;
             replacementOverlay.style.display = DisplayStyle.None;
@@ -132,7 +145,6 @@ namespace Inscribe.NewRingUI
             ring.InitializeCombos(recipes);
             RefreshRing();
         }
-
         private void AddComboData()
         {
             combos.Clear();
@@ -149,7 +161,6 @@ namespace Inscribe.NewRingUI
                 combos.Add(DataFactory.Create(r, shape1, shape2));
             }
         }
-
         private void OnDisable()
         {
             for (int i = 0; i < ShapeRing.SlotCount; i++)
@@ -182,15 +193,17 @@ namespace Inscribe.NewRingUI
             if (ring != null)
                 ring.Changed -= RefreshRing;
 
-
+            if (playerStats != null)
+            {
+                playerStats.ActivationRunesChanged -= RefreshActivationRuneCount;
+                playerStats = null;
+            }
         }
-
         public void Show()
         {
             root.style.display = DisplayStyle.Flex;
             isPanelOn = true;
         }
-
         public void Hide()
         {
             root.style.display = DisplayStyle.None;
@@ -201,20 +214,17 @@ namespace Inscribe.NewRingUI
             }
             isPanelOn = false;
         }
-
         private void OnReserveChanged()
         {
             // Indexes shift when the reserve changes, so drop the selection.
             selectedIndex = -1;
             RefreshReserve();
         }
-
         public void ToggleSelection(int index)
         {
             selectedIndex = selectedIndex == index ? -1 : index;
             RefreshReserve();
         }
-
         private void InstallSelected(int slot)
         {
             if (selectedIndex < 0)
@@ -302,7 +312,6 @@ namespace Inscribe.NewRingUI
             ringArea.EnableInClassList("placing", selectedIndex >= 0);
             RefreshPlacementHint();
         }
-
         private void RefreshRing()
         {
             for (int i = 0; i < ShapeRing.SlotCount; i++)
@@ -348,7 +357,6 @@ namespace Inscribe.NewRingUI
                 Debug.LogWarning($"Shape  has no usable icon.");
             }
         }
-
         private VisualElement CreateReserveSlot(ShapeData shape, bool isNew)
         {
             VisualElement slot = new VisualElement();
@@ -387,13 +395,12 @@ namespace Inscribe.NewRingUI
 
             foreach (Combo gameplayCombo in ring.Combos)
             {
-                IReadOnlyList<ComboMatch> matches = ring.GetMatches(gameplayCombo);
+                ComboType type = gameplayCombo.Recipe.comboType;
 
-                // No adjacent pair exists for this recipe.
-                if (matches.Count == 0)
+                // Only show combos discovered during this run.
+                if (!CombosActive.IsDiscovered(type))
                     continue;
 
-                // Find the presentation data belonging to this recipe.
                 ComboData data = combos.Find(c => c.Recipe == gameplayCombo.Recipe);
 
                 if (data == null)
@@ -404,10 +411,14 @@ namespace Inscribe.NewRingUI
                     continue;
                 }
 
+                IReadOnlyList<ComboMatch> matches = ring.GetMatches(gameplayCombo);
+
                 ComboCardData cardData = new ComboCardData
                 {
                     GameplayCombo = gameplayCombo,
                     Data = data,
+                    IsAssembled = matches.Count > 0,
+                    IsUnlocked = CombosActive.IsUnlocked(type),
                     IsActive = gameplayCombo.isActive
                 };
 
@@ -423,7 +434,7 @@ namespace Inscribe.NewRingUI
                 activeCombos.Add(cardData);
             }
 
-            // Preserve the selected card while its combo is still present.
+            // Preserve the selected card while its combo remains discovered.
             if (!activeCombos.Exists(c => c.Data == chosenCombo))
             {
                 chosenCombo = activeCombos.Count > 0
@@ -434,22 +445,18 @@ namespace Inscribe.NewRingUI
             comboList.Clear();
 
             foreach (ComboCardData combo in activeCombos)
-            {
                 comboList.Add(CreateComboCard(combo));
-            }
 
-            comboCounter.text = $"{activeCombos.Count:00} FOUND";
+            comboCounter.text = $"{activeCombos.Count:00} DISCOVERED";
 
             RefreshHighlights();
             RefreshDetails();
         }
-
         private void ChooseCombo(ComboData combo)
         {
             chosenCombo = combo;
             RefreshCombos();
         }
-
         private Button CreateComboCard(ComboCardData combo)
         {
             ComboData data = combo.Data;
@@ -461,8 +468,10 @@ namespace Inscribe.NewRingUI
             top.AddToClassList("combo-top");
             top.Add(CreateLabel(data.DisplayName, "combo-name"));
 
-            if (!combo.IsActive)
-                top.Add(CreateLabel(combo.IsActive ? "ACTIVE" : "INCOMPLETE", "badge-active"));
+            if (!combo.IsAssembled)
+                top.Add(CreateLabel("INCOMPLETE", "badge-active"));
+            else if (!combo.IsUnlocked)
+                top.Add(CreateLabel("RUNE REQUIRED", "badge-active"));
             else if (combo.IsFront)
                 top.Add(CreateLabel("×2 FRONT", "badge-front"));
             else
@@ -481,7 +490,6 @@ namespace Inscribe.NewRingUI
             card.Add(CreateLabel(data.ShortDescription, "combo-desc"));
             return card;
         }
-
         private void AddPairShape(VisualElement pair, ShapeData shape)
         {
             VisualElement icon = new VisualElement();
@@ -490,7 +498,6 @@ namespace Inscribe.NewRingUI
             pair.Add(icon);
             pair.Add(CreateLabel(shape.DisplayName, "pair-name"));
         }
-
         private void RefreshHighlights()
         {
             ComboCardData chosen = activeCombos.Find(c => c.Data == chosenCombo);
@@ -504,7 +511,6 @@ namespace Inscribe.NewRingUI
                 ringButtons[i].EnableInClassList("combo-linked", isLinked && !isChosen);
             }
         }
-
         private void RefreshDetails()
         {
             ComboCardData chosen = activeCombos.Find(c => c.Data == chosenCombo);
@@ -526,23 +532,25 @@ namespace Inscribe.NewRingUI
             root.Q<Label>("detailHeading").text = data.Heading;
             root.Q<Label>("detailBody").text = data.Details;
 
-            if (!chosen.IsActive)
+            if (!chosen.IsAssembled)
             {
                 root.Q<Label>("bonusValue").text = "INCOMPLETE";
-                root.Q<Label>("bonusNote").text =
-                    "This pair has not met its fragment requirement.";
+                root.Q<Label>("bonusNote").text = "Reassemble this pair to restore its unlocked effect.";
             }
-            else if (chosen.IsFront)
+            else if (!chosen.IsUnlocked)
+            {
+                root.Q<Label>("bonusValue").text = "RUNE REQUIRED";
+                root.Q<Label>("bonusNote").text = "Spend an Activation Rune to unlock this combo for the run.";
+            }
+            else if (chosen.IsActive && chosen.IsFront)
             {
                 root.Q<Label>("bonusValue").text = "×2 EFFECT";
-                root.Q<Label>("bonusNote").text =
-                    "One of the pair is in the Front slot.";
+                root.Q<Label>("bonusNote").text = "One of the pair is in the Front slot.";
             }
             else
             {
                 root.Q<Label>("bonusValue").text = "ACTIVE";
-                root.Q<Label>("bonusNote").text =
-                    "Move one of the pair to the Front slot for its front bonus.";
+                root.Q<Label>("bonusNote").text = "Move one of the pair to the Front slot for its front bonus.";
             }
 
 
@@ -550,14 +558,12 @@ namespace Inscribe.NewRingUI
             SetDetailIcon("detailIconA", data.ShapeA);
             SetDetailIcon("detailIconB", data.ShapeB);
         }
-
         private Label CreateLabel(string text, string className)
         {
             Label label = new Label(text);
             label.AddToClassList(className);
             return label;
         }
-
         private void RefreshPlacementHint()
         {
             if (selectedIndex < 0)
@@ -589,7 +595,9 @@ namespace Inscribe.NewRingUI
                     "The displaced shape returns to the reserve.";
             }
         }
-
+        private void RefreshActivationRuneCount(int count)
+        {
+            activationRuneCounter.text = $"RUNES {count:00}";
+        }
     }
-
 }

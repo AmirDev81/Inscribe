@@ -30,7 +30,11 @@ namespace Inscribe.NewRingUI
             Initialize();
             return comboManager.GetMatches(combo);
         }
-
+        public bool TryUnlockCombo(ComboType type)
+        {
+            Initialize();
+            return comboManager.TryUnlockCombo(type);
+        }
         public int InstalledCount { get; private set; }
         public int FrontSlotIndex { get; private set; } = 0;
 

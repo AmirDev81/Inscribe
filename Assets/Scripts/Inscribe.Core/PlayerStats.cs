@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+using System;
 namespace Inscribe.Core
 {
     public class PlayerStats : Singleton<PlayerStats>
@@ -24,6 +24,29 @@ namespace Inscribe.Core
         public Stat DashDistance { get; private set; }
         public Stat DashCharge { get; private set; }
         public Stat DashInvincibility { get; private set; }
+
+        public int ActivationRunes { get; private set; }
+
+        public event Action<int> ActivationRunesChanged;
+
+        public void AddActivationRunes(int amount)
+        {
+            if (amount <= 0)
+                return;
+
+            ActivationRunes += amount;
+            ActivationRunesChanged?.Invoke(ActivationRunes);
+        }
+
+        public bool TrySpendActivationRune()
+        {
+            if (ActivationRunes <= 0)
+                return false;
+
+            ActivationRunes--;
+            ActivationRunesChanged?.Invoke(ActivationRunes);
+            return true;
+        }
 
         /// <summary>Damage multiplier for each extra projectile fired by a single shot (index 0 = first bullet).</summary>
         public List<Stat> ProjectileDamagePercent { get; private set; } = new List<Stat>();
@@ -98,7 +121,8 @@ namespace Inscribe.Core
                 stat.ResetModifiers();
             foreach (var stat in ProjectileDamagePercent)
                 stat.ResetModifiers();
-
+            ActivationRunes = 0;
+            ActivationRunesChanged?.Invoke(ActivationRunes);
             UpdateHpRegen();
         }
 
@@ -110,7 +134,7 @@ namespace Inscribe.Core
             MoveSpeed = new Stat(3, AllStats.MoveSpeed);
             CritChance = new Stat(0.05f, AllStats.CritChance);
             CritDamage = new Stat(1.5f, AllStats.CritDamage);
-            ProjectileSpeed = new Stat(30f, AllStats.ProjectileSpeed);
+            ProjectileSpeed = new Stat(45f, AllStats.ProjectileSpeed);
             Range = new Stat(5, AllStats.Range);
             ProjectileCount = new Stat(1, AllStats.ProjectileCount);
             Armor = new Stat(1, AllStats.Armor);

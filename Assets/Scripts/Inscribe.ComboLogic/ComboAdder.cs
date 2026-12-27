@@ -22,9 +22,6 @@ namespace Inscribe.ComboLogic
             foreach (var recipe in comboRecipes)
             {
                 var combo = new Combo(recipe, stats);
-                if (RecipeJournal.IsDiscovered(recipe.comboType))
-                    combo.numberOfFragments = recipe.Fragments;
-
                 comboManager.AddCombo(combo);
             }
         }

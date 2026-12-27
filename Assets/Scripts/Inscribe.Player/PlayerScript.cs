@@ -19,6 +19,7 @@ namespace Inscribe.Player
 
         [SerializeField] private PlayerUIs playerUIs;
         [SerializeField] private TMP_Text essence;
+
         private Rigidbody2D _rb2d;
         private Vector2 _movementInput;
         private float hp, maxHp, _moveSpeed;
@@ -67,7 +68,17 @@ namespace Inscribe.Player
 
         private void Update()
         {
-            essence.SetText($"Essence: {MetaProgress.Essence}");
+            //essence.SetText($"Essence: {MetaProgress.Essence}");
+            essence.SetText($"Runes: {PlayerStats.Instance.ActivationRunes}");
+
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                PlayerStats.Instance.AddActivationRunes(2);
+            }
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                PlayerStats.Instance.TrySpendActivationRune();
+            }
 
             _dashManager.Update();
             _shieldManager.Update();

@@ -87,6 +87,7 @@
                     <ui:Label text="CURRENT SYNERGIES" class="eyebrow"/>
                     <ui:Label text="ACTIVE COMBOS" class="title"/>
                     <ui:Label name="comboCounter" text="04 ACTIVE" class="counter"/>
+                    <ui:Label name="activationRuneCounter" text="RUNES 00" class="counter rune-counter"/>
                     <ui:ScrollView name="comboList" horizontal-scroller-visibility="Hidden" class="combo-list"/>
                     <ui:Label text="Select a combo to inspect its effect and ring positions." class="combo-footer"/>
                 </ui:VisualElement>

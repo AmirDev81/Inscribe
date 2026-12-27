@@ -8,7 +8,6 @@ namespace Inscribe.ComboLogic
     [CreateAssetMenu(fileName = "New Recipe", menuName = "Inscribe/New Recipe")]
     public class ComboRecipe : ScriptableObject
     {
-        public int Fragments;
         public ShapeTypes shape1;
         public ShapeTypes shape2;
         public ComboType comboType;
