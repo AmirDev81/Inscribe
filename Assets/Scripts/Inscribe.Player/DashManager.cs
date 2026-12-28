@@ -46,7 +46,6 @@ namespace Inscribe.Player
             _dashTimer.UpdateTimer();
             _dashCooldownTimer.UpdateTimer();
             _dashInvincibilityTimer.UpdateTimer();
-            player.uiManager.ModifyDashSliderValue(_dashCooldownTimer.Value01);
 
             if (player.isMoving && Input.GetKeyDown(KeyCode.Space) && _dashCharge > 0)
                 Dash();
@@ -64,7 +63,7 @@ namespace Inscribe.Player
             }
 
             //_renderer.color = IsInvisincible ? _fadedColor : _originalColor;
-
+            player.uiManager.ModifyDashSliderValue();
         }
         private void Dash()
         {
@@ -101,5 +100,13 @@ namespace Inscribe.Player
         public bool IsInvisincible => _dashInvincibilityTimer.Value > 0;
         private void SetMoveSpeed(float speed) => player.SetMoveSpeed(speed);
         public bool IsDashing => _dashTimer.Value > 0;
+
+
+        public int CurrentDashCharges => _dashCharge;
+
+        public int MaxDashCharges => Mathf.Max(0, (int)stats.DashCharge.Value);
+
+        public float DashRechargeProgress =>
+            _dashCooldownTimer != null ? _dashCooldownTimer.Value01 : 0f;
     }
 }

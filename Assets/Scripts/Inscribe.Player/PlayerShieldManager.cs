@@ -22,7 +22,6 @@ namespace Inscribe.Player
         {
             shield = Mathf.Clamp(shield, 0, maxShield);
             shieldRegenTimer.UpdateTimer();
-            PlayerScript.Instance.uiManager.ModifyShieldSliderUI(shield, maxShield);
             if (shieldRegenTimer.Done)
                 shield += shieldRegen * Time.deltaTime;
         }

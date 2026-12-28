@@ -17,7 +17,6 @@ namespace Inscribe.Player
 
         public PlayerUIManger uiManager;
 
-        [SerializeField] private PlayerUIs playerUIs;
         [SerializeField] private TMP_Text essence;
 
         private Rigidbody2D _rb2d;
@@ -39,11 +38,11 @@ namespace Inscribe.Player
         {
             _combos = new ComboRuntime();
             _originalColor = GetComponent<SpriteRenderer>().color;
+            uiManager = new PlayerUIManger();
         }
 
         private void Start()
         {
-            uiManager = new PlayerUIManger(playerUIs);
             maxHp = PlayerStats.Instance.MaxHealth.Value;
             hp = maxHp;
             _rb2d = GetComponent<Rigidbody2D>();
@@ -69,7 +68,7 @@ namespace Inscribe.Player
         private void Update()
         {
             //essence.SetText($"Essence: {MetaProgress.Essence}");
-
+            essence.SetText(PlayerStats.Instance.MaxHealth.Value.ToString());
             _dashManager.Update();
             _shieldManager.Update();
             _movementInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
@@ -95,8 +94,8 @@ namespace Inscribe.Player
 
         private void ModifyHP()
         {
-            hp = Mathf.Clamp(hp, 0, maxHp);
             hp += Time.deltaTime * PlayerStats.Instance.HPRegen.Value;
+            hp = Mathf.Clamp(hp, 0, maxHp);
         }
 
 

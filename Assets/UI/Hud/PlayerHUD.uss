@@ -1,0 +1,183 @@
+
+.hud-root {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    color: rgb(235, 245, 250);
+    -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Regular.asset");
+}
+
+/* Shared typography */
+
+.section-title {
+    color: rgb(130, 170, 185);
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+}
+
+.status-value {
+    color: rgb(235, 245, 250);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.resource-value {
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.regen-text {
+    color: rgb(110, 150, 165);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Top left */
+
+.player-status {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    width: 230px;
+}
+
+.status-section {
+    margin-bottom: 16px;
+}
+
+.status-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.bar-background {
+    height: 7px;
+    background-color: rgba(100, 130, 145, 0.2);
+    border-left-width: 1px;
+    border-left-color: rgba(150, 200, 215, 0.4);
+}
+
+.bar-fill {
+    height: 100%;
+    width: 100%;
+}
+
+.health-fill {
+    background-color: rgb(235, 75, 100);
+}
+
+.shield-fill {
+    background-color: rgb(55, 205, 225);
+}
+
+/* Top right */
+
+.run-resources {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    align-items: flex-end;
+}
+
+.resource-entry {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.resource-entry .section-title {
+    margin-right: 12px;
+}
+
+.shards-value {
+    color: rgb(245, 205, 80);
+}
+
+.runes-value {
+    color: rgb(190, 125, 245);
+}
+
+/* Bottom left */
+
+.dash-status {
+    position: absolute;
+    bottom: 30px;
+    left: 32px;
+}
+
+.dash-charges {
+    flex-direction: row;
+    margin-top: 7px;
+    margin-bottom: 3px;
+}
+
+/* Bottom center */
+
+.inscription-area {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    translate: -50% 0;
+    align-items: center;
+}
+
+.inscription-button {
+    width: 190px;
+    height: 42px;
+    background-color: rgba(10, 25, 35, 0.75);
+    color: rgb(100, 225, 240);
+    border-width: 1px;
+    border-color: rgb(55, 190, 210);
+    border-radius: 2px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+}
+
+.inscription-button:hover {
+    background-color: rgba(35, 90, 105, 0.8);
+}
+
+.inscription-hint {
+    margin-top: 5px;
+    color: rgb(115, 155, 170);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Bottom right */
+
+.combat-status {
+    position: absolute;
+    bottom: 30px;
+    right: 32px;
+    align-items: flex-end;
+}
+
+.enemy-count {
+    color: rgb(235, 90, 105);
+    font-size: 28px;
+    -unity-font-style: bold;
+}
+.dash-charges {
+    flex-direction: row;
+    align-items: center;
+}
+
+.dash-charge {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-width: 1px;
+    border-color: rgb(80, 210, 230);
+    background-color: rgba(80, 210, 230, 0.12);
+}
+
+.dash-charge-ready {
+    background-color: rgb(80, 210, 230);
+}

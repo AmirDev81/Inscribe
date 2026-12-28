@@ -28,7 +28,7 @@ namespace Inscribe.Core
         public int ActivationRunes { get; private set; }
 
         public event Action<int> ActivationRunesChanged;
-
+        public event Action<int> ShardsChanged;
         public void AddActivationRunes(int amount)
         {
             if (amount <= 0)
@@ -92,12 +92,14 @@ namespace Inscribe.Core
         {
             Shards += value;
             Shards = Mathf.Max(0, Shards);
+            ShardsChanged?.Invoke(Shards);
         }
 
         public bool TrySpendShards(int amount)
         {
             if (Shards < amount) return false;
             Shards -= amount;
+            ShardsChanged?.Invoke(Shards);
             return true;
         }
         public bool TryPurchaseRingReplacement()
@@ -114,6 +116,7 @@ namespace Inscribe.Core
         {
             RoomCleared = 0;
             Shards = StartingShards;
+            ShardsChanged?.Invoke(Shards);
             RingReplacementsThisRun = 0;
             if (allStats.Count == 0) return;
 

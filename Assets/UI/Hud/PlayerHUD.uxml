@@ -1,0 +1,65 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:Style src="PlayerHUD.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root">
+
+        <!-- Top Left: Player Status -->
+        <ui:VisualElement name="player-status" class="player-status">
+
+            <ui:VisualElement name="health-section" class="status-section">
+                <ui:VisualElement class="status-header">
+                    <ui:Label text="HEALTH" class="section-title" />
+                    <ui:Label name="health-value" text="100 / 100" class="status-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="bar-background health-bar">
+                    <ui:VisualElement name="health-fill" class="bar-fill health-fill" />
+                </ui:VisualElement>
+                <ui:Label name="health-regen" text="+0 HP / SEC" class="regen-text" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="shield-section" class="status-section">
+                <ui:VisualElement class="status-header">
+                    <ui:Label text="SHIELD" class="section-title" />
+                    <ui:Label name="shield-value" text="0 / 0" class="status-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="bar-background shield-bar">
+                    <ui:VisualElement name="shield-fill" class="bar-fill shield-fill" />
+                </ui:VisualElement>
+                <ui:Label name="shield-regen" text="+0 SHIELD / SEC" class="regen-text" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- Top Right: Run Resources -->
+        <ui:VisualElement name="run-resources" class="run-resources">
+            <ui:VisualElement class="resource-entry">
+                <ui:Label text="SHARDS" class="section-title" />
+                <ui:Label name="shards-value" text="0" class="resource-value shards-value" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="resource-entry">
+                <ui:Label text="RUNES" class="section-title" />
+                <ui:Label name="runes-value" text="0" class="resource-value runes-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Bottom Left: Dash -->
+        <ui:VisualElement name="dash-status" class="dash-status">
+            <ui:Label text="DASH" class="section-title" />
+            <ui:VisualElement name="dash-charges" class="dash-charges" />
+            <ui:Label name="dash-recharge" text="READY" class="regen-text" />
+        </ui:VisualElement>
+
+        <!-- Bottom Center: Inscription -->
+        <ui:VisualElement name="inscription-area" class="inscription-area">
+            <ui:Button name="inscription-button" text="INSCRIPTION" class="inscription-button" />
+            <ui:Label name="inscription-hint" text="UNAVAILABLE" class="inscription-hint" />
+        </ui:VisualElement>
+
+        <!-- Bottom Right: Combat -->
+        <ui:VisualElement name="combat-status" class="combat-status">
+            <ui:Label text="ACTIVE ENEMIES" class="section-title" />
+            <ui:Label name="enemy-count" text="0" class="enemy-count" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
