@@ -31,10 +31,7 @@
     flex-grow: 1;
     margin-bottom: 18px;
 }
-.rune-counter {
-    top: 50px;
-    color: #A98AFF;
-}
+
 .panel {
     flex-basis: 0;
     padding: 20px;
@@ -131,7 +128,7 @@
     position: absolute;
     top: 33px;
     right: 20px;
-    font-size: 9px;
+    font-size: 12px;
     color: #35A9FF;
     -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Orbitron-Regular.asset");
 }
@@ -277,7 +274,114 @@
 .pair-plus { margin: 0 8px; font-size: 12px; color: #89819F; -unity-font-definition: url("project://database/Assets/UI/Ring/Fonts/Rajdhani-Bold.asset"); }
 .combo-desc { margin-top: 8px; font-size: 13px; color: #89819F; white-space: normal; }
 .combo-footer { padding-top: 13px; font-size: 12px; color: #89819F; border-top-width: 1px; border-color: #34284E; }
+.combo-card-state {
+    flex-direction: row;
+    align-items: center;
+}
 
+.rune-button {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    margin-left: 8px;
+    padding: 3px;
+
+    background-color: transparent;
+    border-width: 0;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.rune-button:hover {
+    background-color: #2B2140;
+}
+
+.rune-button:disabled {
+    opacity: 0.45;
+}
+
+.rune-sigil {
+    width: 16px;
+    height: 16px;
+    position: relative;
+}
+
+.rune-point {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    rotate: 45deg;
+
+    background-color: transparent;
+    border-width: 1px;
+    border-color: #89819F;
+}
+.combo-counters {
+    position: absolute;
+    top: 33px;
+    right: 20px;
+    flex-direction: row;
+    align-items: center;
+
+}
+
+.combo-counters .counter {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
+.rune-counter {
+    margin-left: 12px;
+    color: #A98AFF;
+}
+.rune-point-top {
+    top: 0;
+    left: 5px;
+}
+
+.rune-point-right {
+    top: 5px;
+    right: 0;
+}
+
+.rune-point-bottom {
+    bottom: 0;
+    left: 5px;
+}
+
+.rune-point-left {
+    top: 5px;
+    left: 0;
+}
+
+.rune-core {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+    top: 6px;
+    left: 6px;
+
+    rotate: 45deg;
+
+    background-color: transparent;
+    border-width: 1px;
+    border-color: #89819F;
+}
+
+.rune-button.unlocked .rune-point {
+    background-color: #A98AFF;
+    border-color: #DCCEFF;
+}
+
+.rune-button.unlocked .rune-core {
+    background-color: #2A1D43;
+    border-color: #DCCEFF;
+}
 .mini-triangle { background-image: url("project://database/Assets/UI/Ring/Icons/triangle.png"); -unity-background-image-tint-color: #D4CDE5; }
 .mini-star { background-image: url("project://database/Assets/UI/Ring/Icons/star.png"); -unity-background-image-tint-color: #D4CDE5; }
 .mini-hexagon { background-image: url("project://database/Assets/UI/Ring/Icons/hexagon.png"); -unity-background-image-tint-color: #D4CDE5; }

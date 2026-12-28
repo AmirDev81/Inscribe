@@ -69,16 +69,6 @@ namespace Inscribe.Player
         private void Update()
         {
             //essence.SetText($"Essence: {MetaProgress.Essence}");
-            essence.SetText($"Runes: {PlayerStats.Instance.ActivationRunes}");
-
-            if (Input.GetKeyDown(KeyCode.G))
-            {
-                PlayerStats.Instance.AddActivationRunes(2);
-            }
-            if (Input.GetKeyDown(KeyCode.H))
-            {
-                PlayerStats.Instance.TrySpendActivationRune();
-            }
 
             _dashManager.Update();
             _shieldManager.Update();

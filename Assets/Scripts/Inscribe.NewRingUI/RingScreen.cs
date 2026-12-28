@@ -457,38 +457,109 @@ namespace Inscribe.NewRingUI
             chosenCombo = combo;
             RefreshCombos();
         }
-        private Button CreateComboCard(ComboCardData combo)
+        private VisualElement CreateComboCard(ComboCardData combo)
         {
             ComboData data = combo.Data;
-            Button card = new Button(() => ChooseCombo(data));
+
+            VisualElement card = new VisualElement();
             card.AddToClassList("combo-card");
             card.EnableInClassList("chosen", data == chosenCombo);
+            card.RegisterCallback<ClickEvent>(_ => ChooseCombo(data));
 
             VisualElement top = new VisualElement();
             top.AddToClassList("combo-top");
+
             top.Add(CreateLabel(data.DisplayName, "combo-name"));
 
-            if (!combo.IsAssembled)
-                top.Add(CreateLabel("INCOMPLETE", "badge-active"));
-            else if (!combo.IsUnlocked)
-                top.Add(CreateLabel("RUNE REQUIRED", "badge-active"));
-            else if (combo.IsFront)
-                top.Add(CreateLabel("×2 FRONT", "badge-front"));
-            else
-                top.Add(CreateLabel("ACTIVE", "badge-active"));
+            VisualElement state = new VisualElement();
+            state.AddToClassList("combo-card-state");
 
+            if (!combo.IsAssembled)
+                state.Add(CreateLabel("INCOMPLETE", "badge-active"));
+            else if (!combo.IsUnlocked)
+                state.Add(CreateLabel("RUNE REQUIRED", "badge-active"));
+            else if (combo.IsActive && combo.IsFront)
+                state.Add(CreateLabel("×2 FRONT", "badge-front"));
+            else if (combo.IsActive)
+                state.Add(CreateLabel("ACTIVE", "badge-active"));
+            else
+                state.Add(CreateLabel("UNLOCKED", "badge-active"));
+
+            state.Add(CreateActivationRuneButton(combo));
+            top.Add(state);
 
             card.Add(top);
 
             VisualElement pair = new VisualElement();
             pair.AddToClassList("combo-pair");
+
             AddPairShape(pair, data.ShapeA);
             pair.Add(CreateLabel("+", "pair-plus"));
             AddPairShape(pair, data.ShapeB);
-            card.Add(pair);
 
+            card.Add(pair);
             card.Add(CreateLabel(data.ShortDescription, "combo-desc"));
+
             return card;
+        }
+        private Button CreateActivationRuneButton(ComboCardData combo)
+        {
+            Button button = new Button();
+            button.AddToClassList("rune-button");
+            button.EnableInClassList("unlocked", combo.IsUnlocked);
+
+            button.userData = combo;
+
+            VisualElement sigil = new VisualElement();
+            sigil.AddToClassList("rune-sigil");
+
+            string[] points =
+            {
+        "rune-point-top",
+        "rune-point-right",
+        "rune-point-bottom",
+        "rune-point-left"
+    };
+
+            foreach (string pointClass in points)
+            {
+                VisualElement point = new VisualElement();
+                point.AddToClassList("rune-point");
+                point.AddToClassList(pointClass);
+                sigil.Add(point);
+            }
+
+            VisualElement core = new VisualElement();
+            core.AddToClassList("rune-core");
+            sigil.Add(core);
+
+            button.Add(sigil);
+
+            button.SetEnabled(
+                combo.IsAssembled &&
+                !combo.IsUnlocked &&
+                playerStats != null &&
+                playerStats.ActivationRunes > 0
+            );
+
+            button.RegisterCallback<ClickEvent>(evt =>
+            {
+                // Prevent the parent card from also receiving this click.
+                evt.StopPropagation();
+
+                if (!combo.IsAssembled ||
+                    combo.IsUnlocked ||
+                    playerStats == null ||
+                    playerStats.ActivationRunes <= 0)
+                {
+                    return;
+                }
+
+                if (ring.TryUnlockCombo(combo.GameplayCombo.Recipe.comboType))
+                    RefreshRing();
+            });
+
+            return button;
         }
         private void AddPairShape(VisualElement pair, ShapeData shape)
         {
@@ -598,6 +669,25 @@ namespace Inscribe.NewRingUI
         private void RefreshActivationRuneCount(int count)
         {
             activationRuneCounter.text = $"RUNES {count:00}";
+
+            if (comboList == null)
+                return;
+
+            comboList.Query<Button>(className: "rune-button").ForEach(button =>
+            {
+                ComboCardData combo = button.userData as ComboCardData;
+
+                if (combo == null)
+                    return;
+
+                button.SetEnabled(
+                    combo.IsAssembled &&
+                    !combo.IsUnlocked &&
+                    count > 0
+                );
+            });
         }
+
+        //<ui:Label name="activationRuneCounter" text="RUNES 00" class="counter rune-counter"/>
     }
 }
