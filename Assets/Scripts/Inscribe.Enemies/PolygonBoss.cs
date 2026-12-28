@@ -1,4 +1,3 @@
-using Inscribe.ComboLogic;
 using Inscribe.Core;
 using Inscribe.Player;
 using Inscribe.Utility;
@@ -387,15 +386,8 @@ namespace Inscribe.Enemies
         {
             // TODO: death VFX, loot, spawner notify, scene transition...
 
-
             HealthBarObject.gameObject.SetActive(false);
-
-            var revealedCombo = RecipeJournal.TryGrantFirstBossCombo();
-            if (revealedCombo.HasValue)
-                Debug.Log($"[PolygonBoss] First boss kill revealed combo: {revealedCombo.Value}");
-
             RunManager.EndRun();
-
             Destroy(gameObject);
         }
 

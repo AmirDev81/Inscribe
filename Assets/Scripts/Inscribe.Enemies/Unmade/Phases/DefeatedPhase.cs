@@ -1,4 +1,3 @@
-using Inscribe.ComboLogic;
 using Inscribe.Core;
 using UnityEngine;
 namespace Inscribe.Enemies.Unmade.Phases
@@ -27,11 +26,6 @@ namespace Inscribe.Enemies.Unmade.Phases
             // VFX: hook point for boss death VFX/SFX.
             Debug.Log("[UnmadeBoss] Defeated.");
             boss.OnDefeated?.Invoke();
-
-            var revealedCombo = RecipeJournal.TryGrantFirstBossCombo();
-            if (revealedCombo.HasValue)
-                Debug.Log($"[UnmadeBoss] Boss defeat revealed combo: {revealedCombo.Value}");
-
             RunManager.EndRun();
         }
 

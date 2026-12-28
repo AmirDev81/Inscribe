@@ -10,7 +10,6 @@ namespace Inscribe.Core
     public enum PauseSource
     {
         Ring,
-        Journal,
         Shop,
         Cutscene,
     }
