@@ -67,8 +67,6 @@ namespace Inscribe.Player
 
         private void Update()
         {
-            //essence.SetText($"Essence: {MetaProgress.Essence}");
-            essence.SetText(PlayerStats.Instance.MaxHealth.Value.ToString());
             _dashManager.Update();
             _shieldManager.Update();
             _movementInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
