@@ -100,8 +100,8 @@ Transform:
   - {fileID: 4096596708134691047}
   - {fileID: 6507291530806780973}
   - {fileID: 2340749963621464614}
-  - {fileID: 1474964898278956684}
   - {fileID: 8376479733612020159}
+  - {fileID: 1474964898278956684}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &2867612432949107915
@@ -1574,11 +1574,15 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   doorAnchors:
   - {fileID: 5438317734921476477}
-  - {fileID: 0}
+  - {fileID: 4096596708134691047}
+  - {fileID: 6507291530806780973}
   - {fileID: 2340749963621464614}
-  - {fileID: 0}
+  - {fileID: 8376479733612020159}
+  - {fileID: 1474964898278956684}
 --- !u!114 &3409327930616755436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1591,10 +1595,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddcfef49a0119e94c9b1fc9d4b6a0306, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.RoomBuilder
-  Size: 20
-  DoorGapSize: 3
-  wallTile: {fileID: 11400000, guid: 9c594e30bacb1ba4badb9a9071532205, type: 2}
-  tilemap: {fileID: 2867612432949107915}
+  radius: 12.12
+  wallSprite: {fileID: 7482667652216324306, guid: fa6ce41a2a70ba44b8debc75957c5bea, type: 3}
+  cornerCapSize: 0.9
+  wallColor: {r: 0, g: 1.560188, b: 1.7207954, a: 1}
+  wallThickness: 0.2
+  sortingOrder: 0
+  collisionThickness: 0.2
+  doorGapSize: 3
 --- !u!1 &3231474781575336575
 GameObject:
   m_ObjectHideFlags: 0
