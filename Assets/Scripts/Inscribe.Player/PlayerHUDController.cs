@@ -34,8 +34,8 @@ namespace Inscribe.Player
         private Button inscriptionButton;
         private Label inscriptionHint;
         private PlayerStats playerStats;
-
-
+        private bool inscriptionAvailable;
+        private bool wasInscriptionAvailable;
 
         private void OnEnable()
         {
@@ -60,6 +60,7 @@ namespace Inscribe.Player
             inscriptionHint = root.Q<Label>("inscription-hint");
             inscriptionButton.focusable = false;
             inscriptionButton.clicked += OpenInscription;
+            wasInscriptionAvailable = CanOpenInscription();
             playerStats = PlayerStats.Instance;
 
             if (playerStats != null)
@@ -102,6 +103,24 @@ namespace Inscribe.Player
                 enemyCount.text = counter.AliveEnemies.ToString();
 
             UpdateInscriptionAvailability();
+            UpdateInscriptionPulse();
+        }
+        private void UpdateInscriptionPulse()
+        {
+            if (!inscriptionAvailable)
+            {
+                inscriptionButton.style.scale =
+                    new Scale(Vector2.one);
+
+                return;
+            }
+
+            float pulse = (Mathf.Sin(Time.unscaledTime * 2f) + 1f) * 0.5f;
+
+            float scale = Mathf.Lerp(1f, 1.035f, pulse);
+
+            inscriptionButton.style.scale =
+                new Scale(new Vector2(scale, scale));
         }
         private void OpenInscription()
         {
@@ -182,6 +201,13 @@ namespace Inscribe.Player
             inscriptionHint.text = available
                 ? "AVAILABLE"
                 : "CLEAR ENEMIES TO ACCESS";
+
+            if (available && !wasInscriptionAvailable)
+            {
+                PlayInscriptionPulse();
+            }
+
+            wasInscriptionAvailable = available;
         }
         public void UpdateHealth(float current, float maximum, float regen)
         {
@@ -236,6 +262,24 @@ namespace Inscribe.Player
             playerStats = null;
             if (inscriptionButton != null)
                 inscriptionButton.clicked -= OpenInscription;
+        }
+        private void PlayInscriptionPulse()
+        {
+            inscriptionButton.schedule.Execute(() =>
+                inscriptionButton.AddToClassList("inscription-pulse")
+            ).StartingIn(0);
+
+            inscriptionButton.schedule.Execute(() =>
+                inscriptionButton.RemoveFromClassList("inscription-pulse")
+            ).StartingIn(220);
+
+            inscriptionButton.schedule.Execute(() =>
+                inscriptionButton.AddToClassList("inscription-pulse")
+            ).StartingIn(420);
+
+            inscriptionButton.schedule.Execute(() =>
+                inscriptionButton.RemoveFromClassList("inscription-pulse")
+            ).StartingIn(640);
         }
     }
 }

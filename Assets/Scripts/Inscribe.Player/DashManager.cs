@@ -46,20 +46,19 @@ namespace Inscribe.Player
             _dashTimer.UpdateTimer();
             _dashCooldownTimer.UpdateTimer();
             _dashInvincibilityTimer.UpdateTimer();
-
+            int maxCharges = MaxDashCharges;
+            _dashCharge = Mathf.Clamp(_dashCharge, 0, maxCharges);
             if (player.isMoving && Input.GetKeyDown(KeyCode.Space) && _dashCharge > 0)
                 Dash();
 
             if (_dashTimer.TimeOut())
                 SetMoveSpeed(stats.MoveSpeed.Value);
-
-            if (_dashCharge < (int)stats.DashCharge.Value && _dashCooldownTimer.TimeOut())
+            if (_dashCharge < maxCharges && _dashCooldownTimer.TimeOut())
             {
-                _dashCharge += 1;
-                if (_dashCharge < (int)stats.DashCharge.Value)
-                {
+                _dashCharge++;
+
+                if (_dashCharge < maxCharges)
                     _dashCooldownTimer.StartTimer(stats.DashCooldown.Value);
-                }
             }
             PlayerHUDController.Instance?.UpdateDash(
                 CurrentDashCharges,

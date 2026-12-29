@@ -210,3 +210,167 @@
     width: 0%;
     background-color: rgb(80, 210, 230);
 }
+
+    .inscription-area {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    translate: -50% 0;
+    align-items: center;
+}
+
+.inscription-button {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    padding: 0;
+    margin: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(10, 25, 35, 0.85);
+
+    border-width: 1px;
+    border-color: rgb(55, 190, 210);
+    border-radius: 50%;
+
+    transition-property: background-color, border-color;
+    transition-duration: 0.15s;
+}
+
+.inscription-hint {
+    margin-top: 7px;
+    color: rgb(115, 155, 170);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Inscription Glyph */
+
+.inscription-glyph {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Inner geometric frame */
+
+.glyph-inner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-width: 1px;
+    border-color: rgb(75, 215, 235);
+
+    rotate: 45deg;
+}
+
+.glyph-core {
+    width: 5px;
+    height: 5px;
+
+    background-color: rgb(100, 235, 250);
+
+    rotate: 45deg;
+}
+
+/* Four directional points */
+
+.glyph-point {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+
+    background-color: rgb(75, 215, 235);
+
+    rotate: 45deg;
+}
+
+.glyph-top {
+    top: 0;
+    left: 12.5px;
+}
+
+.glyph-right {
+    right: 0;
+    top: 12.5px;
+}
+
+.glyph-bottom {
+    bottom: 0;
+    left: 12.5px;
+}
+
+.glyph-left {
+    left: 0;
+    top: 12.5px;
+}
+/* Inscription Button Interaction States */
+
+.inscription-button {
+    transition-property: background-color, border-color;
+    transition-duration: 0.15s;
+}
+
+/* Hover */
+
+.inscription-button:hover {
+    background-color: rgba(25, 85, 100, 0.9);
+    border-color: rgb(110, 240, 255);
+}
+
+.inscription-button:hover .glyph-inner {
+    border-color: rgb(130, 245, 255);
+}
+
+.inscription-button:hover .glyph-core,
+.inscription-button:hover .glyph-point {
+    background-color: rgb(150, 250, 255);
+}
+
+/* Pressed */
+
+.inscription-button:active {
+    background-color: rgba(15, 55, 70, 0.95);
+    border-color: rgb(70, 200, 220);
+}
+
+/* Unavailable */
+
+.inscription-button:disabled {
+    opacity: 0.3;
+}
+
+
+/* Inscription availability pulse */
+.inscription-button.inscription-pulse {
+    background-color: rgba(35, 105, 120, 0.95);
+    border-color: rgb(145, 245, 255);
+}
+
+.inscription-button.inscription-pulse .glyph-inner {
+    border-color: rgb(160, 250, 255);
+}
+
+.inscription-button.inscription-pulse .glyph-core,
+.inscription-button.inscription-pulse .glyph-point {
+    background-color: rgb(180, 255, 255);
+}
+
+.glyph-inner {
+    transition-property: border-color;
+    transition-duration: 0.18s;
+}
+
+.glyph-core,
+.glyph-point {
+    transition-property: background-color;
+    transition-duration: 0.18s;
+}

@@ -48,7 +48,17 @@
 
         <!-- Bottom Center: Inscription -->
         <ui:VisualElement name="inscription-area" class="inscription-area">
-            <ui:Button name="inscription-button" text="INSCRIPTION" class="inscription-button" />
+            <ui:Button name="inscription-button" class="inscription-button">
+                <ui:VisualElement class="inscription-glyph">
+                    <ui:VisualElement class="glyph-inner">
+                        <ui:VisualElement class="glyph-core" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="glyph-point glyph-top" />
+                    <ui:VisualElement class="glyph-point glyph-right" />
+                    <ui:VisualElement class="glyph-point glyph-bottom" />
+                    <ui:VisualElement class="glyph-point glyph-left" />
+                </ui:VisualElement>
+            </ui:Button>
             <ui:Label name="inscription-hint" text="UNAVAILABLE" class="inscription-hint" />
         </ui:VisualElement>
 

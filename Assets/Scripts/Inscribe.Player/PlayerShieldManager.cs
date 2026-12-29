@@ -20,10 +20,10 @@ namespace Inscribe.Player
         }
         public void ModifyShield()
         {
-            shield = Mathf.Clamp(shield, 0, maxShield);
             shieldRegenTimer.UpdateTimer();
             if (shieldRegenTimer.Done)
                 shield += shieldRegen * Time.deltaTime;
+            shield = Mathf.Clamp(shield, 0, maxShield);
         }
 
         public void Update()
