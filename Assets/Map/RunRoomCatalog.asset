@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79ef8d282bb1ffe48aba8f5efb164577, type: 3}
+  m_Name: RunRoomCatalog
+  m_EditorClassIdentifier: Inscribe.Map::Inscribe.Map.GeneratedRoomCatalog
+  startRoom: {fileID: 11400000, guid: 5714049365f72bd43b7803ec6765c196, type: 2}
+  phaseEntranceRoom: {fileID: 11400000, guid: a8eef54fe1ff84a4682d0e8b7fd92a64, type: 2}
+  bossRoom: {fileID: 11400000, guid: cf56160f8d2734545b4719b57d1112bb, type: 2}
+  combatRoom: {fileID: 11400000, guid: 8a8fbf76b1b46a44da43175fb2253b08, type: 2}
+  eliteRoom: {fileID: 0}
+  shopRoom: {fileID: 11400000, guid: 3902d7df84fd65c46af832a3b4689291, type: 2}
+  rewardRoom: {fileID: 11400000, guid: 8d75a88442efa4c499b1c93003720bc3, type: 2}
