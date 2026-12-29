@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShopRoom
   m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.RoomData
   roomId: 4
-  displayName: NormalRoom
+  displayName: ShopRoom
   description: 
   behaviors:
   - {fileID: 11400000, guid: 3c63cbe809f838e4da93a47463002d3a, type: 2}

@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 6916929983765203612}
   - component: {fileID: 5904396889279030767}
   - component: {fileID: 3409327930616755436}
+  - component: {fileID: -2562555922888962256}
   m_Layer: 0
   m_Name: Room
   m_TagString: wall
@@ -1597,12 +1598,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.RoomBuilder
   radius: 12.12
   wallSprite: {fileID: 7482667652216324306, guid: fa6ce41a2a70ba44b8debc75957c5bea, type: 3}
-  cornerCapSize: 0.9
   wallColor: {r: 0, g: 1.560188, b: 1.7207954, a: 1}
   wallThickness: 0.2
   sortingOrder: 0
   collisionThickness: 0.2
   doorGapSize: 3
+--- !u!114 &-2562555922888962256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697733668889996663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af405b30b46903647b9e42a644d5c523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Inscribe.Enemies::Inscribe.Enemies.RoomEnemySpawner
+  roomTier: 1
+  wavesPerTier: 0200000002000000030000000300000004000000
+  enemiesPerWaveBase: 1
+  enemiesPerWaveCountFactor: 1
+  tierWeightFalloff: 0.5
+  spawnPoint: {fileID: 0}
+  spawnDelay: 10
+  spawnScatter: 1
+  shardsOnClear: 10
+  dropTable: {fileID: 11400000, guid: ace854f02cfb69e4b905f5aac7a567c1, type: 2}
+  debugUseAllEnemies: 0
 --- !u!1 &3231474781575336575
 GameObject:
   m_ObjectHideFlags: 0

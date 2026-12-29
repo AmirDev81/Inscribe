@@ -1,11 +1,14 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Inscribe.Map
 {
     public static class RunMapGenerator
     {
         private const int PhaseCount = 3;
+        private const int NodesPerPhase = 5;
 
         private static readonly GeneratedRoomType[] BranchTypes =
         {
@@ -15,6 +18,27 @@ namespace Inscribe.Map
             GeneratedRoomType.Reward
         };
 
+        private static readonly Vector2Int[] PhaseCells =
+        {
+            new Vector2Int(0, 0), // Entrance
+            new Vector2Int(1, 0), // Branch A
+            new Vector2Int(0, 1), // Branch B
+            new Vector2Int(1, 1), // Convergence
+            new Vector2Int(2, 1)  // Boss
+        };
+
+        private struct PhasePlacement
+        {
+            public Vector2Int origin;
+            public int rotation;
+
+            public PhasePlacement(Vector2Int origin, int rotation)
+            {
+                this.origin = origin;
+                this.rotation = rotation;
+            }
+        }
+
         public static GeneratedRunMap Generate(int seed)
         {
             var map = new GeneratedRunMap
@@ -23,11 +47,30 @@ namespace Inscribe.Map
                 startNodeId = 0
             };
 
-            var random = new Random(seed);
+            var random = new System.Random(seed);
 
             for (int phase = 0; phase < PhaseCount; phase++)
             {
-                AddPhase(map, phase, random);
+                PhasePlacement placement;
+
+                if (phase == 0)
+                {
+                    placement = new PhasePlacement(
+                        Vector2Int.zero,
+                        random.Next(6));
+                }
+                else
+                {
+                    Vector2Int previousBoss =
+                        map.nodes[phase * NodesPerPhase - 1].cell;
+
+                    placement = FindPhasePlacement(
+                        map,
+                        previousBoss,
+                        random);
+                }
+
+                AddPhase(map, phase, random, placement);
             }
 
             ConnectPhases(map);
@@ -39,18 +82,16 @@ namespace Inscribe.Map
         private static void AddPhase(
             GeneratedRunMap map,
             int phase,
-            Random random)
+            System.Random random,
+            PhasePlacement placement)
         {
-            int baseQ = phase * 3;
-            int baseR = phase;
-
-            int id = phase * 5;
+            int id = phase * NodesPerPhase;
 
             AddNode(map, id, phase + 1,
                 GeneratedRoomRole.PhaseEntrance,
                 GeneratedRoomType.Combat,
                 GeneratedRewardType.None,
-                baseQ, baseR);
+                GetPosition(placement, 0));
 
             var branchTypes = GetBranchTypes(random);
 
@@ -58,25 +99,25 @@ namespace Inscribe.Map
                 GeneratedRoomRole.Branch,
                 branchTypes[0],
                 GetRewardType(branchTypes[0]),
-                baseQ + 1, baseR);
+                GetPosition(placement, 1));
 
             AddNode(map, id + 2, phase + 1,
                 GeneratedRoomRole.Branch,
                 branchTypes[1],
                 GetRewardType(branchTypes[1]),
-                baseQ, baseR + 1);
+                GetPosition(placement, 2));
 
             AddNode(map, id + 3, phase + 1,
                 GeneratedRoomRole.Convergence,
                 GeneratedRoomType.Combat,
                 GeneratedRewardType.None,
-                baseQ + 1, baseR + 1);
+                GetPosition(placement, 3));
 
             AddNode(map, id + 4, phase + 1,
                 GeneratedRoomRole.Boss,
                 GeneratedRoomType.Boss,
                 GeneratedRewardType.None,
-                baseQ + 2, baseR + 1);
+                GetPosition(placement, 4));
 
             AddConnection(map, id, id + 1);
             AddConnection(map, id, id + 2);
@@ -85,6 +126,95 @@ namespace Inscribe.Map
             AddConnection(map, id + 2, id + 3);
 
             AddConnection(map, id + 3, id + 4);
+        }
+
+        private static PhasePlacement FindPhasePlacement(
+            GeneratedRunMap map,
+            Vector2Int previousBoss,
+            System.Random random)
+        {
+            var occupiedCells = new HashSet<Vector2Int>();
+
+            foreach (var node in map.nodes)
+                occupiedCells.Add(node.cell);
+
+            var validPlacements = new List<PhasePlacement>();
+
+            for (int direction = 0; direction < 6; direction++)
+            {
+                Vector2Int origin =
+                    previousBoss + DirectionToOffset((Direction)direction);
+
+                for (int rotation = 0; rotation < 6; rotation++)
+                {
+                    var candidate = new PhasePlacement(origin, rotation);
+
+                    if (IsPlacementValid(candidate, occupiedCells))
+                        validPlacements.Add(candidate);
+                }
+            }
+
+            if (validPlacements.Count == 0)
+            {
+                throw new InvalidOperationException(
+                    "Could not find a valid position for the next phase.");
+            }
+
+            return validPlacements[
+                random.Next(validPlacements.Count)];
+        }
+
+        private static bool IsPlacementValid(
+            PhasePlacement placement,
+            HashSet<Vector2Int> occupiedCells)
+        {
+            foreach (var localCell in PhaseCells)
+            {
+                Vector2Int worldCell =
+                    placement.origin +
+                    RotateAxial(localCell, placement.rotation);
+
+                if (occupiedCells.Contains(worldCell))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private static Vector2Int GetPosition(
+            PhasePlacement placement,
+            int cellIndex)
+        {
+            return placement.origin +
+                   RotateAxial(PhaseCells[cellIndex], placement.rotation);
+        }
+
+        private static Vector2Int RotateAxial(
+            Vector2Int cell,
+            int steps)
+        {
+            for (int i = 0; i < steps; i++)
+            {
+                cell = new Vector2Int(
+                    -cell.y,
+                    cell.x + cell.y);
+            }
+
+            return cell;
+        }
+
+        private static Vector2Int DirectionToOffset(Direction direction)
+        {
+            return direction switch
+            {
+                Direction.North => new Vector2Int(0, 1),
+                Direction.NorthEast => new Vector2Int(1, 0),
+                Direction.SouthEast => new Vector2Int(1, -1),
+                Direction.South => new Vector2Int(0, -1),
+                Direction.SouthWest => new Vector2Int(-1, 0),
+                Direction.NorthWest => new Vector2Int(-1, 1),
+                _ => Vector2Int.zero
+            };
         }
 
         private static void ConnectPhases(GeneratedRunMap map)
@@ -100,8 +230,7 @@ namespace Inscribe.Map
             GeneratedRoomRole role,
             GeneratedRoomType roomType,
             GeneratedRewardType rewardType,
-            int q,
-            int r)
+            Vector2Int cell)
         {
             map.nodes.Add(new GeneratedRoomNode
             {
@@ -110,7 +239,7 @@ namespace Inscribe.Map
                 role = role,
                 roomType = roomType,
                 rewardType = rewardType,
-                cell = new UnityEngine.Vector2Int(q, r),
+                cell = cell,
                 roomData = null
             });
         }
@@ -145,7 +274,8 @@ namespace Inscribe.Map
             });
         }
 
-        private static GeneratedRoomType[] GetBranchTypes(Random random)
+        private static GeneratedRoomType[] GetBranchTypes(
+            System.Random random)
         {
             int first = random.Next(BranchTypes.Length);
             int second;
@@ -194,7 +324,7 @@ namespace Inscribe.Map
                 throw new InvalidOperationException(
                     "Generated map must contain 17 connections.");
 
-            var occupiedCells = new HashSet<UnityEngine.Vector2Int>();
+            var occupiedCells = new HashSet<Vector2Int>();
 
             foreach (var node in map.nodes)
             {

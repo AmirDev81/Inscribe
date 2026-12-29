@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: EliteRoom
   m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.RoomData
   roomId: 0
-  displayName: StartRoom
+  displayName: EliteRoom
   description: 
-  behaviors: []
+  behaviors:
+  - {fileID: 11400000, guid: 2e2414bb7d5f444ca03e04af4b18da04, type: 2}

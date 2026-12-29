@@ -12,7 +12,13 @@ namespace Inscribe.Map
 
         [SerializeField] private bool useGeneratedMap;
         [SerializeField] private GeneratedRoomCatalog generatedRoomCatalog;
+
+        [Header("Generation Settings")]
+        [SerializeField] private bool randomizeSeed = true;
         [SerializeField] private int seed = 12345;
+
+        private int currentRunSeed;
+        public int CurrentRunSeed => currentRunSeed;
 
         private MapData runtimeGeneratedMap;
 
@@ -74,8 +80,19 @@ namespace Inscribe.Map
                 return;
             }
 
-            GeneratedRunMap generated = RunMapGenerator.Generate(seed);
+            currentRunSeed = randomizeSeed ? UnityEngine.Random.Range(1, int.MaxValue) : seed;
 
+            Debug.Log($"Map generated with seed: {currentRunSeed}");
+
+            GeneratedRunMap generated = RunMapGenerator.Generate(currentRunSeed);
+            foreach (var node in generated.nodes)
+            {
+                if (node.role == GeneratedRoomRole.Branch)
+                {
+                    Debug.Log(
+                        $"Phase {node.phase}, Branch {node.id}: {node.roomType}");
+                }
+            }
             runtimeGeneratedMap = ScriptableObject.CreateInstance<MapData>();
 
             runtimeGeneratedMap.cellSize = map.cellSize;

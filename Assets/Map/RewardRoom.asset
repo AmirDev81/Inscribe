@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: RewardRoom
   m_EditorClassIdentifier: Assembly-CSharp::Inscribe.Map.RoomData
   roomId: 0
-  displayName: StartRoom
+  displayName: RewardRoom
   description: 
   behaviors: []

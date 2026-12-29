@@ -16,6 +16,7 @@ MonoBehaviour:
   phaseEntranceRoom: {fileID: 11400000, guid: a8eef54fe1ff84a4682d0e8b7fd92a64, type: 2}
   bossRoom: {fileID: 11400000, guid: cf56160f8d2734545b4719b57d1112bb, type: 2}
   combatRoom: {fileID: 11400000, guid: 8a8fbf76b1b46a44da43175fb2253b08, type: 2}
-  eliteRoom: {fileID: 0}
+  eliteRoom: {fileID: 11400000, guid: 9c20ad4c887f91249a084bd3c7f55d76, type: 2}
   shopRoom: {fileID: 11400000, guid: 3902d7df84fd65c46af832a3b4689291, type: 2}
   rewardRoom: {fileID: 11400000, guid: 8d75a88442efa4c499b1c93003720bc3, type: 2}
+  doorPrefab: {fileID: 169853979254910247, guid: be6ca4023625f9448add37951bbf6d1e, type: 3}
