@@ -13,7 +13,18 @@ namespace Inscribe.Map
         private readonly List<Room> spawned = new();
         public IReadOnlyList<Room> Rooms => spawned;
         public Room StartRoom => startRoom;
+        private Vector3 CellToWorld(Vector2Int cell)
+        {
+            float q = cell.x;
+            float r = cell.y;
+            float spacing = map.cellSize;
 
+            return new Vector3(
+                spacing * 0.8660254f * q,
+                spacing * (r + q * 0.5f),
+                0f
+            );
+        }
         private void Start() => Build();
         public void Build()
         {
@@ -23,7 +34,7 @@ namespace Inscribe.Map
             foreach (var p in map.placements)
             {
                 var go = Instantiate(map.RoomPrefab, transform);
-                go.transform.localPosition = new Vector3(p.cell.x * map.cellSize, p.cell.y * map.cellSize);
+                go.transform.localPosition = CellToWorld(p.cell);
 
 
 
@@ -85,13 +96,15 @@ namespace Inscribe.Map
                 }
             }
         }
-        private static Vector2Int DirToOffset(Direction d) => d switch
+        private static Vector2Int DirToOffset(Direction direction) => direction switch
         {
-            Direction.Up => new Vector2Int(0, 1),
-            Direction.Right => new Vector2Int(1, 0),
-            Direction.Down => new Vector2Int(0, -1),
-            Direction.Left => new Vector2Int(-1, 0),
-            _ => Vector2Int.zero,
+            Direction.North => new Vector2Int(0, 1),
+            Direction.NorthEast => new Vector2Int(1, 0),
+            Direction.SouthEast => new Vector2Int(1, -1),
+            Direction.South => new Vector2Int(0, -1),
+            Direction.SouthWest => new Vector2Int(-1, 0),
+            Direction.NorthWest => new Vector2Int(-1, 1),
+            _ => Vector2Int.zero
         };
         private void SpawnDoorsForLink(MapData.Link link, Room a, Room b)
         {
@@ -104,8 +117,11 @@ namespace Inscribe.Map
             Quaternion rot = aDoorAnchor.rotation;
 
             var door = Instantiate(link.doorPrefab, pos + link.doorLocalOffset, rot, transform);
-            door.SetOpenDirection(link.fromDirection == Direction.Left || link.fromDirection == Direction.Right
-                ? Direction.Up : Direction.Left);
+
+            Vector2 normal = link.fromDirection.ToVector();
+            Vector2 tangent = new Vector2(-normal.y, normal.x);
+            door.SetOpenDirection(tangent);
+
             var doorSides = door.GetComponentsInChildren<DoorSide>();
 
             foreach (var doorSide in doorSides)

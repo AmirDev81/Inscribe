@@ -1,46 +1,89 @@
+
 using Inscribe.Utility;
 using UnityEngine;
+
 namespace Inscribe.Map
 {
     public class DoorControl : MonoBehaviour
     {
-        private Vector2 slideDirection = Vector2.right;
-        [SerializeField] private float travelDistance = 3f;
+        [Header("Panels")]
+        [SerializeField] private Transform leftPanel;
+        [SerializeField] private Transform rightPanel;
+
+        [Header("Movement")]
+        [SerializeField] private Vector2 slideDirection = Vector2.right;
+        [SerializeField] private float travelDistance = 1.8f;
         [SerializeField] private float duration = 1f;
         [SerializeField] private float passingMargin = 1f;
-
-        [SerializeField] private Transform door;
 
         public bool IsOpen { get; private set; }
         public bool IsMoving { get; private set; }
         public bool IsOpenOrOpening => IsOpen || (IsMoving && _targetOpen);
         public float PassingMargin => Mathf.Max(0f, passingMargin);
 
-        private Vector3 _fromPos;
-        private Vector3 _toPos;
-        private Vector3 _closedPos;
-        private bool _closedPosSet;
+        private Vector3 _leftClosedPosition;
+        private Vector3 _rightClosedPosition;
+
+        private Vector3 _leftFromPosition;
+        private Vector3 _rightFromPosition;
+
+        private Vector3 _leftToPosition;
+        private Vector3 _rightToPosition;
+
+        private bool _closedPositionsSet;
         private bool _targetOpen;
+
         private Timer _timer;
 
         private void Awake()
         {
             _timer = new Timer();
-            _fromPos = _toPos = door.position;
+
+            if (leftPanel == null || rightPanel == null)
+            {
+                Debug.LogError("DoorControl requires both panel references.", this);
+                enabled = false;
+                return;
+            }
+
+            _leftClosedPosition = leftPanel.position;
+            _rightClosedPosition = rightPanel.position;
+            _closedPositionsSet = true;
         }
 
         private void Update()
         {
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                Open();
+            }
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                Close();
+            }
             if (!IsMoving) return;
 
             _timer.UpdateTimer();
-            door.position = Vector3.Lerp(_fromPos, _toPos, _timer.Value01);
+
+            float t = _timer.Value01;
+
+            leftPanel.position = Vector3.Lerp(
+                _leftFromPosition,
+                _leftToPosition,
+                t);
+
+            rightPanel.position = Vector3.Lerp(
+                _rightFromPosition,
+                _rightToPosition,
+                t);
 
             if (_timer.TimeOut())
             {
                 IsMoving = false;
                 IsOpen = _targetOpen;
-                door.position = _toPos;
+
+                leftPanel.position = _leftToPosition;
+                rightPanel.position = _rightToPosition;
             }
         }
 
@@ -51,6 +94,7 @@ namespace Inscribe.Map
                 if (!_targetOpen) StartMove(true);
                 return;
             }
+
             if (!IsOpen) StartMove(true);
         }
 
@@ -61,31 +105,36 @@ namespace Inscribe.Map
                 if (_targetOpen) StartMove(false);
                 return;
             }
+
             if (IsOpen) StartMove(false);
         }
 
         public void Toggle()
         {
-            if (IsMoving) StartMove(!_targetOpen);
-            else StartMove(!IsOpen);
-        }
-
-        private Vector3 Offset()
-        {
-            return (Vector3)(slideDirection.normalized * travelDistance);
+            StartMove(IsMoving ? !_targetOpen : !IsOpen);
         }
 
         private void StartMove(bool toOpen)
         {
-            if (!_closedPosSet)
-            {
-                _closedPos = door.position;
-                _closedPosSet = true;
-            }
-            _fromPos = door.position;
-            _toPos = toOpen ? _closedPos + Offset() : _closedPos;
+            if (!_closedPositionsSet) return;
+
+            Vector3 offset = (Vector3)(
+                slideDirection.normalized * travelDistance);
+
+            _leftFromPosition = leftPanel.position;
+            _rightFromPosition = rightPanel.position;
+
+            _leftToPosition = toOpen
+                ? _leftClosedPosition - offset
+                : _leftClosedPosition;
+
+            _rightToPosition = toOpen
+                ? _rightClosedPosition + offset
+                : _rightClosedPosition;
+
             _targetOpen = toOpen;
             IsOpen = false;
+
             _timer.StartTimer(duration);
             IsMoving = true;
         }
@@ -94,7 +143,8 @@ namespace Inscribe.Map
         {
             if (direction.sqrMagnitude < 0.0001f)
             {
-                Debug.LogError("Door sliding direction cannot be zero.", this);
+                Debug.LogError(
+                    "Door sliding direction cannot be zero.", this);
                 return;
             }
 
