@@ -11,7 +11,6 @@ namespace Inscribe.Map
 
         [Header("Wall Visuals")]
         [SerializeField] private Sprite wallSprite;
-        [SerializeField] private float cornerCapSize = 0.9f;
         [SerializeField, ColorUsage(true, true)]
         private Color wallColor =
             new Color(85f / 255f, 221f / 255f, 235f / 255f, 1f);

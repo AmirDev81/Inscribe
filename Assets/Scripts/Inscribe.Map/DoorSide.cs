@@ -31,7 +31,15 @@ namespace Inscribe.Map
             room?.TryOpen(direction, keyHolder.HeldKeys);
             TryBeginCrossing(other);
         }
+        public void SetDirection(Direction direction)
+        {
+            this.direction = direction;
+        }
 
+        public void SetDoor(DoorControl door)
+        {
+            this.door = door;
+        }
         private void OnTriggerStay2D(Collider2D other)
         {
             if (!other.TryGetComponent<IKeyHolder>(out var keyHolder)) return;

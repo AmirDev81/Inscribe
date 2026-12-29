@@ -114,28 +114,45 @@ namespace Inscribe.Map
             var bDoorAnchor = b.GetDoorAnchor(link.fromDirection.Opposite());
 
             Vector3 pos = (aDoorAnchor.position + bDoorAnchor.position) * 0.5f;
-            Quaternion rot = aDoorAnchor.rotation;
-
-            var door = Instantiate(link.doorPrefab, pos + link.doorLocalOffset, rot, transform);
 
             Vector2 normal = link.fromDirection.ToVector();
-            Vector2 tangent = new Vector2(-normal.y, normal.x);
+
+            // Local Y must point toward the connection direction.
+            Vector2 tangent = new Vector2(normal.y, -normal.x);
+
+            float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg;
+
+            Quaternion rot = Quaternion.Euler(0f, 0f, angle);
+
+            var door = Instantiate(
+                link.doorPrefab,
+                pos + link.doorLocalOffset,
+                rot,
+                transform);
+
             door.SetOpenDirection(tangent);
 
             var doorSides = door.GetComponentsInChildren<DoorSide>();
 
+            int rotationSteps = (int)link.fromDirection;
+
             foreach (var doorSide in doorSides)
             {
-                if (doorSide.Direction == link.fromDirection)
+                Direction configuredDirection = (Direction)(
+                    ((int)doorSide.Direction + rotationSteps) % 6);
+
+                doorSide.SetDirection(configuredDirection);
+                doorSide.SetDoor(door);
+
+                if (configuredDirection == link.fromDirection)
                 {
                     doorSide.SetRoom(a);
-                    if (link.symmetric)
-                        doorSide.SetTransition(b, link.fromDirection.Opposite());
+                    doorSide.SetTransition(a, link.fromDirection);
                 }
-                else if (doorSide.Direction == link.fromDirection.Opposite())
+                else if (configuredDirection == link.fromDirection.Opposite())
                 {
                     doorSide.SetRoom(b);
-                    doorSide.SetTransition(a, link.fromDirection);
+                    doorSide.SetTransition(b, link.fromDirection.Opposite());
                 }
                 else
                 {
