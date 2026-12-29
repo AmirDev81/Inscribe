@@ -1,4 +1,12 @@
 namespace Inscribe.Map
 {
-    public enum Direction { Up = 0, Right = 1, Down = 2, Left = 3 }
+    public enum Direction
+    {
+        North = 0,
+        NorthEast = 1,
+        SouthEast = 2,
+        South = 3,
+        SouthWest = 4,
+        NorthWest = 5
+    }
 }

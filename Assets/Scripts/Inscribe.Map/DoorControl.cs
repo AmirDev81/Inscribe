@@ -4,7 +4,7 @@ namespace Inscribe.Map
 {
     public class DoorControl : MonoBehaviour
     {
-        [SerializeField] private Direction direction;
+        private Vector2 slideDirection = Vector2.right;
         [SerializeField] private float travelDistance = 3f;
         [SerializeField] private float duration = 1f;
         [SerializeField] private float passingMargin = 1f;
@@ -70,14 +70,10 @@ namespace Inscribe.Map
             else StartMove(!IsOpen);
         }
 
-        private Vector3 Offset() => direction switch
+        private Vector3 Offset()
         {
-            Direction.Up => Vector3.up * travelDistance,
-            Direction.Down => Vector3.down * travelDistance,
-            Direction.Left => Vector3.left * travelDistance,
-            Direction.Right => Vector3.right * travelDistance,
-            _ => Vector3.zero,
-        };
+            return (Vector3)(slideDirection.normalized * travelDistance);
+        }
 
         private void StartMove(bool toOpen)
         {
@@ -94,6 +90,15 @@ namespace Inscribe.Map
             IsMoving = true;
         }
 
-        public void SetOpenDirection(Direction d) => direction = d;
+        public void SetOpenDirection(Vector2 direction)
+        {
+            if (direction.sqrMagnitude < 0.0001f)
+            {
+                Debug.LogError("Door sliding direction cannot be zero.", this);
+                return;
+            }
+
+            slideDirection = direction.normalized;
+        }
     }
 }

@@ -16,10 +16,10 @@ namespace Inscribe.Map
 
         public RoomData DATA => data;
 
-        [SerializeField] private DoorControl[] doors = new DoorControl[4];
-        [SerializeField] private Connection[] connections = new Connection[4];
+        [SerializeField] private DoorControl[] doors = new DoorControl[6];
+        [SerializeField] private Connection[] connections = new Connection[6];
         private readonly List<RoomBehavior> behaviors = new();
-        [SerializeField] private Transform[] doorAnchors = new Transform[4]; // [N,E,S,W]
+        [SerializeField] private Transform[] doorAnchors = new Transform[6];
 
         private void AddBehaviors()
         {

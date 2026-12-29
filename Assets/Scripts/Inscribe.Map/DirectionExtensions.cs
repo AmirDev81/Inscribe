@@ -4,16 +4,25 @@ namespace Inscribe.Map
 {
     public static class DirectionExtensions
     {
-        public static Direction Opposite(this Direction d)
-            => (Direction)(((int)d + 2) % 4);
-
-        public static Vector2 ToVector(this Direction d) => d switch
+        public static Direction Opposite(this Direction direction)
         {
-            Direction.Up => Vector2.up,
-            Direction.Right => Vector2.right,
-            Direction.Down => Vector2.down,
-            Direction.Left => Vector2.left,
-            _ => Vector2.zero,
-        };
+            return (Direction)(((int)direction + 3) % 6);
+        }
+
+        public static Vector2 ToVector(this Direction direction)
+        {
+            const float diagonalX = 0.8660254f;
+
+            return direction switch
+            {
+                Direction.North => new Vector2(0f, 1f),
+                Direction.NorthEast => new Vector2(diagonalX, 0.5f),
+                Direction.SouthEast => new Vector2(diagonalX, -0.5f),
+                Direction.South => new Vector2(0f, -1f),
+                Direction.SouthWest => new Vector2(-diagonalX, -0.5f),
+                Direction.NorthWest => new Vector2(-diagonalX, 0.5f),
+                _ => Vector2.zero
+            };
+        }
     }
 }
