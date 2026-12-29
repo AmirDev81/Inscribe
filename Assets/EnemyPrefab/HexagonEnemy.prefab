@@ -176,7 +176,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 1
   followStopDistance: 1
-  shapeType: 0
+  shapeType: 7
   bonusDropChance: 0.15
   shieldRotationSpeed: 90
   damageMultiplier: 0

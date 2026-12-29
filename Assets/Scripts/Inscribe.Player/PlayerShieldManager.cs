@@ -28,7 +28,7 @@ namespace Inscribe.Player
 
         public void Update()
         {
-            PlayerScript.Instance.uiManager.ModifyShieldUI(shield, maxShield, shieldRegen, FortressActive);
+            PlayerHUDController.Instance?.UpdateShield(shield, maxShield, shieldRegen, FortressActive);
 
             if (FortressActive)
                 ModifyShield();

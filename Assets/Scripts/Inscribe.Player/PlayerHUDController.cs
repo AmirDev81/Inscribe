@@ -11,7 +11,10 @@ namespace Inscribe.Player
     {
         private VisualElement root;
 
-        private VisualElement healthFill;
+        private const int HealthSegmentCount = 20;
+        private VisualElement healthSegmentsContainer;
+        private readonly List<VisualElement> healthSegmentIndicators = new();
+
         private Label healthValue;
         private Label healthRegen;
 
@@ -23,6 +26,7 @@ namespace Inscribe.Player
         private VisualElement dashChargesContainer;
         private Label dashRecharge;
         private readonly List<VisualElement> dashChargeIndicators = new();
+        private readonly List<VisualElement> dashChargeFills = new();
         private Label shardsValue;
         private Label runesValue;
         private VisualElement combatStatus;
@@ -37,7 +41,8 @@ namespace Inscribe.Player
         {
             root = GetComponent<UIDocument>().rootVisualElement;
 
-            healthFill = root.Q<VisualElement>("health-fill");
+            healthSegmentsContainer = root.Q<VisualElement>("health-segments");
+            InitializeHealthSegments();
             healthValue = root.Q<Label>("health-value");
             healthRegen = root.Q<Label>("health-regen");
 
@@ -65,6 +70,20 @@ namespace Inscribe.Player
                 // Initialize the HUD with the current values.
                 UpdateShards(playerStats.Shards);
                 UpdateRunes(playerStats.ActivationRunes);
+            }
+        }
+        private void InitializeHealthSegments()
+        {
+            healthSegmentsContainer.Clear();
+            healthSegmentIndicators.Clear();
+
+            for (int i = 0; i < HealthSegmentCount; i++)
+            {
+                var segment = new VisualElement();
+                segment.AddToClassList("health-segment");
+
+                healthSegmentsContainer.Add(segment);
+                healthSegmentIndicators.Add(segment);
             }
         }
         private void UpdateShards(int amount)
@@ -112,37 +131,47 @@ namespace Inscribe.Player
         }
         public void UpdateDash(int currentCharges, int maxCharges, float rechargeProgress)
         {
+            maxCharges = Mathf.Max(0, maxCharges);
             currentCharges = Mathf.Clamp(currentCharges, 0, maxCharges);
+            rechargeProgress = Mathf.Clamp01(rechargeProgress);
 
-            // Rebuild indicators only when the maximum charge count changes.
             if (dashChargeIndicators.Count != maxCharges)
             {
                 dashChargesContainer.Clear();
                 dashChargeIndicators.Clear();
+                dashChargeFills.Clear();
 
                 for (int i = 0; i < maxCharges; i++)
                 {
                     var indicator = new VisualElement();
                     indicator.AddToClassList("dash-charge");
 
+                    var fill = new VisualElement();
+                    fill.AddToClassList("dash-charge-fill");
+
+                    indicator.Add(fill);
+
                     dashChargesContainer.Add(indicator);
+
                     dashChargeIndicators.Add(indicator);
+                    dashChargeFills.Add(fill);
                 }
             }
 
-            for (int i = 0; i < dashChargeIndicators.Count; i++)
+            for (int i = 0; i < maxCharges; i++)
             {
+                bool isReady = i < currentCharges;
+                bool isRecharging = i == currentCharges && currentCharges < maxCharges;
+
                 var indicator = dashChargeIndicators[i];
+                var fill = dashChargeFills[i];
 
-                if (i < currentCharges)
-                    indicator.AddToClassList("dash-charge-ready");
-                else
-                    indicator.RemoveFromClassList("dash-charge-ready");
+                indicator.EnableInClassList("dash-charge-ready", isReady);
+
+                fill.style.width = Length.Percent(
+                    isReady ? 100f : isRecharging ? rechargeProgress * 100f : 0f
+                );
             }
-
-            dashRecharge.text = currentCharges >= maxCharges
-                ? "READY"
-                : $"RECHARGING {rechargeProgress:P0}";
         }
         private void UpdateInscriptionAvailability()
         {
@@ -160,11 +189,25 @@ namespace Inscribe.Player
                 ? Mathf.Clamp01(current / maximum)
                 : 0f;
 
-            healthFill.style.width = Length.Percent(percentage * 100f);
-            healthValue.text = $"{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(maximum)}";
+            int filledSegments = Mathf.CeilToInt(
+                percentage * HealthSegmentCount
+            );
+
+            for (int i = 0; i < healthSegmentIndicators.Count; i++)
+            {
+                var segment = healthSegmentIndicators[i];
+
+                if (i < filledSegments)
+                    segment.AddToClassList("health-segment-filled");
+                else
+                    segment.RemoveFromClassList("health-segment-filled");
+            }
+
+            healthValue.text =
+                $"{Mathf.CeilToInt(current)} / {Mathf.CeilToInt(maximum)}";
+
             healthRegen.text = $"+{regen:0.##} HP / SEC";
         }
-
         public void UpdateShield(float current, float maximum, float regen, bool visible)
         {
             shieldSection.style.display = visible

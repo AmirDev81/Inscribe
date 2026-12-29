@@ -15,8 +15,6 @@ namespace Inscribe.Player
         public bool isMoving => _movementInput.magnitude > 0;
         public float MaxHP => maxHp;
 
-        public PlayerUIManger uiManager;
-
         [SerializeField] private TMP_Text essence;
 
         private Rigidbody2D _rb2d;
@@ -38,7 +36,6 @@ namespace Inscribe.Player
         {
             _combos = new ComboRuntime();
             _originalColor = GetComponent<SpriteRenderer>().color;
-            uiManager = new PlayerUIManger();
         }
 
         private void Start()
@@ -71,7 +68,7 @@ namespace Inscribe.Player
             _shieldManager.Update();
             _movementInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
             ModifyHP();
-            uiManager.ModifyHPUI(hp, maxHp);
+            PlayerHUDController.Instance?.UpdateHealth(hp, maxHp, PlayerStats.Instance.HPRegen.Value);
         }
         private void FixedUpdate() => Move();
         private void OnTriggerEnter2D(Collider2D collision)

@@ -120,7 +120,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
-  shapeType: 0
+  shapeType: 5
   bonusDropChance: 0.15
   separationRadius: 1.2
   separationStrength: 8

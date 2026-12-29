@@ -75,10 +75,14 @@ namespace Inscribe.Player
 
         private Vector3 GetAimDirection()
         {
-            Vector3 mouseWorld = _cam.ScreenToWorldPoint(Input.mousePosition);
-            mouseWorld.z = origin.z;
+            Vector3 mouseWorld = _cam.ScreenToWorldOnPlane(
+                Input.mousePosition,
+                origin.z
+            );
+
             Vector3 dir = mouseWorld - origin;
             dir.z = 0f;
+
             return dir.normalized;
         }
 
@@ -92,6 +96,8 @@ namespace Inscribe.Player
             {
                 if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
                 {
+                    if (damageable is PlayerScript)
+                        continue;
                     damageable.TakeDamage(railShotDamage);
                 }
             }

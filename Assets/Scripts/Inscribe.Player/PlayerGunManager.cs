@@ -40,7 +40,8 @@ namespace Inscribe.Player
             railshootin.Update();
             fireRate.UpdateTimer();
             burstTimer.UpdateTimer();
-            _mousePosition = _mCamera.ScreenToWorldPoint(Input.mousePosition);
+
+            _mousePosition = _mCamera.ScreenToWorldOnPlane(Input.mousePosition, _gun.position.z);
             _gun.transform.RotateTowardsObject2DLerp(_mousePosition, 0, 0);
 
             var combos = PlayerScript.Instance.Combos;

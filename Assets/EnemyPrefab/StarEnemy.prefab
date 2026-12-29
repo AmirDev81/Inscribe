@@ -347,7 +347,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 1
   followStopDistance: 2
-  shapeType: 0
+  shapeType: 1
   bonusDropChance: 0.15
   triggerRange: 1.2
   blastRadius: 2

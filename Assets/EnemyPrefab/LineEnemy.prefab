@@ -84,7 +84,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
-  shapeType: 0
+  shapeType: 9
   bonusDropChance: 0.15
   patrolHalfExtent: 3
   extendEverySeconds: 1

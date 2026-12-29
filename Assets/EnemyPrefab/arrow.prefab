@@ -255,7 +255,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
-  shapeType: 0
+  shapeType: 3
   bonusDropChance: 0.15
   shootingLine: {fileID: 2108206362776220839, guid: 069deee9409669c4293d3ff0328250e5, type: 3}
   shootDistance: 12

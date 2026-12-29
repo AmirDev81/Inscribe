@@ -255,7 +255,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 1
   followStopDistance: 0.1
-  shapeType: 0
+  shapeType: 2
   bonusDropChance: 0.15
 --- !u!50 &3106516875470383700
 Rigidbody2D:

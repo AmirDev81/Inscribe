@@ -47,7 +47,7 @@ namespace Inscribe.Enemies
         {
             if (dropTable == null) return;
 
-            var unlockedTypes = typesEncountered.Where(t => dropTable.IsUnlocked(t)).ToList();
+           var unlockedTypes = typesEncountered.Where(t => dropTable.IsUnlocked(t)).ToList();
             if (unlockedTypes.Count == 0) return;
 
             var guaranteed = unlockedTypes[UnityEngine.Random.Range(0, unlockedTypes.Count)];

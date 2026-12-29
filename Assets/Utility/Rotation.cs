@@ -34,5 +34,15 @@ namespace Inscribe.Utility
             Quaternion rotation = Quaternion.Euler(0, 0, angle);
             return Mathf.Abs(Quaternion.Angle(transform.rotation, rotation));
         }
+
+
+        public static Vector3 ScreenToWorldOnPlane(this Camera cam,Vector3 screenPos,float posZ)
+        {
+            Ray ray = cam.ScreenPointToRay(screenPos);
+            Plane plane = new Plane(Vector3.forward, new Vector3(0, 0, posZ));
+            if(plane.Raycast(ray,out float distance))
+                return ray.GetPoint(distance);
+            return Vector3.zero;
+        }
     }
 }

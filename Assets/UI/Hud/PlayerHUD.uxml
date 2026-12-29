@@ -10,9 +10,7 @@
                     <ui:Label text="HEALTH" class="section-title" />
                     <ui:Label name="health-value" text="100 / 100" class="status-value" />
                 </ui:VisualElement>
-                <ui:VisualElement class="bar-background health-bar">
-                    <ui:VisualElement name="health-fill" class="bar-fill health-fill" />
-                </ui:VisualElement>
+                    <ui:VisualElement name="health-segments" class="health-segments" />
                 <ui:Label name="health-regen" text="+0 HP / SEC" class="regen-text" />
             </ui:VisualElement>
 
@@ -46,7 +44,6 @@
         <ui:VisualElement name="dash-status" class="dash-status">
             <ui:Label text="DASH" class="section-title" />
             <ui:VisualElement name="dash-charges" class="dash-charges" />
-            <ui:Label name="dash-recharge" text="READY" class="regen-text" />
         </ui:VisualElement>
 
         <!-- Bottom Center: Inscription -->

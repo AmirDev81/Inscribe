@@ -61,9 +61,11 @@ namespace Inscribe.Player
                     _dashCooldownTimer.StartTimer(stats.DashCooldown.Value);
                 }
             }
-
-            //_renderer.color = IsInvisincible ? _fadedColor : _originalColor;
-            player.uiManager.ModifyDashSliderValue();
+            PlayerHUDController.Instance?.UpdateDash(
+                CurrentDashCharges,
+                MaxDashCharges,
+                DashRechargeProgress
+            );
         }
         private void Dash()
         {

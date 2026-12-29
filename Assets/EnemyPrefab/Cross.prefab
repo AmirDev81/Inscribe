@@ -164,7 +164,7 @@ MonoBehaviour:
   contactDamageInterval: 0.75
   followPlayer: 0
   followStopDistance: 1
-  shapeType: 0
+  shapeType: 11
   bonusDropChance: 0.15
   distance: 1
   blinkDelay: 3
